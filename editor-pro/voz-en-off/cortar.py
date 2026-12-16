@@ -7,8 +7,20 @@ GR = "eq=saturation=1.32:contrast=1.07:brightness=0.025:gamma=0.97,colorbalance=
 lst = []
 for i, (a, b, c, s0, sp) in enumerate(EDL):
     n = round(b * 30) - round(a * 30); out = f"segs/{i:02d}.mp4"   # cuadros acumulados: no deriva
-    src = ["-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30"] if c is None else \
-          ["-ss", str(s0), "-i", f"tomas/{c}.mp4", "-vf", f"setpts=PTS/{sp},fps=30,{GR}"]
+    d = n / 30
+    if c is None:
+        src = ["-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30"]
+    elif not os.path.exists(f"tomas/{c}.mp4"):   # foto (tomas/<id>.jpg): vertical → paneo lateral; apaisada → sobre fondo desenfocado
+        img = f"tomas/{c}.jpg"
+        w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", img], capture_output=True, text=True).stdout.strip().split(","))
+        if h / w >= 1.2:
+            vf = f"scale=-2:2112,crop=1080:1920:x='(iw-1080)*t/{d:.3f}':y='(ih-1920)/2',fps=30,{GR}"
+        else:
+            vf = (f"split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:2,eq=brightness=-0.08[bg];"
+                  f"[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,fps=30,{GR}")
+        src = ["-loop", "1", "-framerate", "30", "-i", img, "-filter_complex" if ";" in vf else "-vf", vf]
+    else:
+        src = ["-ss", str(s0), "-i", f"tomas/{c}.mp4", "-vf", f"setpts=PTS/{sp},fps=30,{GR}"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", *src, "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "16", "-preset", "fast",
                     "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out], check=True)
     lst.append(f"file '{i:02d}.mp4'")

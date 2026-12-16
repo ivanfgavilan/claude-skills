@@ -164,6 +164,14 @@ Herramientas en `voz-en-off/`: `edl.py` (ejemplo de lista de cortes), `cortar.py
 7. Render `--sdr`, luego `python3 mezcla.py render.mp4 voz.mp3 musica.mp3 final.mp4 [offset]`: voz −15 LUFS, música −23 LUFS que sube al terminar la voz, tecleo en cada rótulo, clic en cada pin, whoosh en entradas.
 8. Entregar recomprimido (`-crf 19 -preset slow -movflags +faststart`): el render sale de ~100 MB, así queda ~55 MB.
 
+**Correcciones de Ivan en el reel de Belu (aplicar de entrada):**
+- **Hacer un RECORRIDO, no saltar.** Ordenar las tomas como si caminaras el lugar (fachada → entrada/patio → galería → sala → cocina → habitaciones) y no volver a un ambiente ya mostrado. Si una toma pasa caminando de un ambiente al otro (galería → cocina), usarla de corrido: se entiende como recorrido. Mejor usar más tramos distintos que repetir.
+- **Mirar si alguna toma tiene la voz real de la persona** (transcribir el audio de cada toma, sobre todo las de la persona a cámara). Si dice la primera frase del guion, el video ARRANCA con esa toma y su audio, y la voz en off entra después (`edl.py` con `O` = largo de la intro; `mezcla.py ... intro.mov inicio fin`).
+- **Cuando la voz habla de afuera (playas, paseos, la zona), no usar tomas del lugar por dentro**: pedir tomas de afuera o usar mapa animado.
+- **Fotos de Google Maps del lugar** suman variedad (fachada, otras habitaciones): bajarlas desde la ficha (`lh3.googleusercontent.com/gps-cs-s/<id>=w1600`), y meterlas en el EDL como `"mXX"` (`tomas/mXX.jpg`): verticales con paneo lateral, apaisadas sobre fondo desenfocado. Cortes rápidos de 0,7–1 s en las habitaciones. Solo si aportan.
+- Tarjeta de Instagram con el @ real del lugar (pedirlo si no está) y un dato verificable (ej. "★ 4,9 en Google").
+- Mezcla: la intro va CONCATENADA con la voz (`concat`), no con `adelay` + `amix`: así el audio arrancaba 3 s tarde y se perdía la intro. Verificar siempre transcribiendo los primeros 8 s del final y con `ffprobe` que el audio empiece en 0.
+
 **Música para este formato:** tropical house / summer house de Pixabay con energía pareja desde el segundo 0 (medir con `volumedetect` cada 4 s; descartar los que arrancan con intro floja). Usada: "Tropical House" de The_Mountain (`island-tropical-house-593082`). Para bajar de Pixabay: leer la página del tema con `fetch` desde el navegador, sacar `audio/AAAA/MM/DD/audio_xxx.mp3` y bajarlo con curl con User-Agent de navegador y referer pixabay.
 
 ## Aprendido en talking-heads (Manuel, dic 2026)

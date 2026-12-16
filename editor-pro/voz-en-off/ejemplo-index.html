@@ -43,9 +43,9 @@
     </style>
   </head>
   <body>
-    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="52" data-fps="30" data-width="1080" data-height="1920">
+    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="55.3" data-fps="30" data-width="1080" data-height="1920">
       <div id="vw">
-        <video id="bg-video" src="base.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="52" data-track-index="1"></video>
+        <video id="bg-video" src="base.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="55.3" data-track-index="1"></video>
       </div>
 
       <!-- MAPA -->
@@ -71,22 +71,21 @@
             <path id="rTay" d="M520 1170 Q 640 900 830 470" stroke="#ffd23f" stroke-width="14" stroke-dasharray="30 22"/>
             <path id="rMin" d="M520 1170 Q 700 1220 830 1300" stroke="#ffd23f" stroke-width="14" stroke-dasharray="30 22"/>
             <path id="rTag" d="M520 1170 Q 430 960 400 790" stroke="#ffd23f" stroke-width="14" stroke-dasharray="30 22"/>
-            <path id="rBah" d="M520 1170 Q 420 1180 335 1130" stroke="#ff4f6d" stroke-width="12" stroke-dasharray="4 22"/>
           </g>
           <!-- pines -->
           <g id="pHos" transform="translate(520 1170)"><g transform="scale(1.3)"><circle r="62" fill="#ff4f6d" stroke="#fff" stroke-width="10"/><path d="M-30 8 L0 -24 L30 8 L30 34 L-30 34 Z" fill="#fff"/></g></g>
           <g id="pTay" transform="translate(830 470)"><g transform="scale(1.35)"><path d="M0 0 C -44 -50 -44 -110 0 -110 C 44 -110 44 -50 0 0 Z" fill="#ff4f6d" stroke="#fff" stroke-width="8"/><circle cy="-74" r="16" fill="#fff"/></g></g>
           <g id="pMin" transform="translate(830 1300)"><g transform="scale(1.35)"><path d="M0 0 C -44 -50 -44 -110 0 -110 C 44 -110 44 -50 0 0 Z" fill="#ff4f6d" stroke="#fff" stroke-width="8"/><circle cy="-74" r="16" fill="#fff"/></g></g>
           <g id="pTag" transform="translate(400 790)"><g transform="scale(1.35)"><path d="M0 0 C -44 -50 -44 -110 0 -110 C 44 -110 44 -50 0 0 Z" fill="#ff4f6d" stroke="#fff" stroke-width="8"/><circle cy="-74" r="16" fill="#fff"/></g></g>
-          <g id="pBah" transform="translate(335 1130)"><g transform="scale(1.3)"><circle r="34" fill="#2bb3d6" stroke="#fff" stroke-width="9"/><circle id="pulse" r="34" fill="none" stroke="#fff" stroke-width="6"/></g></g>
           <!-- micro -->
+          <g id="stop" transform="translate(430 1260)"><rect x="-6" y="-70" width="12" height="80" fill="#0d0d0d"/><rect x="-34" y="-110" width="68" height="50" rx="10" fill="#ffd23f" stroke="#0d0d0d" stroke-width="6"/><text x="0" y="-74" text-anchor="middle" font-family="Imp" font-size="30" fill="#0d0d0d">BUS</text></g>
           <g id="bus"><rect x="-46" y="-30" width="92" height="56" rx="14" fill="#ffd23f" stroke="#0d0d0d" stroke-width="6"/><rect x="-32" y="-18" width="26" height="18" rx="4" fill="#0d0d0d"/><rect x="4" y="-18" width="26" height="18" rx="4" fill="#0d0d0d"/><circle cx="-24" cy="28" r="10" fill="#0d0d0d"/><circle cx="24" cy="28" r="10" fill="#0d0d0d"/></g>
         </svg>
         <div class="pinlab" id="lHos" style="left:600px;top:1035px">TU HOSTAL</div>
+        <div class="pinlab" id="lBus" style="left:120px;top:1330px;font-size:72px">PARADA DEL BUS<br><span style="color:#ffd23f">A 2 CUADRAS</span></div>
         <div class="pinlab" id="lTay" style="left:500px;top:250px">TAYRONA</div>
         <div class="pinlab" id="lMin" style="left:720px;top:1320px">MINCA</div>
         <div class="pinlab" id="lTag" style="left:110px;top:560px">TAGANGA</div>
-        <div class="pinlab" id="lBah" data-layout-allow-safe-zone style="left:50px;top:1250px;font-size:72px">15 CUADRAS<br><span style="color:#ffd23f">A LA BAHÍA</span></div>
       </div>
 
       <!-- TEXTOS -->
@@ -106,9 +105,9 @@
       <div id="ig">
         <div class="top">
           <div class="ring"><img src="avatar.jpg"/></div>
-          <div><div class="name">NOMBRE</div><div class="sub">Rubro · Ciudad</div></div>
+          <div><div class="name">usuario</div><div class="sub">NOMBRE</div></div>
         </div>
-        <div class="bio">Privadas y compartidas · Cocina equipada<br>WiFi para trabajo remoto · Bien ubicado</div>
+        <div class="bio">★ 4,9 en Google · Ciudad<br>Privadas y compartidas · Cocina · WiFi</div>
         <div class="btns"><div class="btn blue">Seguir</div><div class="btn">Mensaje</div></div>
       </div>
       <div id="arrow">
@@ -124,124 +123,85 @@
           const gsap = window.gsap;
           const tl = gsap.timeline({ paused: true });
           const q = (t) => Math.round(t * 30) / 30;
-          const SFX = []; // [t, cat, vol] — lo lee mezcla.py
-          window.__sfx = SFX;
-
-          // zoom de respiración por toma (alterna push-in / push-out), como cámara en mano acelerada
-          const CUTS = [0, 2.1, 3.3, 4.65, 5.65, 7.4, 8.75, 10.7, 16.2, 17.5, 19.5, 20.6, 22.1, 24.1, 25.7, 27, 28, 29.6, 31.1, 32.55, 34.6, 36.7, 38.4, 40.5, 42.7, 45.2, 52];
+          const O = 3.3, v = (t) => t + O;   // v(): tiempo de la voz en off -> línea
+          const CUTS = [0, 3.3, 5.4, 7.14, 8.95, 16.0, 17.7, 19.55, 20.8, 22.8, 23.9, 25.4, 27.4, 29.5, 31.3, 33.4, 35.85, 36.9, 37.9, 38.9, 40.0, 40.7, 41.7, 43.8, 46.0, 48.5, 55.3];
           for (let i = 0; i < CUTS.length - 1; i++) {
-            if (CUTS[i] === 10.7) continue;
+            if (CUTS[i] === 8.95) continue;
             const a = CUTS[i], d = CUTS[i + 1] - a, inn = i % 2 === 0;
             tl.fromTo("#vw", { scale: inn ? 1.0 : 1.09 }, { scale: inn ? 1.08 : 1.0, duration: d, ease: "none", immediateRender: false }, q(a));
           }
-
-          // texto que se escribe letra por letra
           function typed(sel, html, t, cps) {
-            const el = document.querySelector(sel);
-            const start = el.childNodes.length;
-            const parts = html.split("|");
-            let n = 0;
-            parts.forEach((line, li) => {
+            const el = document.querySelector(sel); let n = 0;
+            html.split("|").forEach((line, li) => {
               if (li) el.appendChild(document.createElement("br"));
               [...line].forEach((ch) => {
+                if (ch === "*") return;
                 const s = document.createElement("span"); s.textContent = ch;
-                if (line.startsWith("*")) { if (ch === "*") return; s.className = "yel"; }
-                el.appendChild(s);
-                tl.set(s, { opacity: 1 }, q(t + n / cps)); n++;
+                if (line.startsWith("*")) s.className = "yel";
+                el.appendChild(s); tl.set(s, { opacity: 1 }, q(t + n / cps)); n++;
               });
             });
-            for (let k = 0; k < n; k += 7) SFX.push([q(t + k / cps), "teclado", 0.35]);
             return t + n / cps;
           }
-          function clear(sel, t) { tl.set(sel + " span", { opacity: 0 }, q(t)); }
           function sparkle(t, top, w, t2) {
             tl.set("#spL", { left: 540 - w / 2 - 95, top: top - 30 }, q(t)); tl.set("#spR", { left: 540 + w / 2 + 5, top: top - 30 }, q(t));
             tl.fromTo("#spL, #spR", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)", immediateRender: false }, q(t));
             tl.to("#spL, #spR", { rotation: 8, yoyo: true, repeat: Math.max(1, Math.floor((t2 - t) / 0.4) - 1), duration: 0.4, ease: "sine.inOut" }, q(t + 0.25));
             tl.set("#spL, #spR", { opacity: 0, rotation: 0 }, q(t2));
           }
-
-          // 1 · gancho
+          // gancho (mientras Belu habla con su voz)
           const e1 = typed("#hook", "El hostal más|práctico de|*Ciudad", 0.12, 26);
-          sparkle(q(e1), 300, 760, 4.0);
-          tl.set("#hook", { opacity: 0 }, q(4.0));
-
-          // 2 · nombre del lugar
-          tl.fromTo("#place", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", immediateRender: false }, q(4.0));
-          SFX.push([4.0, "whoosh", 0.55]);
-          sparkle(4.2, 330, 780, 6.0);
-          tl.to("#place", { opacity: 0, scale: 0.9, duration: 0.15 }, q(6.0));
-
-          // 3 · rótulos que acompañan la voz (se escriben en el momento justo)
+          sparkle(q(e1), 300, 760, 3.3);
+          tl.set("#hook", { opacity: 0 }, q(3.3));
+          // nombre del lugar sobre la fachada
+          tl.fromTo("#place", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", immediateRender: false }, q(v(0.05)));
+          sparkle(v(0.25), 330, 780, v(2.1));
+          tl.to("#place", { opacity: 0, scale: 0.9, duration: 0.15 }, q(v(2.1)));
           const LAB = [
-            [6.15, 8.7, "A 2 cuadras|*del bus"],
-            [8.78, 10.7, "Te lleva a|*todos lados"],
-            [16.3, 19.45, "Súper cómodo|*y tranquilo"],
-            [19.55, 20.6, "*Galería"],
-            [20.65, 24.05, "Sala de estar|*re linda"],
-            [24.15, 27.95, "Cocina|*bien equipada"],
-            [28.05, 32.5, "Muy buen|*WiFi"],
-            [32.6, 34.6, "Habitaciones|*para 2"],
-            [35.1, 37.3, "Compartidas|*de 3 o 4"],
-            [37.4, 38.4, "*Todo impecable"],
-            [39.4, 41.0, "Como en|*casa"],
-            [41.1, 42.7, "Súper|*recomendado"],
-            [43.0, 45.2, "Cómodo y|*bien ubicado"],
+            [3.9, 5.65, "Súper|*práctico"], [12.85, 16.2, "15 cuadras a pie|*de la bahía"],
+            [16.3, 19.45, "Súper cómodo|*y tranquilo"], [19.55, 20.6, "*Galería"], [20.65, 24.05, "Sala de estar|*re linda"],
+            [24.15, 27.95, "Cocina|*bien equipada"], [28.05, 32.5, "Muy buen|*WiFi"], [32.6, 35.05, "Habitaciones|*para 2"],
+            [35.1, 37.35, "Compartidas|*de 3 o 4"], [37.4, 38.4, "*Todo impecable"], [39.4, 41.0, "Como en|*casa"],
+            [41.1, 42.7, "Súper|*recomendado"], [43.0, 45.2, "Bien ubicado en|*Ciudad"],
           ];
-          LAB.forEach(([a, b, txt]) => {
+          LAB.forEach(([a, b, txt], i) => {
             const lbl = document.createElement("div");
-            lbl.className = "lay t3d"; lbl.style.top = "300px"; lbl.style.fontSize = "104px";
-            lbl.id = "lb" + String(a).replace(".", "_");
+            lbl.className = "lay t3d"; lbl.style.top = "300px"; lbl.style.fontSize = "104px"; lbl.id = "lb" + i;
             document.getElementById("stage").appendChild(lbl);
-            typed("#" + lbl.id, txt, a, 34);
-            tl.set("#" + lbl.id, { opacity: 0 }, q(b));
+            typed("#lb" + i, txt, v(a), 34); tl.set("#lb" + i, { opacity: 0 }, q(v(b)));
           });
-
-          // 4 · mapa (10.70 – 16.20)
-          tl.set("#map", { opacity: 1 }, q(10.7)); tl.set("#map", { opacity: 0 }, q(16.2));
-          tl.fromTo("#msvg", { scale: 1.18, transformOrigin: "520px 1100px" }, { scale: 1.0, duration: 5.5, ease: "power2.out", immediateRender: false }, q(10.7));
-          ["#rTay", "#rMin", "#rTag", "#rBah"].forEach((r) => tl.set(r, { opacity: 0 }, 0));
-          ["#pTay", "#pMin", "#pTag", "#pBah", "#bus"].forEach((p) => tl.set(p, { opacity: 0 }, 0));
-          tl.fromTo("#pHos", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(10.75));
-          tl.fromTo("#lHos", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, q(10.8));
-          SFX.push([10.75, "swish", 0.6]);
+          // mapa: voz 5.65 – 12.70
+          tl.set("#map", { opacity: 1 }, q(v(5.65))); tl.set("#map", { opacity: 0 }, q(v(12.7)));
+          tl.fromTo("#msvg", { scale: 1.25, transformOrigin: "520px 1170px" }, { scale: 1.0, duration: 7.05, ease: "power2.out", immediateRender: false }, q(v(5.65)));
+          ["#rTay", "#rMin", "#rTag", "#pTay", "#pMin", "#pTag", "#bus", "#stop"].forEach((r) => tl.set(r, { opacity: 0 }, 0));
+          tl.fromTo("#pHos", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(v(5.7)));
+          tl.fromTo("#lHos", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, q(v(5.75)));
+          tl.set("#stop", { opacity: 1 }, q(v(6.15)));
+          tl.fromTo("#stop", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(v(6.15)));
+          tl.fromTo("#lBus", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, q(v(6.2)));
+          tl.to("#lBus", { opacity: 0, duration: 0.2 }, q(v(10.6)));
           const pop = (route, pin, lab, t) => {
-            tl.set(route, { opacity: 1 }, q(t - 0.3));
-            tl.fromTo(route, { strokeDashoffset: 900, clipPath: "inset(0 0 0 0)" }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, q(t - 0.3));
-            tl.set(pin, { opacity: 1 }, q(t));
-            tl.fromTo(pin, { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(t));
-            tl.fromTo(lab, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.5)", immediateRender: false }, q(t + 0.05));
-            SFX.push([q(t), "clic", 0.8]);
+            tl.set(route, { opacity: 1 }, q(v(t - 0.3)));
+            tl.fromTo(route, { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, q(v(t - 0.3)));
+            tl.set(pin, { opacity: 1 }, q(v(t)));
+            tl.fromTo(pin, { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(v(t)));
+            tl.fromTo(lab, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.5)", immediateRender: false }, q(v(t + 0.05)));
           };
-          pop("#rTay", "#pTay", "#lTay", 10.96);
-          pop("#rMin", "#pMin", "#lMin", 11.61);
-          pop("#rTag", "#pTag", "#lTag", 12.18);
-          // micro recorriendo la ruta a Tayrona
-          tl.set("#bus", { opacity: 1 }, q(12.4));
+          pop("#rTay", "#pTay", "#lTay", 10.96); pop("#rMin", "#pMin", "#lMin", 11.61); pop("#rTag", "#pTag", "#lTag", 12.18);
+          // micro: sale de la parada y recorre hacia Tayrona ("te lleva para todos lados")
+          tl.set("#bus", { opacity: 1 }, q(v(8.3)));
           const rt = document.getElementById("rTay"), L = rt.getTotalLength(), bus = { p: 0 };
-          tl.to(bus, { p: 1, duration: 1.6, ease: "power1.inOut", onUpdate: () => {
+          tl.to(bus, { p: 1, duration: 2.4, ease: "power1.inOut", onUpdate: () => {
             const pt = rt.getPointAtLength(L * bus.p);
             document.getElementById("bus").setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-          } }, q(12.4));
-          tl.set("#bus", { opacity: 0 }, q(14.0));
-          // a pie a la bahía
-          tl.set("#rBah", { opacity: 1 }, q(13.6));
-          tl.fromTo("#rBah", { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.9, ease: "none", immediateRender: false }, q(13.6));
-          tl.set("#pBah", { opacity: 1 }, q(14.4));
-          tl.fromTo("#pBah", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(14.4));
-          tl.fromTo("#lBah", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, q(14.5));
-          tl.fromTo("#pulse", { attr: { r: 34 }, opacity: 1 }, { attr: { r: 110 }, opacity: 0, duration: 0.8, repeat: 1, ease: "power1.out", immediateRender: false }, q(15.4));
-          SFX.push([14.4, "clic", 0.8], [15.5, "notificacion", 0.35]);
-          SFX.push([10.7, "whoosh", 0.5], [16.2, "whoosh", 0.45]);
-
-          // 5 · cierre Instagram (45.2 – 52)
-          tl.fromTo("#vw video", { filter: "blur(0px) brightness(1)" }, { filter: "blur(14px) brightness(0.7)", duration: 0.35, immediateRender: false }, q(45.2));
-          tl.fromTo("#ig", { opacity: 0, y: 140, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, q(45.3));
-          SFX.push([45.3, "whoosh", 0.55], [46.4, "notificacion", 0.45]);
-          tl.fromTo("#arrow", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, q(47.5));
-          tl.to("#arr", { y: 26, yoyo: true, repeat: 7, duration: 0.3, ease: "sine.inOut" }, q(47.8));
-          tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.7, immediateRender: false }, q(51.3));
-
+          } }, q(v(8.3)));
+          tl.set("#bus", { opacity: 0 }, q(v(10.9)));
+          // cierre Instagram: voz 45.2 – fin
+          tl.fromTo("#vw video", { filter: "blur(0px) brightness(1)" }, { filter: "blur(14px) brightness(0.7)", duration: 0.35, immediateRender: false }, q(v(45.2)));
+          tl.fromTo("#ig", { opacity: 0, y: 140, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, q(v(45.3)));
+          tl.fromTo("#arrow", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: false }, q(v(47.5)));
+          tl.to("#arr", { y: 26, yoyo: true, repeat: 7, duration: 0.3, ease: "sine.inOut" }, q(v(47.8)));
+          tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.7, immediateRender: false }, q(54.6));
           window.__timelines = window.__timelines || {};
           window.__timelines["talking-head-recut"] = tl;
         })();
