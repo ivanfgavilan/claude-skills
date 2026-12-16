@@ -1,6 +1,6 @@
 ---
 name: editor-pro
-description: Edita talking-heads verticales (Reels/TikTok/Shorts) con nivel de editora profesional — encuadre, zooms de golpe, stock literal con transición de desenfoque + whoosh, subtítulos palabra por palabra (serif cursiva + palabra clave grande en color con clic), sonidos puestos solos desde una biblioteca propia, música de fondo y mezcla a nivel Reels. Busca stock en Pexels y arma una página para que el humano elija la toma. Usala cuando Ivan mande una toma cruda de alguien hablando a cámara y pida "editalo", "dale el estilo pro", "como la editora", "ponele stock, subtítulos y sonidos", o mande sonidos nuevos para la biblioteca. También hace videos verticales armados SOLO CON FOTOS (obras, antes/después, trabajos de un oficio): collage animado o línea de tiempo con antes/después, cerrando con el logo. Usala cuando Ivan mande fotos de un cliente y pida "armá un video", "hacé tu magia", "un collage" o "un antes y después". Responder en español rioplatense.
+description: Edita talking-heads verticales (Reels/TikTok/Shorts) con nivel de editora profesional — encuadre, zooms de golpe, stock literal con transición de desenfoque + whoosh, subtítulos palabra por palabra (serif cursiva + palabra clave grande en color con clic), sonidos puestos solos desde una biblioteca propia, música de fondo y mezcla a nivel Reels. Busca stock en Pexels y arma una página para que el humano elija la toma. Usala cuando Ivan mande una toma cruda de alguien hablando a cámara y pida "editalo", "dale el estilo pro", "como la editora", "ponele stock, subtítulos y sonidos", o mande sonidos nuevos para la biblioteca. También hace videos verticales armados SOLO CON FOTOS (obras, antes/después, trabajos de un oficio): collage animado o línea de tiempo con antes/después, cerrando con el logo. También arma reels de un LUGAR (hostal, local, cabañas) con una voz en off + tomas crudas, al estilo reel de viajes: cortes rápidos, textos 3D que se escriben solos, mapa animado y cierre con perfil de Instagram. Usala cuando Ivan mande un audio de voz + tomas, o un video de referencia "como este". Usala cuando Ivan mande fotos de un cliente y pida "armá un video", "hacé tu magia", "un collage" o "un antes y después". Responder en español rioplatense.
 ---
 
 # Editor pro de talking-heads
@@ -134,3 +134,39 @@ Si el cliente ya tiene un video con un estilo, usá el otro para no repetir.
 Electrónica prolija, no "informal": Pixabay Music (licencia libre, sin atribución), búsqueda `electronic corporate`.
 Probados: The_Mountain "Corporate Electronic" (beat a los 4,2 s), Orvien "Electronic Corporate" (desde 16,45 s), AtlasAudio "Upbeat Electronic".
 Mezcla: música a −19 LUFS, final a −14 LUFS (sin voz).
+
+## Voz en off + tomas (reel de lugar / hostal / local, sin nadie hablando a cámara)
+
+Cuando Ivan manda un audio de voz (ElevenLabs u otro) + varias tomas crudas del lugar + a veces un video de referencia.
+Herramientas en `voz-en-off/`: `edl.py` (ejemplo de lista de cortes), `cortar.py`, `mezcla.py`, `ejemplo-index.html`.
+
+**Si hay video de referencia, analizarlo antes de nada** (no adivinar el estilo):
+- Cortes: `ffmpeg -i ref.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null -` → ritmo real (el reel de viajes típico corta cada ~0,9 s).
+- Hojas de contacto a 2 fps y a 10 fps del arranque para ver cómo entran los textos.
+- Transcribir la referencia también: muestra la estructura del guion (gancho con precio/dato → nombre del lugar → recorrido → contacto/perfil → "seguime").
+
+**El estilo "reel de viajes" que pidieron (referencia @sergiotrips):**
+- Cortes secos, sin transiciones. Cada toma con zoom lento alterno (push-in / push-out ~8%): da vida sin marear.
+- Tomas aceleradas ×1,2–1,6 (los paneos de celular son lentos), recortando trozos distintos de la misma toma.
+- Color subido: saturación ×1,3, algo de contraste, un toque cálido (ver `GR` en `cortar.py`). Las tomas de iPhone vienen bt709 y rotadas −90: pasarlas antes a 1080x1920 30fps (`ffmpeg` aplica la rotación solo).
+- Textos: Impact blanco, MAYÚSCULAS, borde negro + sombra 3D escalonada (7 px), arriba (~300 px), **escritos letra por letra** con tecleo. 2.ª línea en amarillo `#ffd23f`. Rayitas "\ | /" de destello a los lados del gancho. No hay subtítulos corridos: rótulos cortos que siguen a la voz ("Cocina / bien equipada").
+- Gancho con lo más vendedor + nombre del lugar con pin rojo + ciudad.
+- Cierre: video desenfocado + tarjeta tipo perfil de Instagram (avatar = recorte del cartel/logo del lugar) + "ESCRIBILES Y CONSULTÁ DISPONIBILIDAD" + flecha que rebota. Fundido a negro el último 0,7 s.
+- Lo que la voz nombra y no hay toma (ubicación, paradas, playas, distancias) → **mapa animado a pantalla completa** (mar con olas, costa, sierra, pines que caen al decir cada lugar, rutas punteadas que se dibujan, micro que recorre una ruta, "15 cuadras a la bahía"). Gustó más que meter stock.
+
+**Flujo:**
+1. Transcribir la voz (`npx hyperframes transcribe voz.wav --model small`) y anotar el segundo de cada frase.
+2. Hoja de contacto de cada toma (6 cuadros) → mapear qué toma va con qué frase. Usar la persona/el cartel en el arranque y antes del cierre.
+3. Escribir `edl.py` (inicio, fin, toma, entrada, velocidad; `None` = hueco para animación) cortando en el arranque de cada frase/palabra clave. Verificar que `entrada + duración×velocidad` no pase el largo de la toma.
+4. `python3 cortar.py <proyecto>` → `public/base.mp4`. Los cuadros se cuentan acumulados (`round(b*30)-round(a*30)`) para que no se corra el sincro.
+5. `index.html` a partir de `ejemplo-index.html` (video muteado + zooms + rótulos + mapa + tarjeta). Las fuentes, siempre con `@font-face` a un archivo local (Impact se copia de `/System/Library/Fonts/Supplemental/Impact.ttf`, Inter 400/700 de los assets de talking-head-recut); sin nombres de fuentes del sistema en el `font-family` o `hyperframes check` falla.
+6. En SVG, si GSAP escala un `<g>` que ya tiene `transform="translate() scale()"`, pisa la escala: poner la escala en un `<g>` interior.
+7. Render `--sdr`, luego `python3 mezcla.py render.mp4 voz.mp3 musica.mp3 final.mp4 [offset]`: voz −15 LUFS, música −23 LUFS que sube al terminar la voz, tecleo en cada rótulo, clic en cada pin, whoosh en entradas.
+8. Entregar recomprimido (`-crf 19 -preset slow -movflags +faststart`): el render sale de ~100 MB, así queda ~55 MB.
+
+**Música para este formato:** tropical house / summer house de Pixabay con energía pareja desde el segundo 0 (medir con `volumedetect` cada 4 s; descartar los que arrancan con intro floja). Usada: "Tropical House" de The_Mountain (`island-tropical-house-593082`). Para bajar de Pixabay: leer la página del tema con `fetch` desde el navegador, sacar `audio/AAAA/MM/DD/audio_xxx.mp3` y bajarlo con curl con User-Agent de navegador y referer pixabay.
+
+## Aprendido en talking-heads (Manuel, dic 2026)
+- Si una toma "se nota IA" o es floja, taparla ENTERA con animaciones a pantalla completa (no superpuestas), una por cosa que nombra la voz, renderizadas en una composición aparte, cortadas a `public/stock/NN.mp4` y metidas por `"stock"` en `proyecto.json`.
+- Remera blanca: los subtítulos no se leen encima. Bajar `subs_top` a la zona oscura (pantalón, ~1570) y reforzar la sombra.
+- Si mandan un tema comercial (rap, hits): hacer la versión principal con música libre y la otra aparte, avisando que en anuncios de Meta lo pueden silenciar y que la letra pisa la voz.
