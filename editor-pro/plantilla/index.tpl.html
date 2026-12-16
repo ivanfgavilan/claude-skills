@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Corm"; src: url("fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      @font-face { font-family: "Blk"; src: url("fonts/inter-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #cam { position: absolute; inset: 0; overflow: hidden; }
+      /* encuadre base de la persona: escala y recorte salen de proyecto.json */
+      #base { position: absolute; inset: 0; transform-origin: __ORIGEN__; }
+      #base video { position: absolute; __ENCUADRE__ object-fit: cover; }
+      .sw { position: absolute; inset: 0; transform-origin: 50% 50%; }
+      .sw video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      #subs { position: absolute; left: 0; right: 0; top: __SUBS_TOP__px; height: 360px; z-index: 5; }
+      .ch { position: absolute; left: 0; right: 0; top: 0; text-align: center; opacity: 0; }
+      .sf { font-family: "Corm", Georgia, serif; font-style: italic; font-weight: 700; font-size: 64px; line-height: 1.05; color: #fff;
+        text-shadow: 0 3px 14px rgba(0,0,0,.7), 0 0 2px rgba(0,0,0,.6); }
+      .sf span, .kw span { opacity: 0; display: inline-block; }
+      .kw { font-family: "Blk", "Inter", sans-serif; font-weight: 900; line-height: 1; letter-spacing: -.02em; color: __COLOR__; margin-top: 4px;
+        text-shadow: 0 6px 22px rgba(0,0,0,.55), 0 0 3px rgba(0,0,0,.5); white-space: nowrap; }
+      .ch.solo .sf { font-size: 70px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="__DUR__" data-fps="30" data-width="1080" data-height="1920">
+      <div id="cam">
+        <div id="base">
+          <video id="bg-video" src="input-video.mp4" playsinline data-has-audio="true" data-start="0" data-duration="__DUR__" data-track-index="1"></video>
+        </div>
+__STOCK_HTML__
+      </div>
+      <div id="subs"></div>
+
+      <script src="vendor/gsap.min.js"></script>
+      <script>
+        (function () {
+          const D = __DATA__;
+          const tl = window.gsap.timeline({ paused: true });
+          const q = (t) => Math.round(t * 30) / 30;
+
+          // zooms de golpe (como corte de cámara)
+          D.zoom.forEach(([t, s]) => tl.set("#base", { scale: s }, q(t)));
+
+          // stock: zoom lento + transición con desenfoque de movimiento al entrar y salir
+          const cuts = new Set();
+          D.stock.forEach(([n, s, d]) => {
+            tl.fromTo("#w" + n, { scale: 1.0 }, { scale: 1.08, duration: d, ease: "none", immediateRender: false }, q(s));
+            cuts.add(q(s)); cuts.add(q(s + d));
+          });
+          let dir = 1;
+          [...cuts].sort((a, b) => a - b).forEach((t) => {
+            dir = -dir;
+            tl.fromTo("#cam", { filter: "blur(0px)", y: 0 }, { filter: "blur(22px)", y: 70 * dir, duration: 0.1, ease: "power2.in", immediateRender: false }, q(t - 0.1));
+            tl.fromTo("#cam", { filter: "blur(22px)", y: -70 * dir }, { filter: "blur(0px)", y: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, q(t));
+          });
+          // cierre: se desenfoca
+          tl.to("#cam", { filter: "blur(26px)", scale: 1.06, duration: 0.45, ease: "power1.in" }, q(D.end - 0.45));
+
+          // subtítulos: texto chico en cursiva palabra por palabra + palabra clave grande en color
+          if (D.subs) {
+            const box = document.getElementById("subs");
+            D.chunks.forEach((c) => {
+              const el = document.createElement("div");
+              el.className = "ch" + (c.kw.length ? "" : " solo");
+              let h = "";
+              if (c.serif.length) h += '<div class="sf">' + c.serif.map((w) => "<span>" + w.t + "</span>").join(" ") + "</div>";
+              if (c.kw.length) {
+                const txt = c.kw.map((w) => w.t).join(" ");
+                const fs = Math.min(132, Math.floor(950 / (txt.length * 0.6)));
+                h += '<div class="kw" style="font-size:' + fs + 'px">' + c.kw.map((w) => "<span>" + w.t + "</span>").join(" ") + "</div>";
+              }
+              el.innerHTML = h;
+              box.appendChild(el);
+              tl.set(el, { opacity: 1 }, q(c.t0));
+              tl.set(el, { opacity: 0 }, q(c.t1));
+              el.querySelectorAll(".sf span").forEach((s, j) =>
+                tl.fromTo(s, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, q(c.serif[j].s)));
+              el.querySelectorAll(".kw span").forEach((s, j) =>
+                tl.fromTo(s, { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.2, ease: "back.out(2)", immediateRender: false }, q(c.kw[j].s)));
+            });
+          }
+          tl.set({}, {}, D.end);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["talking-head-recut"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

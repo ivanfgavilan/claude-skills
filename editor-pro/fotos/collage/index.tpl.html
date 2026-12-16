@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face { font-family: "Corm"; src: url("fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+      @font-face { font-family: "Blk"; src: url("fonts/inter-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+      .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
+      #grain { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%); }
+      #col { position: absolute; inset: 0; }
+      .card { position: absolute; left: 540px; top: 860px; background: #fff; padding: 14px; border-radius: 6px; opacity: 0;
+        box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 4px 12px rgba(0,0,0,.35); }
+      .ph { overflow: hidden; border-radius: 2px; }
+      .ph img { display: block; object-fit: cover; transform-origin: 50% 50%; }
+      .dim { position: absolute; inset: 0; background: #000; opacity: 0; border-radius: 6px; }
+
+      #pill { position: absolute; top: 170px; left: 0; right: 0; text-align: center; opacity: 0; }
+      #pill span { display: inline-block; font-family: "Blk"; font-weight: 900; font-size: 34px; letter-spacing: .08em; color: #fff;
+        background: __PILL__; padding: 12px 26px 12px; border-radius: 40px; text-transform: uppercase; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+
+      #lab { position: absolute; top: 1500px; left: 0; right: 0; text-align: center; }
+      .lb { position: absolute; left: 0; right: 0; opacity: 0; font-family: "Blk"; font-weight: 900; font-size: 66px; letter-spacing: -.02em;
+        color: #fff; text-shadow: 0 6px 22px rgba(0,0,0,.7), 0 0 3px rgba(0,0,0,.6); white-space: nowrap; }
+      .lb i { display: block; width: 120px; height: 10px; background: __ACC__; margin: 14px auto 0; border-radius: 5px; transform-origin: 50% 50%; }
+
+      #hook { position: absolute; top: 1470px; left: 0; right: 0; text-align: center; }
+      .hk { position: absolute; left: 0; right: 0; opacity: 0; }
+      .hk.sf { font-family: "Corm", Georgia, serif; font-style: italic; font-weight: 700; font-size: 120px; color: #fff;
+        text-shadow: 0 4px 20px rgba(0,0,0,.8); transform: skewX(-8deg); }
+      .hk.kw { font-family: "Blk"; font-weight: 900; font-size: 140px; color: __ACC__; letter-spacing: -.03em;
+        text-shadow: 0 6px 24px rgba(0,0,0,.6), 0 0 3px rgba(0,0,0,.6); }
+
+      .tt { position: absolute; inset: 0; background: __BG__; clip-path: inset(0 100% 0 0); }
+      .tt .num { position: absolute; top: 560px; left: 0; right: 0; text-align: center; font-family: "Blk"; font-weight: 900; font-size: 380px;
+        color: __NUM__; letter-spacing: -.04em; line-height: 1; }
+      .tt .box { position: absolute; top: 820px; left: 40px; right: 40px; text-align: center; }
+      .tt .tit { position: relative; text-align: center; font-family: "Blk"; font-weight: 900; font-size: 112px;
+        color: #fff; letter-spacing: -.03em; line-height: 1; text-transform: uppercase; }
+      .tt .sub { position: relative; margin-top: 34px; text-align: center; color: __SUB__; font-family: "Corm", Georgia, serif; font-style: italic;
+        font-weight: 700; font-size: 72px; transform: skewX(-8deg); }
+
+      #out { position: absolute; inset: 0; background: __BG__; clip-path: inset(0 100% 0 0); }
+      #out .o1 { position: absolute; top: 560px; left: 0; right: 0; text-align: center; font-family: "Corm", Georgia, serif; font-style: italic;
+        font-weight: 700; font-size: 84px; color: #fff; transform: skewX(-8deg); }
+      #out .o2 { position: absolute; top: 670px; left: 0; right: 0; text-align: center; font-family: "Blk"; font-weight: 900; font-size: 138px;
+        color: #fff; letter-spacing: -.03em; line-height: .95; text-transform: uppercase; }
+      #out .o3 { position: absolute; top: 960px; left: 0; right: 0; text-align: center; font-family: "Blk"; font-weight: 900; font-size: 52px;
+        color: rgba(255,255,255,.85); }
+      #out .o4 { position: absolute; top: 1150px; left: 90px; right: 90px; background: #fff; border-radius: 26px; padding: 38px 40px; text-align: center;
+        box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+      #out .o4 b { display: block; font-family: "Blk"; font-weight: 900; font-size: 58px; color: #141414; letter-spacing: -.02em; line-height: 1.08; }
+      #out .o4 span { display: block; margin-top: 16px; font-family: "Corm", Georgia, serif; font-style: italic; font-weight: 700; font-size: 54px; color: __INK__; }
+      #logo { position: absolute; inset: 0; background: #000; clip-path: inset(100% 0 0 0); }
+      #logo img { position: absolute; left: 0; top: 230px; width: 1080px; height: auto; transform-origin: 50% 40%; }
+      #logo .cta { position: absolute; top: 1420px; left: 0; right: 0; text-align: center; font-family: "Corm", Georgia, serif; font-style: italic;
+        font-weight: 700; font-size: 66px; color: #fff; transform: skewX(-8deg); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="__DUR__" data-fps="30" data-width="1080" data-height="1920">
+      <div id="bgs">
+__BGS__
+      </div>
+      <div id="grain"></div>
+      <div id="col">
+__CARDS__
+      </div>
+      <div id="pill"><span></span></div>
+      <div id="lab"></div>
+      <div id="hook"></div>
+      <div id="tts"></div>
+      <div id="out">
+        <div class="o1">Primera etapa</div>
+        <div class="o2">terminada</div>
+        <div class="o3">Quedan 3 equipos más por colocar</div>
+        <div class="o4"><b>¿Estás por renovar tu casa o construir?</b><span>Dejá los aires previstos desde la obra</span></div>
+      </div>
+
+      <div id="logo"><img src="fotos/logo.jpg"><div class="cta">Escribime y lo coordinamos</div></div>
+
+      <script src="vendor/gsap.min.js"></script>
+      <script>
+        (function () {
+          const D = __DATA__;
+          const gsap = window.gsap;
+          const tl = gsap.timeline({ paused: true });
+          const q = (t) => Math.round(t * 30) / 30;
+          const $ = (s) => document.querySelector(s);
+
+          // fondos desenfocados (fundido)
+          D.bgs.forEach((b, i) => {
+            tl.fromTo("#bg" + i, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.0, duration: 0.35, ease: "power2.out", immediateRender: false }, q(b.t));
+          });
+
+          // tarjetas tipo collage: entran volando, se quedan apiladas debajo
+          const from = [{ x: -1300, y: 120 }, { x: 1300, y: -80 }, { x: 0, y: 1500 }];
+          const live = [];
+          D.cards.forEach((c, idx) => {
+            const el = "#" + c.id, f = from[c.dir];
+            tl.set(el, { opacity: 1, zIndex: idx + 1 }, q(c.tin));
+            tl.fromTo(el, { x: f.x, y: f.y, rotation: c.rot + (c.dir === 1 ? 14 : -14), scale: 1.08 },
+              { x: 0, y: 0, rotation: c.rot, scale: 1, duration: 0.42, ease: "power3.out", immediateRender: false }, q(c.tin));
+            tl.fromTo(el + " img", { scale: 1.0 }, { scale: 1.09, duration: c.tout - c.tin + 0.3, ease: "none", immediateRender: false }, q(c.tin));
+            // la anterior se achica y oscurece un poco: queda como collage
+            live.forEach((p, k) => {
+              const depth = live.length - k;
+              tl.to("#" + p.id, { scale: 1 - 0.05 * Math.min(depth, 3), x: (depth % 2 ? -1 : 1) * 26 * Math.min(depth, 3), y: -22 * Math.min(depth, 3),
+                duration: 0.4, ease: "power2.out" }, q(c.tin + 0.04));
+              tl.to("#" + p.id + " .dim", { opacity: Math.min(0.18 * depth, 0.55), duration: 0.4 }, q(c.tin + 0.04));
+            });
+            live.push(c);
+            tl.set(el, { opacity: 0 }, q(c.tout + 0.35));
+            if (c.tout && (idx === D.cards.length - 1 || D.cards[idx + 1].tin >= c.tout)) live.length = 0;
+            if (c.id.startsWith("h") && idx === 1) live.length = 0;
+
+            // etiqueta
+            if (c.label) {
+              const lb = document.createElement("div");
+              lb.className = "lb"; lb.id = "l" + c.id; lb.innerHTML = c.label + "<i></i>";
+              $("#lab").appendChild(lb);
+              const t0 = q(c.tin + 0.42);
+              const next = D.cards[idx + 1];
+              const t1 = q(next && next.tin < c.tout ? next.tin : c.tout);
+              tl.fromTo(lb, { opacity: 0, scale: 1.35, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "back.out(2)", immediateRender: false }, t0);
+              tl.fromTo("#l" + c.id + " i", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, q(t0 + 0.08));
+              tl.to(lb, { opacity: 0, y: -20, duration: 0.15 }, q(t1 - 0.12));
+            }
+          });
+
+          // gancho
+          D.hook.forEach((h, i) => {
+            const el = document.createElement("div");
+            el.className = "hk " + h.kind; el.textContent = h.txt; $("#hook").appendChild(el);
+            tl.fromTo(el, { opacity: 0, scale: 1.4, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "back.out(1.8)", immediateRender: false }, q(h.t + 0.25));
+            const end = i === 0 ? D.hook[1].t + 0.05 : 2.7;
+            tl.to(el, { opacity: 0, duration: 0.12 }, q(end));
+          });
+
+          // portadas de sección (barrido rojo) + píldora arriba
+          D.titles.forEach((s, i) => {
+            const el = document.createElement("div");
+            el.className = "tt"; el.id = "tt" + i;
+            el.innerHTML = `<div class="num">${s.num}</div><div class="box"><div class="tit">${s.tit}</div><div class="sub">${s.sub}</div></div>`;
+            $("#tts").appendChild(el);
+            tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "power3.inOut", immediateRender: false }, q(s.t));
+            tl.fromTo(el.querySelector(".tit"), { x: 140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, q(s.t + 0.1));
+            tl.fromTo(el.querySelector(".num"), { scale: 0.7 }, { scale: 1, duration: 0.9, ease: "power2.out", immediateRender: false }, q(s.t + 0.05));
+            tl.fromTo(el.querySelector(".sub"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, q(s.t + 0.3));
+            tl.to(el, { clipPath: "inset(0 0% 0 100%)", duration: 0.28, ease: "power3.inOut" }, q(s.t + s.d - 0.28));
+            tl.call(() => {}, null, q(s.t));
+            tl.set("#pill span", { textContent: s.num + " · " + s.tit }, q(s.t + 0.3));
+            tl.set("#pill", { opacity: 1 }, q(s.t + 0.3));
+            tl.fromTo("#pill", { y: -30 }, { y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, q(s.t + s.d - 0.2));
+          });
+          tl.set("#pill", { opacity: 0 }, q(D.out + 0.3));
+
+          // cierre
+          tl.fromTo("#out", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.inOut", immediateRender: false }, q(D.out));
+          tl.fromTo("#out .o1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, q(D.out + 0.25));
+          tl.fromTo("#out .o2", { scale: 1.4, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, q(D.out + 0.6));
+          tl.fromTo("#out .o3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, q(D.out + 1.1));
+          tl.fromTo("#out .o4", { y: 120, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, q(D.out + 1.75));
+          tl.fromTo("#logo", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.35, ease: "power3.inOut", immediateRender: false }, q(D.out + 4.1));
+          tl.fromTo("#logo img", { scale: 0.82, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, q(D.out + 4.35));
+          tl.fromTo("#logo img", { y: 0 }, { y: -12, duration: 2.6, ease: "sine.inOut", immediateRender: false }, q(D.out + 4.85));
+          tl.fromTo("#logo .cta", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, q(D.out + 5.1));
+          tl.to("#stage", { opacity: 1, duration: 0.01 }, q(D.dur - 0.05));
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["talking-head-recut"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>
