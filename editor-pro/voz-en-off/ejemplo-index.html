@@ -57,10 +57,10 @@
       <div id="map">
         <div id="cam">
           <img src="map13.jpg" style="position:absolute;left:0;top:0;width:2560px;height:4096px"/>
-          <img src="map14.jpg" style="position:absolute;left:0;top:1664px;width:768px;height:1024px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%, #000 62%, transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%, #000 62%, transparent 100%)"/>
+          <img src="map14.jpg" style="position:absolute;left:0;top:1408px;width:1408px;height:1664px;-webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);mask-image:linear-gradient(to bottom, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%)"/>
           <svg width="2560" height="4096" viewBox="0 0 2560 4096" style="position:absolute;left:0;top:0;overflow:visible">
             <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path id="rTay" d="M389 2200 C 560 2290, 760 2250, 1000 2160 S 1500 1960, 1961 1781" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
+              <path id="rTay" d="M389 2200 C 520 2200, 620 2130, 690 2010 S 800 1760, 880 1700" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
               <path id="rMin" d="M389 2200 C 520 2330, 700 2440, 760 2560 S 840 2700, 871 2770" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
               <path id="rTag" d="M389 2200 C 400 2140, 430 2090, 449 2037" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
             </g>
@@ -162,10 +162,10 @@
             typed("#lb" + i, txt, v(a), 34); tl.set("#lb" + i, { opacity: 0 }, q(v(b)));
           });
           // mapa satelital: voz 5.65 – 12.70 · cámara = {x,y,s} en px del mosaico; pines y etiquetas en pantalla (no escalan)
-          const P = { Hos: [389, 2200], Tay: [1961, 1781], Min: [871, 2770], Tag: [449, 2037], Bus: [372, 2172] };
+          const P = { Hos: [389, 2200], Tay: [880, 1700], Min: [871, 2770], Tag: [449, 2037], Bus: [372, 2172] };
           const cam = { x: 389, y: 2185, s: 2.2 };
           const camEl = document.getElementById("cam");
-          const OFF = { Hos: [60, -150], Bus: [-300, 50], Tay: [-420, -170], Min: [50, -130], Tag: [50, -150] };
+          const OFF = { Hos: [50, 6], Bus: [-200, 120], Tay: [-160, -170], Min: [50, -130], Tag: [50, -150] };
           const busPos = { p: 0 };
           const rTay = document.getElementById("rTay");
           function scr(pt) { return [(pt[0] - cam.x) * cam.s + 540, (pt[1] - cam.y) * cam.s + 960]; }
@@ -185,8 +185,8 @@
           // acercado al hostal: deriva lenta (nada de saltos)
           tl.fromTo(cam, { x: 389, y: 2185, s: 2.2 }, { x: 389, y: 2185, s: 2.45, duration: 2.35, ease: "none", onUpdate: apply, immediateRender: false }, q(v(5.65)));
           // se aleja hasta ver toda la zona
-          tl.fromTo(cam, { x: 389, y: 2185, s: 2.45 }, { x: 1170, y: 2280, s: 0.52, duration: 2.6, ease: "power2.inOut", onUpdate: apply, immediateRender: false }, q(v(8.0)));
-          tl.fromTo(cam, { x: 1170, y: 2280, s: 0.52 }, { x: 1170, y: 2280, s: 0.545, duration: 2.1, ease: "none", onUpdate: apply, immediateRender: false }, q(v(10.6)));
+          tl.fromTo(cam, { x: 389, y: 2185, s: 2.45 }, { x: 660, y: 2230, s: 0.83, duration: 2.6, ease: "power2.inOut", onUpdate: apply, immediateRender: false }, q(v(8.0)));
+          tl.fromTo(cam, { x: 660, y: 2230, s: 0.83 }, { x: 660, y: 2230, s: 0.86, duration: 2.1, ease: "none", onUpdate: apply, immediateRender: false }, q(v(10.6)));
           tl.set("#mHos", { opacity: 1 }, q(v(5.7))); tl.fromTo("#mHos svg", { y: -60 }, { y: 0, duration: 0.45, ease: "bounce.out", immediateRender: false }, q(v(5.7)));
           tl.fromTo("#cHos", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, q(v(5.85)));
           tl.fromTo("#cBus", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, q(v(6.15)));
