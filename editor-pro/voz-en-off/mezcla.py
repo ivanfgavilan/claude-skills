@@ -4,12 +4,13 @@ import sys, subprocess, json, os, re, random
 R, VOZ, MUS, OUT = sys.argv[1:5]; OFF = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
 BIB = os.path.expanduser("~/Documents/Editor-Pro/sonidos/biblioteca"); CAT = json.load(open(BIB + "/catalogo.json"))["sonidos"]
 INTRO = sys.argv[6:9]; O = float(INTRO[2]) - float(INTRO[1]) if INTRO else 0.0
-DUR = 52.0 + O; VOZ_FIN = 49.9 + O
-LAB = [0.12, 6.15, 8.78, 16.3, 19.55, 20.65, 24.15, 28.05, 32.6, 35.1, 37.4, 39.4, 41.1, 43.0]
+CFG = json.load(open("mezcla.json")) if os.path.exists("mezcla.json") else {}
+DUR = CFG.get("dur", 52.0) + O; VOZ_FIN = CFG.get("voz_fin", 49.9) + O
+LAB = CFG.get("rotulos", [0.12, 6.15, 8.78, 16.3, 19.55, 20.65, 24.15, 28.05, 32.6, 35.1, 37.4, 39.4, 41.1, 43.0])
 LAB = [0.12] + [t + O for t in LAB[1:]]
 SFX = [(t, "teclado", 0.30) for t in LAB] + [(t + 0.35, "teclado", 0.22) for t in LAB if t not in (19.55, 37.4)]
-SFX += [(t + O, c, vv) for t, c, vv in [(0.05, "whoosh", .5), (5.65, "whoosh", .45), (5.7, "swish", .6), (6.15, "clic", .8), (8.3, "swish", .5),
-        (10.96, "clic", .8), (11.61, "clic", .8), (12.18, "clic", .8), (12.7, "whoosh", .4), (45.3, "whoosh", .5), (46.4, "notificacion", .45)]]
+SFX += [(t + O, c, vv) for t, c, vv in CFG.get("sfx", [(0.05, "whoosh", .5), (5.65, "whoosh", .45), (5.7, "swish", .6), (6.15, "clic", .8), (8.3, "swish", .5),
+        (10.96, "clic", .8), (11.61, "clic", .8), (12.18, "clic", .8), (12.7, "whoosh", .4), (45.3, "whoosh", .5), (46.4, "notificacion", .45)])]
 random.seed(3); ins = []; fc = []
 for i, (t, cat, v) in enumerate(SFX):
     f = random.choice([s["archivo"] for s in CAT if s["cat"] == cat])

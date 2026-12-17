@@ -161,7 +161,7 @@ Herramientas en `voz-en-off/`: `edl.py` (ejemplo de lista de cortes), `cortar.py
 4. `python3 cortar.py <proyecto>` → `public/base.mp4`. Los cuadros se cuentan acumulados (`round(b*30)-round(a*30)`) para que no se corra el sincro.
 5. `index.html` a partir de `ejemplo-index.html` (video muteado + zooms + rótulos + mapa + tarjeta). Las fuentes, siempre con `@font-face` a un archivo local (Impact se copia de `/System/Library/Fonts/Supplemental/Impact.ttf`, Inter 400/700 de los assets de talking-head-recut); sin nombres de fuentes del sistema en el `font-family` o `hyperframes check` falla.
 6. En SVG, si GSAP escala un `<g>` que ya tiene `transform="translate() scale()"`, pisa la escala: poner la escala en un `<g>` interior.
-7. Render `--sdr`, luego `python3 mezcla.py render.mp4 voz.mp3 musica.mp3 final.mp4 [offset]`: voz −15 LUFS, música −23 LUFS que sube al terminar la voz, tecleo en cada rótulo, clic en cada pin, whoosh en entradas.
+7. Render `--sdr`, luego `python3 mezcla.py render.mp4 voz.mp3 musica.mp3 final.mp4 [offset] [intro.mov inicio fin]` (los tiempos de rótulos, sonidos, duración y fin de la voz van en `mezcla.json`, en tiempo de la voz): voz −15 LUFS, música −23 LUFS que sube al terminar la voz, tecleo en cada rótulo, clic en cada pin, whoosh en entradas.
 8. Entregar recomprimido (`-crf 19 -preset slow -movflags +faststart`): el render sale de ~100 MB, así queda ~55 MB.
 
 **Correcciones de Ivan en el reel de Belu (aplicar de entrada):**
@@ -176,6 +176,9 @@ Herramientas en `voz-en-off/`: `edl.py` (ejemplo de lista de cortes), `cortar.py
   - Pines estilo Google Maps (rojo, sombra) + etiquetas en píldora blanca (Inter 700). Rutas blancas con `pathLength="1"` y `strokeDashoffset 1→0`. Ícono de micro azul recorriendo la ruta.
   - **Ubicar cada lugar donde lo reconoce la gente, no en el punto más lejano.** Un parque o zona grande (ej. Tayrona) va donde empieza / donde están las playas conocidas más cercanas (Bahía Concha, Neguanje), no en su otra punta: si no, "parece que queda re lejos". Encuadre final lo más cerrado posible que entren todos los pines (s≈0,8, no 0,5): se ve nítido y se entiende la cercanía.
   - El agua de Esri a veces viene en parches morados: pasar los mosaicos a HSV y llevar los tonos 170–245 (PIL) con saturación > 40 a turquesa (135). El mosaico z14 tiene que cubrir todo el encuadre final, con bordes desvanecidos arriba y abajo.
+- **Guion: ofrecer acortarlo** si la voz pasa de ~40 s o repite muletillas ("súper", "re", "cómodo", "bien ubicado" dos veces). Con el guion corto (34 s) quedó mejor. Al recibir el audio nuevo: transcribir, rehacer `edl.py` frase por frase, y pasar los tiempos de rótulos, mapa, cierre y `mezcla.json` a la voz nueva.
+- Al revisar el guion, preguntar si falta algún lugar que al cliente le importe (en Santa Marta faltaba El Rodadero). Si el audio ya está grabado, sumarlo como pin en el mapa.
+- Tomas de la persona disfrutando (lancha, playa) van al final, en la frase emotiva ("nos sentimos como en casa"), usando solo el tramo donde se le ve la cara.
 - **No repetir la toma de la persona** que ya se usó en la intro (aunque sea otro tramo): se nota. Buscar otra toma o foto.
 - **Fotos con paneo: arrancar CENTRADAS.** Si la foto dura ~1 s, paneo corto alrededor del centro (`x = (iw-1080)*(0.32+0.36*t/d)`), nunca de un costado al otro: si no, se ve la pared y se corta antes de mostrar la habitación.
 - **Punto de entrada de cada toma: donde ya se ve lo importante.** Antes de cerrar el EDL, sacar tiras cada 0,5 s de cada toma y la hoja inicio/medio/fin de cada corte (`base.mp4`). Si el primer cuadro es pared, columna o heladera, mover la entrada. Bajar la velocidad (×1,0–1,2) en tomas cortas para que el ambiente se llegue a ver.
