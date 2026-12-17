@@ -14,7 +14,7 @@ for i, (a, b, c, s0, sp) in enumerate(EDL):
         img = f"tomas/{c}.jpg"
         w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", img], capture_output=True, text=True).stdout.strip().split(","))
         if h / w >= 1.2:
-            vf = f"scale=-2:2112,crop=1080:1920:x='(iw-1080)*t/{d:.3f}':y='(ih-1920)/2',fps=30,{GR}"
+            vf = f"scale=-2:2112,crop=1080:1920:x='(iw-1080)*(0.32+0.36*t/{d:.3f})':y='(ih-1920)/2',fps=30,{GR}"
         else:
             vf = (f"split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:2,eq=brightness=-0.08[bg];"
                   f"[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,fps=30,{GR}")

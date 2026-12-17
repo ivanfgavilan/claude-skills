@@ -21,10 +21,15 @@
       .spk line { stroke: #fff; stroke-width: 8; stroke-linecap: round; filter: drop-shadow(2px 2px 0 #0d0d0d); }
       .yel { color: #ffd23f; }
       /* mapa */
-      #map { position: absolute; inset: 0; z-index: 3; opacity: 0; background: #2bb3d6; overflow: hidden; }
-      #map svg { position: absolute; left: 0; top: 0; }
-      .pinlab { position: absolute; font-family: "Imp"; font-size: 84px; color: #fff; text-transform: uppercase; opacity: 0;
-        -webkit-text-stroke: 3px #0d0d0d; paint-order: stroke fill; text-shadow: 2px 2px 0 #0d0d0d, 4px 4px 0 #0d0d0d, 6px 6px 0 #0d0d0d; white-space: nowrap; }
+      #map { position: absolute; inset: 0; z-index: 3; opacity: 0; background: #0d2a3a; overflow: hidden; }
+      #cam { position: absolute; left: 0; top: 0; width: 2560px; height: 4096px; transform-origin: 0 0; will-change: transform; }
+      .mk { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; }
+      .mk svg { display: block; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+      .busic { width: 64px; height: 64px; border-radius: 50%; background: #1a73e8; border: 5px solid #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+      .chipm { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; font-family: "In"; font-size: 40px; color: #202124; background: #fff;
+        padding: 14px 26px; border-radius: 40px; box-shadow: 0 8px 22px rgba(0,0,0,.4); will-change: transform; }
+      .chipm b { font-weight: 700; }
+      #attr { position: absolute; right: 18px; bottom: 300px; font-family: "In"; font-size: 20px; color: rgba(255,255,255,.75); text-shadow: 0 1px 3px #000; }
       /* instagram */
       #ig { position: absolute; left: 90px; right: 90px; top: 560px; z-index: 5; opacity: 0; background: #fff; border-radius: 44px; padding: 52px 50px 46px;
         box-shadow: 0 30px 80px rgba(0,0,0,.45); font-family: "In"; color: #111; }
@@ -48,44 +53,30 @@
         <video id="bg-video" src="base.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="55.3" data-track-index="1"></video>
       </div>
 
-      <!-- MAPA -->
+      <!-- MAPA (satélite Esri; coordenadas = píxeles z13 relativos al origen del mosaico) -->
       <div id="map">
-        <svg id="msvg" width="1080" height="1920" viewBox="0 0 1080 1920">
-          <defs>
-            <pattern id="olas" width="120" height="60" patternUnits="userSpaceOnUse">
-              <path d="M10 30 q15 -14 30 0 t30 0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
-            </pattern>
-          </defs>
-          <rect width="1080" height="1920" fill="url(#olas)"/>
-          <!-- tierra: costa de abajo-izquierda a arriba-derecha -->
-          <path d="M1080 250 L 960 300 Q 880 380 840 470 Q 760 520 700 600 Q 600 640 520 700 Q 420 690 380 760 Q 330 820 400 880 Q 330 940 300 1040 Q 270 1120 320 1200 Q 260 1300 250 1420 Q 220 1600 180 1920 L 1080 1920 Z"
-                fill="#f1dca6" stroke="#fff" stroke-width="14"/>
-          <path d="M1080 330 Q 980 380 930 470 Q 850 560 780 640 Q 660 720 560 780 Q 470 800 450 880 Q 400 960 380 1060 Q 360 1160 420 1240 Q 360 1380 340 1560 L 330 1920 L 1080 1920 Z" fill="#8fd16f"/>
-          <!-- sierra -->
-          <g fill="#5aa64a" stroke="#3f8a35" stroke-width="6">
-            <path d="M700 1500 L 830 1250 L 960 1500 Z"/><path d="M860 1560 L 990 1300 L 1110 1560 Z"/><path d="M620 1640 L 740 1420 L 860 1640 Z"/>
-          </g>
-          <g fill="#fff"><path d="M800 1308 L 830 1250 L 860 1308 L 845 1300 L 830 1318 L 815 1300 Z"/><path d="M960 1358 L 990 1300 L 1020 1358 L 1005 1350 L 990 1368 L 975 1350 Z"/></g>
-          <!-- rutas -->
-          <g fill="none" stroke-linecap="round">
-            <path id="rTay" d="M520 1170 Q 640 900 830 470" stroke="#ffd23f" stroke-width="14" stroke-dasharray="30 22"/>
-            <path id="rMin" d="M520 1170 Q 700 1220 830 1300" stroke="#ffd23f" stroke-width="14" stroke-dasharray="30 22"/>
-            <path id="rTag" d="M520 1170 Q 430 960 400 790" stroke="#ffd23f" stroke-width="14" stroke-dasharray="30 22"/>
-          </g>
-          <!-- pines -->
-          <g id="pHos" transform="translate(520 1170)"><g transform="scale(1.3)"><circle r="62" fill="#ff4f6d" stroke="#fff" stroke-width="10"/><path d="M-30 8 L0 -24 L30 8 L30 34 L-30 34 Z" fill="#fff"/></g></g>
-          <g id="pTay" transform="translate(830 470)"><g transform="scale(1.35)"><path d="M0 0 C -44 -50 -44 -110 0 -110 C 44 -110 44 -50 0 0 Z" fill="#ff4f6d" stroke="#fff" stroke-width="8"/><circle cy="-74" r="16" fill="#fff"/></g></g>
-          <g id="pMin" transform="translate(830 1300)"><g transform="scale(1.35)"><path d="M0 0 C -44 -50 -44 -110 0 -110 C 44 -110 44 -50 0 0 Z" fill="#ff4f6d" stroke="#fff" stroke-width="8"/><circle cy="-74" r="16" fill="#fff"/></g></g>
-          <g id="pTag" transform="translate(400 790)"><g transform="scale(1.35)"><path d="M0 0 C -44 -50 -44 -110 0 -110 C 44 -110 44 -50 0 0 Z" fill="#ff4f6d" stroke="#fff" stroke-width="8"/><circle cy="-74" r="16" fill="#fff"/></g></g>
-          <!-- micro -->
-          <g id="stop" transform="translate(430 1260)"><rect x="-6" y="-70" width="12" height="80" fill="#0d0d0d"/><rect x="-34" y="-110" width="68" height="50" rx="10" fill="#ffd23f" stroke="#0d0d0d" stroke-width="6"/><text x="0" y="-74" text-anchor="middle" font-family="Imp" font-size="30" fill="#0d0d0d">BUS</text></g>
-          <g id="bus"><rect x="-46" y="-30" width="92" height="56" rx="14" fill="#ffd23f" stroke="#0d0d0d" stroke-width="6"/><rect x="-32" y="-18" width="26" height="18" rx="4" fill="#0d0d0d"/><rect x="4" y="-18" width="26" height="18" rx="4" fill="#0d0d0d"/><circle cx="-24" cy="28" r="10" fill="#0d0d0d"/><circle cx="24" cy="28" r="10" fill="#0d0d0d"/></g>
-        </svg>
-        <div class="pinlab" id="lHos" style="left:600px;top:1035px">TU HOSTAL</div>
-        <div class="pinlab" id="lBus" style="left:120px;top:1330px;font-size:72px">PARADA DEL BUS<br><span style="color:#ffd23f">A 2 CUADRAS</span></div>
-        <div class="pinlab" id="lTay" style="left:500px;top:250px">TAYRONA</div>
-        <div class="pinlab" id="lMin" style="left:720px;top:1320px">MINCA</div>
-        <div class="pinlab" id="lTag" style="left:110px;top:560px">TAGANGA</div>
+        <div id="cam">
+          <img src="map13.jpg" style="position:absolute;left:0;top:0;width:2560px;height:4096px"/>
+          <img src="map14.jpg" style="position:absolute;left:0;top:1664px;width:768px;height:1024px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%, #000 62%, transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%, #000 62%, transparent 100%)"/>
+          <svg width="2560" height="4096" viewBox="0 0 2560 4096" style="position:absolute;left:0;top:0;overflow:visible">
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path id="rTay" d="M389 2200 C 560 2290, 760 2250, 1000 2160 S 1500 1960, 1961 1781" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
+              <path id="rMin" d="M389 2200 C 520 2330, 700 2440, 760 2560 S 840 2700, 871 2770" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
+              <path id="rTag" d="M389 2200 C 400 2140, 430 2090, 449 2037" stroke="#fff" stroke-width="14" pathLength="1" stroke-dasharray="1 1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mk" id="mHos"><svg viewBox="-30 -80 60 84" width="84" height="118"><path d="M0 0 C -26 -30 -28 -52 -28 -54 A 28 28 0 1 1 28 -54 C 28 -52 26 -30 0 0 Z" fill="#ea4335" stroke="#a52714" stroke-width="2.5"/><path d="M-12 -52 L0 -64 L12 -52 L12 -40 L-12 -40 Z" fill="#fff"/></svg></div>
+        <div class="mk" id="mTay"><svg viewBox="-30 -80 60 84" width="64" height="90"><path d="M0 0 C -26 -30 -28 -52 -28 -54 A 28 28 0 1 1 28 -54 C 28 -52 26 -30 0 0 Z" fill="#ea4335" stroke="#a52714" stroke-width="2.5"/><circle cy="-54" r="10" fill="#7a1b0f"/></svg></div>
+        <div class="mk" id="mMin"><svg viewBox="-30 -80 60 84" width="64" height="90"><path d="M0 0 C -26 -30 -28 -52 -28 -54 A 28 28 0 1 1 28 -54 C 28 -52 26 -30 0 0 Z" fill="#ea4335" stroke="#a52714" stroke-width="2.5"/><circle cy="-54" r="10" fill="#7a1b0f"/></svg></div>
+        <div class="mk" id="mTag"><svg viewBox="-30 -80 60 84" width="64" height="90"><path d="M0 0 C -26 -30 -28 -52 -28 -54 A 28 28 0 1 1 28 -54 C 28 -52 26 -30 0 0 Z" fill="#ea4335" stroke="#a52714" stroke-width="2.5"/><circle cy="-54" r="10" fill="#7a1b0f"/></svg></div>
+        <div class="mk" id="mBus"><div class="busic"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#fff" d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-6H6V6h12v5z"/></svg></div></div>
+        <div class="chipm" id="cHos"><b>NOMBRE</b></div>
+        <div class="chipm" id="cBus"><span class="dot">🚌</span><b>Parada del bus</b> · a 2 cuadras</div>
+        <div class="chipm" id="cTay"><b>Parque Tayrona</b></div>
+        <div class="chipm" id="cMin"><b>Minca</b></div>
+        <div class="chipm" id="cTag"><b>Taganga</b></div>
+        <div id="attr">Imágenes: Esri, Maxar, Earthstar Geographics</div>
       </div>
 
       <!-- TEXTOS -->
@@ -160,8 +151,8 @@
           const LAB = [
             [3.9, 5.65, "Súper|*práctico"], [12.85, 16.2, "15 cuadras a pie|*de la bahía"],
             [16.3, 19.45, "Súper cómodo|*y tranquilo"], [19.55, 20.6, "*Galería"], [20.65, 24.05, "Sala de estar|*re linda"],
-            [24.15, 27.95, "Cocina|*bien equipada"], [28.05, 32.5, "Muy buen|*WiFi"], [32.6, 35.05, "Habitaciones|*para 2"],
-            [35.1, 37.35, "Compartidas|*de 3 o 4"], [37.4, 38.4, "*Todo impecable"], [39.4, 41.0, "Como en|*casa"],
+            [24.15, 27.95, "Cocina|*bien equipada"], [28.05, 32.5, "Muy buen|*WiFi"], [32.6, 34.58, "Habitaciones|*para 2"],
+            [34.62, 37.35, "Compartidas|*de 3 o 4"], [37.4, 38.4, "*Todo impecable"], [39.4, 41.0, "Como en|*casa"],
             [41.1, 42.7, "Súper|*recomendado"], [43.0, 45.2, "Bien ubicado en|*Ciudad"],
           ];
           LAB.forEach(([a, b, txt], i) => {
@@ -170,32 +161,49 @@
             document.getElementById("stage").appendChild(lbl);
             typed("#lb" + i, txt, v(a), 34); tl.set("#lb" + i, { opacity: 0 }, q(v(b)));
           });
-          // mapa: voz 5.65 – 12.70
+          // mapa satelital: voz 5.65 – 12.70 · cámara = {x,y,s} en px del mosaico; pines y etiquetas en pantalla (no escalan)
+          const P = { Hos: [389, 2200], Tay: [1961, 1781], Min: [871, 2770], Tag: [449, 2037], Bus: [372, 2172] };
+          const cam = { x: 389, y: 2185, s: 2.2 };
+          const camEl = document.getElementById("cam");
+          const OFF = { Hos: [60, -150], Bus: [-300, 50], Tay: [-420, -170], Min: [50, -130], Tag: [50, -150] };
+          const busPos = { p: 0 };
+          const rTay = document.getElementById("rTay");
+          function scr(pt) { return [(pt[0] - cam.x) * cam.s + 540, (pt[1] - cam.y) * cam.s + 960]; }
+          function apply() {
+            camEl.style.transform = `translate(${540 - cam.x * cam.s}px, ${960 - cam.y * cam.s}px) scale(${cam.s})`;
+            for (const k of ["Hos", "Tay", "Min", "Tag"]) {
+              const [x, y] = scr(P[k]); const m = document.getElementById("m" + k), w = m.offsetWidth || 64, h = m.offsetHeight || 90;
+              m.style.transform = `translate(${x - w / 2}px, ${y - h + 4}px)`;
+              const c = document.getElementById("c" + k); if (c) c.style.transform = `translate(${x + OFF[k][0]}px, ${y + OFF[k][1]}px)`;
+            }
+            const L = rTay.getTotalLength(), q0 = rTay.getPointAtLength(L * busPos.p), [bx, by] = scr([q0.x, q0.y]);
+            document.getElementById("mBus").style.transform = `translate(${bx - 37}px, ${by - 37}px)`;
+            const [sx, sy] = scr(P.Bus); document.getElementById("cBus").style.transform = `translate(${sx + OFF.Bus[0]}px, ${sy + OFF.Bus[1]}px)`;
+          }
+          apply();
           tl.set("#map", { opacity: 1 }, q(v(5.65))); tl.set("#map", { opacity: 0 }, q(v(12.7)));
-          tl.fromTo("#msvg", { scale: 1.25, transformOrigin: "520px 1170px" }, { scale: 1.0, duration: 7.05, ease: "power2.out", immediateRender: false }, q(v(5.65)));
-          ["#rTay", "#rMin", "#rTag", "#pTay", "#pMin", "#pTag", "#bus", "#stop"].forEach((r) => tl.set(r, { opacity: 0 }, 0));
-          tl.fromTo("#pHos", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(v(5.7)));
-          tl.fromTo("#lHos", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, q(v(5.75)));
-          tl.set("#stop", { opacity: 1 }, q(v(6.15)));
-          tl.fromTo("#stop", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(v(6.15)));
-          tl.fromTo("#lBus", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)", immediateRender: false }, q(v(6.2)));
-          tl.to("#lBus", { opacity: 0, duration: 0.2 }, q(v(10.6)));
-          const pop = (route, pin, lab, t) => {
-            tl.set(route, { opacity: 1 }, q(v(t - 0.3)));
-            tl.fromTo(route, { strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, q(v(t - 0.3)));
-            tl.set(pin, { opacity: 1 }, q(v(t)));
-            tl.fromTo(pin, { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, q(v(t)));
-            tl.fromTo(lab, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.5)", immediateRender: false }, q(v(t + 0.05)));
+          // acercado al hostal: deriva lenta (nada de saltos)
+          tl.fromTo(cam, { x: 389, y: 2185, s: 2.2 }, { x: 389, y: 2185, s: 2.45, duration: 2.35, ease: "none", onUpdate: apply, immediateRender: false }, q(v(5.65)));
+          // se aleja hasta ver toda la zona
+          tl.fromTo(cam, { x: 389, y: 2185, s: 2.45 }, { x: 1170, y: 2280, s: 0.52, duration: 2.6, ease: "power2.inOut", onUpdate: apply, immediateRender: false }, q(v(8.0)));
+          tl.fromTo(cam, { x: 1170, y: 2280, s: 0.52 }, { x: 1170, y: 2280, s: 0.545, duration: 2.1, ease: "none", onUpdate: apply, immediateRender: false }, q(v(10.6)));
+          tl.set("#mHos", { opacity: 1 }, q(v(5.7))); tl.fromTo("#mHos svg", { y: -60 }, { y: 0, duration: 0.45, ease: "bounce.out", immediateRender: false }, q(v(5.7)));
+          tl.fromTo("#cHos", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, q(v(5.85)));
+          tl.fromTo("#cBus", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, q(v(6.15)));
+          tl.to("#cBus", { opacity: 0, duration: 0.25 }, q(v(8.0)));
+          // micro por la ruta a Tayrona mientras se aleja
+          tl.set("#rTay", { strokeDashoffset: 1, opacity: 0.95 }, 0);
+          tl.set("#mBus", { opacity: 1 }, q(v(8.2)));
+          tl.fromTo(busPos, { p: 0 }, { p: 1, duration: 2.7, ease: "power1.inOut", onUpdate: apply, immediateRender: false }, q(v(8.2)));
+          tl.fromTo("#rTay", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.7, ease: "power1.inOut", immediateRender: false }, q(v(8.2)));
+          tl.to("#mBus", { opacity: 0, duration: 0.2 }, q(v(10.9)));
+          ["#rMin", "#rTag"].forEach((r) => tl.set(r, { strokeDashoffset: 1, opacity: 0.95 }, 0));
+          const pin = (k, t, route) => {
+            if (route) tl.fromTo(route, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, q(v(t - 0.35)));
+            tl.set("#m" + k, { opacity: 1 }, q(v(t))); tl.fromTo("#m" + k + " svg", { y: -60 }, { y: 0, duration: 0.45, ease: "bounce.out", immediateRender: false }, q(v(t)));
+            tl.fromTo("#c" + k, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, q(v(t + 0.1)));
           };
-          pop("#rTay", "#pTay", "#lTay", 10.96); pop("#rMin", "#pMin", "#lMin", 11.61); pop("#rTag", "#pTag", "#lTag", 12.18);
-          // micro: sale de la parada y recorre hacia Tayrona ("te lleva para todos lados")
-          tl.set("#bus", { opacity: 1 }, q(v(8.3)));
-          const rt = document.getElementById("rTay"), L = rt.getTotalLength(), bus = { p: 0 };
-          tl.to(bus, { p: 1, duration: 2.4, ease: "power1.inOut", onUpdate: () => {
-            const pt = rt.getPointAtLength(L * bus.p);
-            document.getElementById("bus").setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-          } }, q(v(8.3)));
-          tl.set("#bus", { opacity: 0 }, q(v(10.9)));
+          pin("Tay", 10.96); pin("Min", 11.61, "#rMin"); pin("Tag", 12.18, "#rTag");
           // cierre Instagram: voz 45.2 – fin
           tl.fromTo("#vw video", { filter: "blur(0px) brightness(1)" }, { filter: "blur(14px) brightness(0.7)", duration: 0.35, immediateRender: false }, q(v(45.2)));
           tl.fromTo("#ig", { opacity: 0, y: 140, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, q(v(45.3)));
