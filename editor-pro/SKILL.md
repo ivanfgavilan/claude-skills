@@ -187,7 +187,21 @@ Herramientas en `voz-en-off/`: `edl.py` (ejemplo de lista de cortes), `cortar.py
 
 **Música para este formato:** tropical house / summer house de Pixabay con energía pareja desde el segundo 0 (medir con `volumedetect` cada 4 s; descartar los que arrancan con intro floja). Usada: "Tropical House" de The_Mountain (`island-tropical-house-593082`). Para bajar de Pixabay: leer la página del tema con `fetch` desde el navegador, sacar `audio/AAAA/MM/DD/audio_xxx.mp3` y bajarlo con curl con User-Agent de navegador y referer pixabay.
 
+## Animaciones 3D (Three.js dentro de HyperFrames)
+Para tapar tomas que faltan (pantalla negra, plano que "se nota IA") o explicar algo técnico, hacer planos 3D en vez de 2D planos: se ven de otro nivel.
+- `bash <skill>/3d/preparar_3d.sh <proyecto>/anim` → Three.js local (sin CDN), GSAP y fuentes. Partir de `3d/ejemplo-3d.html` (reel de detailing de Manuel: arañazos, corte de capas con cerámico, gotas que resbalan, cierre con precio y tarjeta "ESCRÍBEME").
+- Todo es función del tiempo: `renderAt(t)` llamado desde `hf-seek` y desde un tween de GSAP (`onUpdate`) del mismo timeline donde van los textos HTML. Nunca `requestAnimationFrame`.
+- Calidad de cine: `ACESFilmicToneMapping`, `MeshPhysicalMaterial` con `clearcoat` (pintura de auto), bloom suave (`UnrealBloomPass` 0.3/0.55/0.82). El entorno se arma con una escena propia (ej. el techo de hexágonos LED del taller del cliente) y se hornea con `pmrem.fromScene(envScene, 0, 0.1, 100, { size: 1024 })` — con el tamaño por defecto (256) los reflejos salen pixelados.
+- Un `PointLight` fuerte quema todo: intensidad 2–8 y el brillo que lo den los reflejos del entorno. Para que el reflejo caiga en el centro del cuadro, ubicar la luz con la fórmula espejo (`aimKey`).
+- Vertical 9:16: los objetos anchos (un corte de capas) no entran. Cámara cerca y de costado, el objeto saliéndose del cuadro, y las etiquetas en un margen fijo (x=70) a la altura proyectada de cada capa.
+- Gotas de agua: semiesfera achatada con `transmission: 1, ior: 1.33`; se leen sobre pintura de color (rojo) con cámara rasante, no mirando de arriba (de arriba solo se ve el reflejo).
+- Iterar con `hyperframes snapshot` (1 cuadro por plano) hasta que se entienda sin la voz: la primera versión casi nunca se entiende.
+- Render aparte (`--sdr`), cortar cada plano a `public/stock/NN.mp4` y meterlos por `"stock"` en `proyecto.json`.
+- Referencia de técnicas de cine en Three.js: skill "threejs-cinematic-scenes" (github.com/michaelheina/threejs-cinematic-skill-for-agents).
+
 ## Aprendido en talking-heads (Manuel, dic 2026)
+- Si al final la pantalla queda en negro (el cliente no pudo generar su imagen), cubrir ese tramo con animación 3D a pantalla completa con la voz encima, cerrando con la tarjeta del CTA.
+- Recortar silencios > 0,3 s dejando 0,06 s de aire a cada lado (`silencedetect=n=-30dB:d=0.2`), con fundidos de 10 ms en el audio para que no haga clic.
 - Si una toma "se nota IA" o es floja, taparla ENTERA con animaciones a pantalla completa (no superpuestas), una por cosa que nombra la voz, renderizadas en una composición aparte, cortadas a `public/stock/NN.mp4` y metidas por `"stock"` en `proyecto.json`.
 - Remera blanca: los subtítulos no se leen encima. Bajar `subs_top` a la zona oscura (pantalón, ~1570) y reforzar la sombra.
 - Si mandan un tema comercial (rap, hits): hacer la versión principal con música libre y la otra aparte, avisando que en anuncios de Meta lo pueden silenciar y que la letra pisa la voz.

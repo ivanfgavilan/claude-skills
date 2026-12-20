@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="vendor/gsap.min.js"></script>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/jsm/" } }
+</script>
+<style>
+  @font-face { font-family: "InterBlk"; src: url("fonts/inter-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "InterB"; src: url("fonts/Inter-700-latin.woff2") format("woff2"); font-weight: 700; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050507; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  .lay { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; }
+  #kick { top: 330px; font-family: "InterBlk", sans-serif; font-size: 84px; color: #fff; letter-spacing: 2px;
+          text-shadow: 0 6px 30px rgba(0,0,0,.8); }
+  #kick span { display: inline-block; }
+  #price { top: 440px; font-family: "InterBlk", sans-serif; font-size: 220px; color: #ffc31f; letter-spacing: -4px;
+           text-shadow: 0 0 40px rgba(255,195,31,.55), 0 10px 40px rgba(0,0,0,.9); }
+  #shield { position: absolute; left: 390px; top: 700px; width: 300px; height: 300px; opacity: 0; }
+  #card { position: absolute; left: 90px; top: 560px; width: 900px; height: 760px; border-radius: 56px; opacity: 0;
+          background: linear-gradient(160deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+          border: 2px solid rgba(255,255,255,.35); box-shadow: 0 40px 120px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.5);
+          backdrop-filter: blur(18px); }
+  #bub { position: absolute; left: 330px; top: 70px; width: 240px; height: 240px; }
+  #ctaT { position: absolute; left: 0; top: 330px; width: 900px; text-align: center; font-family: "InterBlk", sans-serif;
+          font-size: 128px; color: #fff; letter-spacing: 1px; }
+  #ctaS { position: absolute; left: 0; top: 490px; width: 900px; text-align: center; font-family: "InterB", sans-serif;
+          font-size: 50px; color: rgba(255,255,255,.9); }
+  #btn { position: absolute; left: 160px; top: 600px; width: 580px; height: 110px; border-radius: 60px; background: #25d366;
+         font-family: "InterB", sans-serif; font-size: 50px; color: #fff; line-height: 110px; text-align: center;
+         box-shadow: 0 14px 40px rgba(37,211,102,.5); }
+  #rip { position: absolute; left: 640px; top: 1210px; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+         border: 8px solid #fff; opacity: 0; }
+  #hand { position: absolute; left: 640px; top: 1210px; width: 150px; height: 150px; opacity: 0; }
+  .lbl { position: absolute; font-family: "InterB", sans-serif; font-size: 52px; color: #fff; opacity: 0; white-space: nowrap;
+         text-shadow: 0 3px 14px rgba(0,0,0,.9); }
+  .lbl i { display: inline-block; width: 0px; height: 4px; background: #fff; vertical-align: middle; margin-right: 14px; }
+  .lbl.gold { color: #ffc31f; font-family: "InterBlk", sans-serif; font-size: 56px; } .lbl.gold i { background: #ffc31f; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="anim3d" data-start="0" data-duration="10.62" data-fps="30" data-width="1080" data-height="1920">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="lay" id="kick"><span>QUE</span> <span>SIGA</span> <span>VALIENDO</span></div>
+  <div class="lay" id="price">0 €</div>
+  <svg id="shield" viewBox="0 0 100 100" fill="none">
+    <path id="shP" d="M50 8 L84 20 V48 C84 70 68 84 50 92 C32 84 16 70 16 48 V20 Z" stroke="#ffc31f" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    <path id="shC" d="M34 50 L46 62 L68 38" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  </svg>
+  <div id="card">
+    <svg id="bub" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#25d366"/>
+      <path d="M30 34 h40 a6 6 0 0 1 6 6 v18 a6 6 0 0 1 -6 6 h-22 l-12 10 v-10 h-6 a6 6 0 0 1 -6 -6 v-18 a6 6 0 0 1 6 -6 z" fill="#fff"/>
+      <circle cx="40" cy="49" r="3.4" fill="#25d366"/><circle cx="50" cy="49" r="3.4" fill="#25d366"/><circle cx="60" cy="49" r="3.4" fill="#25d366"/></svg>
+    <div id="ctaT">ESCRÍBEME</div>
+    <div id="ctaS">Te explico cómo lo hacemos</div>
+    <div id="btn">Enviar mensaje →</div>
+  </div>
+  <div id="rip"></div>
+  <svg id="hand" viewBox="0 0 100 100"><path d="M38 14 a7 7 0 0 1 14 0 v30 l18 4 a8 8 0 0 1 7 9 l-4 24 a10 10 0 0 1 -10 9 h-22 a10 10 0 0 1 -8 -4 l-16 -22 a6 6 0 0 1 9 -8 l12 10 z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div id="fade"></div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+// ---- tiempos de los planos (locales) ----
+const A = 0, B = 1.55, C = 4.53, D = 6.21, END = 10.62;
+const W = 1080, H = 1920;
+
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+// rng con semilla
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+// ---- entorno: el taller (techo de hexágonos de LED + paneles laterales) horneado en un mapa de entorno ----
+function hexRing(r, w) {
+  const s = new THREE.Shape(), h = new THREE.Path();
+  for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i; (i ? s.lineTo : s.moveTo).call(s, Math.cos(a) * r, Math.sin(a) * r); }
+  for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i; (i ? h.lineTo : h.moveTo).call(h, Math.cos(a) * (r - w), Math.sin(a) * (r - w)); }
+  s.holes.push(h); return new THREE.ShapeGeometry(s);
+}
+const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0x030304);
+const led = new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 1, 1).multiplyScalar(2.2), side: THREE.DoubleSide });
+const ring = hexRing(0.62, 0.07);
+for (let q = -7; q <= 7; q++) for (let r = -7; r <= 7; r++) {
+  const x = 1.1 * 1.5 * 0.62 * q, z = 1.1 * Math.sqrt(3) * 0.62 * (r + q / 2);
+  if (x * x + z * z > 42) continue;
+  const m = new THREE.Mesh(ring, led); m.rotation.x = Math.PI / 2; m.position.set(x, 4, z); envScene.add(m);
+}
+for (const sx of [-6, 6]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.92, 1).multiplyScalar(1.6), side: THREE.DoubleSide }));
+  p.position.set(sx, 1.5, 0); p.rotation.y = Math.PI / 2; envScene.add(p); }
+const warm = new THREE.Mesh(new THREE.PlaneGeometry(10, 1.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.75, 0.3).multiplyScalar(0.9), side: THREE.DoubleSide }));
+warm.position.set(0, 0.6, -8);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(envScene, 0.0, 0.1, 100, { size: 1024 }).texture;
+
+const scene = new THREE.Scene();
+scene.environment = envTex; scene.background = envTex; scene.backgroundBlurriness = 0.5; scene.backgroundIntensity = 0.35;
+
+// ---- la pintura: un capó negro con curva ----
+const geo = new THREE.PlaneGeometry(9, 14, 220, 320); geo.rotateX(-Math.PI / 2);
+{ const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, -0.045 * x * x - 0.012 * z * z); } geo.computeVertexNormals(); }
+const paint = new THREE.MeshPhysicalMaterial({ color: 0x060608, metalness: 0.55, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.3 });
+const panel = new THREE.Mesh(geo, paint); scene.add(panel);
+const key = new THREE.PointLight(0xffffff, 60, 0, 2); key.position.set(0.3, 3.2, -0.6); scene.add(key);
+scene.add(new THREE.HemisphereLight(0x8899aa, 0x050505, 0.25));
+
+// ---- micro arañazos (holograma circular alrededor del reflejo) ----
+function scratchTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 2048; const g = c.getContext("2d");
+  g.translate(1024, 1024); g.lineCap = "round";
+  for (let i = 0; i < 1400; i++) {
+    const r = 40 + Math.pow(rnd(), 0.8) * 960, a0 = rnd() * Math.PI * 2, len = (0.05 + rnd() * 0.35);
+    g.strokeStyle = `rgba(255,255,255,${(0.08 + rnd() * 0.35) * (1 - r / 1100)})`; g.lineWidth = 0.8 + rnd() * 1.6;
+    g.beginPath(); g.arc(0, 0, r, a0, a0 + len); g.stroke();
+  }
+  for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(255,255,255,${0.1 + rnd() * 0.2})`; g.lineWidth = 0.7;
+    const x = (rnd() - 0.5) * 1800, y = (rnd() - 0.5) * 1800, a = rnd() * 6.28, l = 40 + rnd() * 220;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+const scrMat = new THREE.MeshBasicMaterial({ map: scratchTex(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xd8dcff });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), scrMat); scr.rotation.x = -Math.PI / 2; scene.add(scr);
+
+// ---- capa cerámica: vidrio iridiscente + red de hexágonos que se enciende al sellar ----
+const ceramic = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.02, 4.2), new THREE.MeshPhysicalMaterial({
+  color: 0xffffff, metalness: 0, roughness: 0.02, transmission: 1, thickness: 0.05, ior: 1.5, iridescence: 1, iridescenceIOR: 1.35,
+  iridescenceThicknessRange: [180, 720], transparent: true, opacity: 0, envMapIntensity: 1.6 }));
+scene.add(ceramic);
+function hexTex() {
+  const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d");
+  const R = 44, hw = Math.sqrt(3) * R; g.strokeStyle = "rgba(255,210,90,1)"; g.lineWidth = 4; g.shadowColor = "#ffc31f"; g.shadowBlur = 12;
+  for (let row = -1; row < 1024 / (1.5 * R) + 1; row++) for (let col = -1; col < 1024 / hw + 1; col++) {
+    const cx = col * hw + (row % 2 ? hw / 2 : 0), cy = row * 1.5 * R; g.beginPath();
+    for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; (i ? g.lineTo : g.moveTo).call(g, cx + Math.cos(a) * R * 0.92, cy + Math.sin(a) * R * 0.92); }
+    g.closePath(); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const hexMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { map: { value: hexTex() }, prog: { value: 0 }, glow: { value: 0 } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: `uniform sampler2D map; uniform float prog; uniform float glow; varying vec2 vUv;
+    void main(){ float d=distance(vUv,vec2(.5)); float front=smoothstep(prog-.12,prog,d)*(1.-step(prog,d));
+      float inside=1.-smoothstep(prog-.01,prog,d); vec4 c=texture2D(map,vUv*1.3);
+      float a=c.a*(front*1.6+inside*glow)*(1.-smoothstep(.42,.5,d)); gl_FragColor=vec4(c.rgb*1.2,a); }` });
+const hexes = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), hexMat); hexes.rotation.x = -Math.PI / 2; scene.add(hexes);
+// barrido de luz
+const sweepMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { pos: { value: -1 }, k: { value: 0 } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform float pos; uniform float k; varying vec2 vUv; void main(){ float d=abs((vUv.x+vUv.y)*.5-pos); float a=exp(-d*d*900.)*k; gl_FragColor=vec4(vec3(1.,.96,.85)*a,a); }" });
+const sweep = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), sweepMat); sweep.rotation.x = -Math.PI / 2; scene.add(sweep);
+
+// ---- corte de capas (plano B): chapa, imprimación, pintura, barniz y la capa cerámica que baja ----
+const slab = new THREE.Group(); scene.add(slab);
+function layer(y0, y1, mat) { const m = new THREE.Mesh(new THREE.BoxGeometry(2.0, y1 - y0, 1.5), mat); m.position.y = (y0 + y1) / 2; slab.add(m); return m; }
+layer(0, 0.42, new THREE.MeshStandardMaterial({ color: 0x9aa0a8, metalness: 1, roughness: 0.35 }));
+layer(0.42, 0.58, new THREE.MeshStandardMaterial({ color: 0xc9c7c0, roughness: 0.85 }));
+layer(0.58, 0.84, new THREE.MeshPhysicalMaterial({ color: 0xc0121a, metalness: 0.3, roughness: 0.35, clearcoat: 0.4 }));
+const clearL = layer(0.84, 1.02, new THREE.MeshPhysicalMaterial({ color: 0xd6e6ff, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.42, clearcoat: 1, envMapIntensity: 1.6 }));
+const cer = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.11, 1.5), new THREE.MeshPhysicalMaterial({ color: 0xfff6dd, transmission: 1, roughness: 0.0, thickness: 0.05, ior: 1.55,
+  iridescence: 1, iridescenceIOR: 1.4, iridescenceThicknessRange: [200, 700], envMapIntensity: 2.0 })); slab.add(cer);
+const slabScr = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.5), new THREE.MeshBasicMaterial({ map: scrMat.map, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+slabScr.rotation.x = -Math.PI / 2; slabScr.position.y = 1.023; slab.add(slabScr);
+const lbl = [["Pintura", 0.71], ["Barniz", 0.93], ["Cerámico", 1.075]].map(([txt, y], i) => {
+  const d = document.createElement("div"); d.className = "lbl" + (i === 2 ? " gold" : ""); d.innerHTML = `<i></i>${txt}`;
+  document.getElementById("stage").appendChild(d); return { d, y };
+});
+const pv = new THREE.Vector3();
+function placeLabels(show) { lbl.forEach((l, i) => {
+  pv.set(-0.15, l.y, 0.75).applyMatrix4(slab.matrixWorld).project(camera);
+  l.d.style.left = "70px"; l.d.style.top = ((1 - pv.y) / 2 * H - 30) + "px"; l.d.style.opacity = show[i]; }); }
+
+// ---- gotas de agua ----
+const dropMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.0, transmission: 1, thickness: 0.25, ior: 1.33, envMapIntensity: 2.2, specularIntensity: 1 });
+const dropGeo = new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2);
+const drops = [];
+for (let i = 0; i < 70; i++) {
+  const r = 0.025 + Math.pow(rnd(), 2.2) * 0.11, m = new THREE.Mesh(dropGeo, dropMat);
+  m.scale.set(r, r * 0.62, r * (1 + rnd() * 0.15)); scene.add(m);
+  drops.push({ m, r, x: (rnd() - 0.5) * 3.4, z0: (rnd() - 0.5) * 4.5, delay: rnd() * 0.9, acc: 0.6 + rnd() * 1.6 });
+}
+const surfY = (x, z) => -0.045 * x * x - 0.012 * z * z;
+
+// ---- postproceso: bloom suave para los LED ----
+const comp = new EffectComposer(renderer); comp.setPixelRatio(1); comp.setSize(W, H);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.01, 100);
+comp.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.32, 0.55, 0.82); comp.addPass(bloom);
+comp.addPass(new OutputPass());
+
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (v) => { v = cl(v); return v * v * (3 - 2 * v); };
+const out3 = (v) => 1 - Math.pow(1 - cl(v), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+function look(px, py, pz, tx, ty, tz, fov) { camera.position.set(px, py, pz); camera.lookAt(tx, ty, tz); if (fov) { camera.fov = fov; camera.updateProjectionMatrix(); } }
+
+function aimKey(tx, tz) { // pone la luz para que su reflejo caiga justo en (tx, tz)
+  const c = camera.position, Ly = 3.0; key.position.set(tx + (tx - c.x) * Ly / c.y, Ly, tz + (tz - c.z) * Ly / c.y);
+  scr.position.set(tx, surfY(tx, tz) + 0.004, tz);
+}
+function renderAt(t) {
+  scrMat.opacity = 0; ceramic.visible = false; hexMat.uniforms.prog.value = 0; hexMat.uniforms.glow.value = 0; hexes.visible = false; sweep.visible = false;
+  sweepMat.uniforms.k.value = 0; drops.forEach((d) => (d.m.visible = false)); panel.rotation.x = 0; panel.visible = true; slab.visible = false;
+  paint.clearcoatRoughness = 0.02; paint.roughness = 0.32; paint.envMapIntensity = 1.3; paint.color.setHex(0x060608); paint.metalness = 0.55; canvas.style.filter = "none"; scene.background = envTex; key.intensity = 2; placeLabels([0, 0, 0]);
+
+  if (t < B) { // A · micro arañazos: macro que se acerca al reflejo de la luz
+    const k = (t - A) / (B - A);
+    look(0.05, lerp(0.95, 0.62, k), lerp(1.45, 0.98, k), 0, 0, -0.12, 30);
+    aimKey(0, -0.12); key.intensity = 7; paint.clearcoatRoughness = 0.1;
+    scr.scale.setScalar(0.55); scrMat.opacity = 0.35 + ease(k / 0.6) * 1.0;
+  } else if (t < C) { // B · corte de capas: la capa cerámica baja y sella
+    const u = t - B, k = u / (C - B);
+    panel.visible = false; slab.visible = true; scene.background = null;
+    const ang = lerp(-0.42, -0.3, k);
+    look(lerp(1.75, 1.45, k), lerp(1.55, 1.4, k), lerp(2.75, 2.55, k), 0.1, 0.72, 0.0, 42); key.position.set(1.5, 3.2, 2.6); key.intensity = 22;
+    slab.updateMatrixWorld();
+    const seal = 1.15, land = out3((u - 0.2) / (seal - 0.2));
+    cer.position.y = lerp(2.6, 1.075, land); cer.rotation.set(lerp(0.3, 0, land), lerp(-0.4, 0, land), lerp(0.12, 0, land));
+    slabScr.material.opacity = u < seal ? 0.9 : 0.9 * (1 - ease((u - seal) / 0.35));
+    hexes.visible = true; hexes.position.set(0, 1.132, 0); hexes.scale.set(2.0 / 4.2, 1.5 / 4.2, 1);
+    hexMat.uniforms.prog.value = u < seal ? 0 : out3((u - seal) / 0.6) * 0.75;
+    hexMat.uniforms.glow.value = u < seal ? 0 : 0.35 * (1 - ease((u - seal - 0.3) / 0.9)) + 0.06;
+    sweep.visible = true; sweep.position.set(0, 1.135, 0); sweep.scale.set(2.0 / 4.2, 1.5 / 4.2, 1);
+    sweepMat.uniforms.k.value = u > seal + 0.25 ? 1 : 0; sweepMat.uniforms.pos.value = lerp(-0.1, 1.1, ease((u - seal - 0.25) / 0.9));
+    placeLabels([ease((u - 0.0) / 0.3), ease((u - 0.25) / 0.3), ease((u - seal - 0.1) / 0.3)]);
+  } else if (t < D) { // C · el agua resbala
+    const u = t - C, k = u / (D - C);
+    panel.rotation.x = 0.12; paint.envMapIntensity = 0.5; paint.color.setHex(0xb0121a); paint.metalness = 0.25; key.position.set(0.4, 3, -2.5); key.intensity = 6;
+    look(-0.05, lerp(0.3, 0.26, k), lerp(1.95, 1.75, k), 0.05, -0.12, -1.2, 32);
+    drops.forEach((d) => {
+      const s = Math.max(0, u + 1.0 - d.delay); const z = d.z0 * 0.8 - 1.0 + 0.35 * d.acc * s * s;
+      if (z > 1.45) return; d.m.visible = true; const y = surfY(d.x * 0.6, z);
+      d.m.position.set(d.x * 0.6, y + 0.001, z).applyAxisAngle(new THREE.Vector3(1, 0, 0), 0.12);
+      d.m.rotation.x = 0.12; const st = 1 + Math.min(0.7, d.acc * s * 0.3); d.m.scale.set(d.r * 0.55, d.r * 0.36, d.r * 0.55 * st);
+    });
+  } else { // D · cierre: travelling sobre el capó con gotas
+    const u = t - D, k = u / (END - D);
+    look(lerp(-0.5, 0.25, k), lerp(2.3, 1.9, k), lerp(2.7, 2.1, k), 0.1, 0, -0.7, 34); paint.envMapIntensity = 0.9;
+    drops.forEach((d, i) => { if (i % 2) return; d.m.visible = true; const z = d.z0 * 0.8 - 1.2; d.m.position.set(d.x * 1.3, surfY(d.x * 1.3, z) + 0.001, z); d.m.scale.set(d.r, d.r * 0.6, d.r); });
+    const bl = ease((u - 2.3) / 0.35) * 7; if (bl > 0.05) canvas.style.filter = `blur(${bl.toFixed(2)}px) brightness(${(1 - bl / 30).toFixed(3)})`;
+  }
+  comp.render();
+}
+
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+
+// ---- capas HTML (GSAP) ----
+const q = (t) => Math.round(t * 30) / 30;
+const tl = gsap.timeline({ paused: true });
+const drv = { t: 0 };
+tl.fromTo(drv, { t: 0 }, { t: END, duration: END, ease: "none", onUpdate: () => renderAt(drv.t) }, 0);
+// cierre: "QUE SIGA VALIENDO / 40.000 €" + escudo
+tl.set("#kick", { opacity: 1 }, q(D + 0.08));
+tl.fromTo("#kick span", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, stagger: 0.12, ease: "power3.out", immediateRender: false }, q(D + 0.08));
+const cnt = { v: 0 }, price = document.getElementById("price");
+tl.fromTo("#price", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, q(D + 0.5));
+tl.fromTo(cnt, { v: 0 }, { v: 40000, duration: 0.9, ease: "power2.out", immediateRender: false, onUpdate: () => { price.textContent = Math.round(cnt.v / 100) * 100 === 0 ? "0 €" : (Math.round(cnt.v / 100) * 100).toLocaleString("de-DE") + " €"; } }, q(D + 0.5));
+tl.set("#shield", { opacity: 1 }, q(D + 1.35));
+tl.fromTo("#shP", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut", immediateRender: false }, q(D + 1.35));
+tl.fromTo("#shC", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, q(D + 1.75));
+tl.fromTo("#shield", { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, q(D + 2.0));
+tl.to("#kick, #price, #shield", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, q(D + 2.3));
+// tarjeta "ESCRÍBEME"
+tl.fromTo("#card", { opacity: 0, y: 160, rotationX: 25, scale: 0.88 }, { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, q(D + 2.42));
+tl.fromTo("#bub", { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)", immediateRender: false }, q(D + 2.55));
+tl.fromTo("#ctaT", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, q(D + 2.6));
+tl.fromTo("#ctaS", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, q(D + 3.0));
+tl.fromTo("#btn", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, q(D + 3.1));
+tl.fromTo("#hand", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: 0, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, q(D + 3.35));
+tl.to("#btn", { scale: 0.93, duration: 0.08, yoyo: true, repeat: 1 }, q(D + 3.72));
+tl.to("#hand", { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1 }, q(D + 3.72));
+tl.fromTo("#rip", { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.4, duration: 0.5, ease: "power2.out", immediateRender: false }, q(D + 3.75));
+tl.to("#btn", { boxShadow: "0 0 70px rgba(37,211,102,.95)", duration: 0.2, yoyo: true, repeat: 1 }, q(D + 3.8));
+tl.fromTo("#fade", { opacity: 0 }, { opacity: 0, duration: 0.01, immediateRender: false }, q(END - 0.05));
+window.__timelines = window.__timelines || {}; window.__timelines["anim3d"] = tl;
+renderAt(0);
+</script>
+</body>
+</html>
