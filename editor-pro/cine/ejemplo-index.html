@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Int"; src: url("fonts/inter500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+  @font-face { font-family: "Int"; src: url("fonts/inter700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+  @font-face { font-family: "Ser"; src: url("fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Int", sans-serif; color: #fff; }
+  .capa { position: absolute; inset: 0; }
+  .capa video, .capa > img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .o { position: absolute; opacity: 0; }
+  .ser { font-family: "Ser", serif; font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+  .oro { color: #f0cf8a; }
+  #fondo { filter: brightness(.6) contrast(1.12) saturate(.9); }
+  #per1, #per2 { filter: brightness(.94) contrast(1.07) saturate(.95); }
+  #vin { background: linear-gradient(180deg, rgba(6,5,10,.5) 0%, rgba(6,5,10,0) 24%, rgba(6,5,10,0) 55%, rgba(6,5,10,.62) 74%, rgba(6,5,10,.86) 100%); }
+  #esp { left: 0; width: 1080px; top: 165px; text-align: center; font-size: 236px; line-height: 1; }
+  .dig { top: 255px; font-size: 440px; line-height: 1; }
+  #dic { left: 0; width: 1080px; top: 200px; text-align: center; font-size: 34px; font-weight: 700; letter-spacing: .5em; text-indent: .5em; }
+  #diag { left: 80px; top: 225px; width: 920px; }
+  #diag .t { font-size: 32px; font-weight: 700; letter-spacing: .34em; }
+  #diag .n { position: absolute; right: 0; top: -36px; font-size: 92px; line-height: 1; }
+  #diag .l { position: absolute; left: 0; top: 74px; width: 920px; height: 3px; background: rgba(255,255,255,.28); }
+  #diag .p { position: absolute; left: 0; top: 73px; width: 920px; height: 5px; background: #f0cf8a; transform-origin: 0 50%; }
+  .num { position: absolute; right: 0; top: 0; opacity: 0; }
+  .vid { position: absolute; left: 250px; top: 440px; width: 580px; height: 580px; opacity: 0; }
+  .vid div { width: 580px; height: 580px; border-radius: 26px; transform: scaleY(.46) rotate(45deg) scale(.78); background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,255,255,.06) 45%, rgba(255,240,210,.28)); border: 3px solid rgba(255,248,230,.95); }
+  #luz { left: -900px; top: -300px; width: 420px; height: 2600px; background: linear-gradient(90deg, rgba(255,245,220,0), rgba(255,245,220,.75), rgba(255,245,220,0)); mix-blend-mode: screen; }
+  #antes { clip-path: inset(0 0 0 0); }
+  #linea { left: -4px; top: 0; width: 6px; height: 1920px; background: #fff; box-shadow: 0 0 30px rgba(255,235,190,.9); }
+  .et { top: 235px; font-size: 36px; font-weight: 700; letter-spacing: .26em; padding: 16px 26px 16px 34px; border-radius: 40px; background: rgba(8,6,12,.6); border: 2px solid rgba(255,255,255,.35); }
+  #glow { left: -260px; top: -40px; width: 1300px; height: 1300px; background: radial-gradient(circle, rgba(255,214,140,.62), rgba(255,200,120,.16) 42%, transparent 66%); }
+  #fel { left: 0; width: 1080px; top: 225px; text-align: center; font-size: 156px; line-height: 1; white-space: nowrap; }
+  .sub { position: absolute; left: 40px; width: 1000px; top: 1370px; text-align: center; opacity: 0; text-shadow: 0 3px 18px rgba(0,0,0,.75), 0 1px 4px rgba(0,0,0,.6); }
+  .sub i { font-style: inherit; display: inline-block; margin: 0 .12em; opacity: 0; }
+  .sub .a { display: block; font-size: 54px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; min-height: 65px; }
+  .sub .b { display: block; font-size: 134px; line-height: 1.05; white-space: nowrap; }
+  #ray { left: 270px; top: 1590px; width: 540px; height: 6px; background: #f0cf8a; transform-origin: 0 50%; }
+  #negro { background: #08070b; opacity: 0; }
+  #fin { background: radial-gradient(ellipse 80% 50% at 50% 44%, #2a1f33, #0a080d 75%); opacity: 0; overflow: hidden; }
+  #fin .f1 { left: 0; width: 1080px; top: 1085px; text-align: center; font-size: 82px; font-weight: 700; letter-spacing: .01em; }
+  #fin .f2 { left: 0; width: 1080px; top: 1205px; text-align: center; font-size: 84px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="31.8" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam" class="capa">
+    <div id="fondo" class="capa"><video id="v0" src="base.mp4" playsinline data-has-audio="true" data-start="0" data-duration="31.8" data-track-index="1"></video></div>
+    <div id="detras" class="capa">
+      <div id="esp" class="o ser">especial</div>
+      <div id="dic" class="o">DICIEMBRE</div><div id="d2" class="o ser dig oro" style="left:90px">2</div><div id="d4" class="o ser dig oro" style="left:725px">4</div>
+      <div id="glow" class="o"></div>
+      <div id="fel" class="o ser">Feliz Navidad</div>
+    </div>
+    <div id="per1" class="capa"><video id="v1" src="p1.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="7.6667" data-track-index="2"></video></div>
+    <div id="per2" class="capa" style="opacity:0"><video id="v2" src="p2.webm" muted playsinline data-has-audio="false" data-start="22.4333" data-duration="6.5" data-track-index="3"></video></div>
+  </div>
+  <div id="antes" class="capa" style="opacity:0"><img src="antes.jpg" style="filter:brightness(.78) contrast(1.1) saturate(.75)"></div>
+  <canvas id="polvo" class="capa" width="1080" height="1920"></canvas>
+  <div id="vin" class="capa"></div>
+  <div id="ui" class="capa">
+    <svg id="anillo" class="capa" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#fff" stroke-width="4"><circle id="ani" cx="215" cy="985" r="165" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
+    <div id="diag" class="o"><div class="t">DIAGNÓSTICO</div><div class="n ser oro"><span class="num">1/4</span><span class="num">2/4</span><span class="num">3/4</span><span class="num">4/4</span></div><div class="l"></div><div class="p"></div></div>
+    <div id="capas5"></div>
+    <div id="luz" class="o"></div>
+    <div id="linea" class="o"></div>
+    <div id="et1" class="o et" style="right:70px">ANTES</div><div id="et2" class="o et" style="left:70px">DESPUÉS</div>
+    <div id="ray" class="o"></div>
+  </div>
+  <div id="negro" class="capa"></div>
+  <div id="subs" class="capa"></div>
+  <div id="fin" class="capa">
+    <svg style="position:absolute;left:290px;top:690px" width="500" height="360" viewBox="105 20 300 195" fill="none" stroke-width="19" stroke-linejoin="miter"></svg>
+    <div class="o f1">TU NEGOCIO</div><div class="o f2 ser oro">Feliz Navidad</div>
+  </div>
+  <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const q = (t) => Math.round(t * 30) / 30, tl = gsap.timeline({ paused: true }), $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+  const F = (el, a, b, t) => tl.fromTo(el, a, { immediateRender: false, ...b }, q(t));
+  const on = (el, t) => tl.set(el, { opacity: 1 }, q(t)), off = (el, t) => tl.set(el, { opacity: 0 }, q(t));
+  const fin = (el, t, d = .5, o = 1) => F(el, { opacity: 0 }, { opacity: o, duration: d, ease: "power2.out" }, t), fout = (el, t, d = .25) => tl.to(el, { opacity: 0, duration: d, ease: "power1.in" }, q(t));
+  // desenfoque en la dirección del movimiento
+  let nf = 0; function mb(el, t, eje, dist, d = .6) { const id = "mb" + nf++, ns = "http://www.w3.org/2000/svg", f = document.createElementNS(ns, "filter"), g = document.createElementNS(ns, "feGaussianBlur"), B = Math.min(30, Math.abs(dist) * .3);
+    f.id = id; [["x", "-40%"], ["width", "180%"], ["y", "-60%"], ["height", "220%"]].forEach(([k, v]) => f.setAttribute(k, v)); g.setAttribute("in", "SourceGraphic"); g.setAttribute("stdDeviation", "0 0"); f.appendChild(g); $("#defs").appendChild(f);
+    const o = { v: 1 }; tl.set(el, { filter: `url(#${id})` }, q(t)); F(el, { [eje]: dist }, { [eje]: 0, duration: d, ease: "expo.out" }, t); F(o, { v: 1 }, { v: 0, duration: d * .75, ease: "expo.out", onUpdate: () => { const v = (B * o.v).toFixed(2); g.setAttribute("stdDeviation", eje === "x" ? v + " 0" : "0 " + v); } }, t);
+    F(el, { opacity: 0 }, { opacity: 1, duration: .12, ease: "none" }, t); tl.set(el, { filter: "none" }, q(t + d)); }
+  const cam = (t, o, a, b, d) => { tl.set("#cam", { transformOrigin: o }, q(t)); F("#cam", { scale: a }, { scale: b, duration: d, ease: "none" }, t); };
+
+  // 1 · encargo
+  F("#negro", { opacity: 1 }, { opacity: 0, duration: .45, ease: "power2.out" }, 0);
+  cam(0, "540px 760px", 1.06, 1.17, 6.13);
+  mb("#esp", 1.5, "y", 130, .8); fout("#esp", 2.5, .3);
+  fin("#dic", 5.1, .3); mb("#d2", 5.55, "x", -260, .7); mb("#d4", 5.62, "x", 260, .7); off("#dic, #d2, #d4", 6.133);
+  cam(6.133, "1080px 860px", 1.42, 1.56, 1.54);
+  // 2 · diagnóstico
+  const claro = "brightness(.8) contrast(1.13) saturate(.88)";
+  tl.set("#fondo", { filter: claro }, q(7.667)); off("#per1", 7.667);
+  cam(7.667, "520px 900px", 1.14, 1.18, .73); cam(8.4, "35% 55%", 1.02, 1.14, 4.16); cam(12.567, "480px 900px", 1.0, 1.07, 2.34);
+  fin("#diag", 7.75, .4); [7.85, 10.22, 11.84, 13.45].forEach((t, i, T) => { const n = $$(".num")[i]; fin(n, t, .2); if (i < 3) off(n, T[i + 1]); F("#diag .p", { scaleX: i / 4 }, { scaleX: (i + 1) / 4, duration: .8, ease: "expo.out" }, t); });
+  on("#ani", 8.65); tl.to("#ani", { strokeDashoffset: 0, duration: .6, ease: "power2.inOut" }, q(8.65)); fout("#ani", 9.95, .2);
+  fout("#diag", 14.6, .25);
+  // 3 · caso clínico: acercamiento lento, se va el color y corte a negro
+  cam(14.91, "410px 800px", 1.07, 1.4, 1.5); tl.to("#fondo", { filter: "brightness(.62) contrast(1.25) saturate(.1)", duration: 1.0, ease: "power1.in" }, q(15.0));
+  F("#negro", { opacity: 0 }, { opacity: 1, duration: .3, ease: "power2.in" }, 15.95);
+  // 4 · la protección
+  tl.set("#fondo", { filter: "brightness(.92) contrast(1.12) saturate(1.02)" }, q(17.1)); F("#negro", { opacity: 1 }, { opacity: 0, duration: .35, ease: "power2.out" }, 17.1);
+  cam(17.1, "50% 50%", 1.14, 1.02, 3.13);
+  const pasa = (t, d) => { on("#luz", t); F("#luz", { x: 0, rotation: 24 }, { x: 2300, rotation: 24, duration: d, ease: "power2.inOut" }, t); off("#luz", t + d); };
+  for (let i = 0; i < 5; i++) { const d = document.createElement("div"); d.className = "vid"; d.id = "vd" + i; d.innerHTML = "<div></div>"; $("#capas5").appendChild(d); const t = 17.3 + i * .13; F(d, { opacity: 0, y: 60 - i * 40 }, { opacity: 1, y: 190 - i * 88, duration: .55, ease: "expo.out" }, t); tl.to(d, { y: 210, duration: .4, ease: "power3.inOut" }, q(18.4)); tl.to(d, { opacity: 0, scale: 1.7, duration: .45, ease: "power2.out" }, q(18.8)); }
+  pasa(18.75, 1.3);
+  // antes / después
+  on("#antes, #linea", 20.2333); F("#antes", { clipPath: "inset(0 0 0 0px)" }, { clipPath: "inset(0 0 0 1080px)", duration: 1.35, ease: "power2.inOut" }, 20.6); F("#linea", { x: 0 }, { x: 1084, duration: 1.35, ease: "power2.inOut" }, 20.6); off("#antes, #linea", 21.97);
+  fin("#et1", 20.2333, .15); fout("#et1", 21.45, .15); fin("#et2", 21.3, .25); off("#et2", 22.5);
+  // 5 · cierre
+  tl.set("#fondo", { filter: "brightness(.6) contrast(1.12) saturate(.9)" }, q(22.5)); on("#per2", 22.5); cam(22.5, "400px 860px", 1.1, 1.2, 2.97);
+  fin("#glow", 23.8, .6); fout("#glow", 25.1, .35); on("#ray", 24.95); F("#ray", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "expo.out" }, 24.95); off("#ray", 25.4667);
+  cam(25.4667, "400px 900px", 1.0, 1.07, 3.43); mb("#fel", 25.6, "y", 120, .9);
+  F("#negro", { opacity: 0 }, { opacity: 1, duration: .2, ease: "power1.in" }, 28.75);
+  on("#fin", 28.95); $$(".lg").forEach((l, i) => tl.to(l, { strokeDashoffset: 0, duration: .8, ease: "power3.inOut" }, q(29.0 + (1 - i) * .15)));
+  mb("#fin .f1", 29.6, "y", 50, .7); fin("#fin .f2", 29.95, .7); F("#fin", { scale: 1 }, { scale: 1.04, duration: 2.85, ease: "none" }, 28.95);
+
+  const S = [
+    [0.1, 1.05, [["Nos", .1], ["ha", .16], ["llegado", .26]], "un encargo", .65], [1.09, 2.0, [["bastante", 1.09]], "", 0],
+    [2.1, 2.82, [], "Papá Noel", 2.1], [2.85, 4.4, [["quiere", 2.85], ["que", 2.92], ["le", 2.99], ["hagamos", 3.09]], "cerámico y PPF", 3.47], [4.43, 4.98, [["al", 4.43]], "trineo", 4.52], [5.0, 6.13, [["antes", 5.03], ["del", 5.35], ["24", 5.6]], "", 0],
+    [6.17, 7.65, [["Dice", 6.2], ["que", 6.36], ["lleva", 6.51], ["años", 6.79]], "sin tocarlo", 7.08], [7.8, 8.5, [], "Microarañazos", 7.84], [8.53, 10.15, [["por", 8.55], ["todas", 8.65], ["las", 8.99], ["chimeneas", 9.08]], "del mundo", 9.62],
+    [10.2, 11.75, [["Resina", 10.22], ["de", 10.6], ["pino", 10.73]], "incrustada", 11.0], [11.8, 13.38, [["Excrementos", 11.84], ["de", 12.3], ["reno", 12.41]], "en el capó", 12.7], [13.42, 14.8, [["Cera", 13.45], ["de", 13.62], ["vela", 13.8]], "derretida", 14.02],
+    [14.9, 16.95, [["Esto", 14.92], ["es", 15.02], ["un", 15.09]], "caso clínico", 15.25], [17.2, 18.4, [["Cerámico", 17.22], ["de", 17.4]], "cinco capas", 17.5], [18.43, 20.2, [["y", 18.43], ["PPF", 18.5], ["en", 18.74], ["todo", 18.82], ["el", 19.22]], "frontal", 19.43],
+    [20.35, 21.95, [["Listo", 20.36], ["para", 20.5], ["otros", 20.69]], "2.000 años", 20.94], [21.97, 22.48, [["de", 21.97]], "reparto", 22.04], [22.7, 23.8, [["Si", 22.74], ["tu", 22.8], ["coche", 22.85], ["también", 22.97]], "necesita", 23.35], [23.83, 24.8, [["un", 23.83], ["milagro", 23.9]], "de Navidad", 24.2], [24.83, 25.4667, [], "Escríbenos", 24.86],
+    [26.4, 27.95, [["de", 26.42], ["parte", 26.56], ["de", 26.92]], "todo el equipo", 27.07], [27.97, 28.85, [["de", 27.97]], "TU NEGOCIO", 28.13]];
+  S.forEach(([a, b, ch, g, gt], k) => { const d = document.createElement("div"); d.className = "sub"; d.id = "s" + k; d.innerHTML = `<span class="a">${ch.map((w) => `<i>${w[0]}</i>`).join("")}</span>` + (g ? `<span class="b ser oro"><i>${g.replace("&", "&amp;")}</i></span>` : ""); $("#subs").appendChild(d);
+    const it = d.querySelectorAll("i"); on(d, a); ch.forEach((w, i) => F(it[i], { opacity: 0 }, { opacity: 1, duration: .07, ease: "none" }, w[1])); if (g) mb(it[it.length - 1], gt, "y", 40, .5); off(d, b); });
+
+  // polvo dorado desenfocado, muy suave
+  const cx = $("#polvo").getContext("2d"); let sem = 11; const R = () => (sem = (sem * 16807) % 2147483647) / 2147483647; const P = Array.from({ length: 34 }, () => ({ x: R() * 1080, y: R() * 1980, r: 5 + R() * 20, v: 22 + R() * 46, f: R() * 6.28 }));
+  const rel = { t: 0 }; tl.fromTo(rel, { t: 0 }, { t: 31.8, duration: 31.8, ease: "none", onUpdate: () => { const t = rel.t; cx.clearRect(0, 0, 1080, 1920); if (!(t < 7.65 || (t >= 22.5 && t < 28.95))) return;
+    P.forEach((c) => { const x = c.x + Math.sin(t * .6 + c.f) * 40, y = (c.y + c.v * t) % 1980 - 30, a = .1 + .13 * (1 + Math.sin(t * 1.3 + c.f)) / 2, g = cx.createRadialGradient(x, y, 0, x, y, c.r); g.addColorStop(0, `rgba(255,226,170,${a * 1.7})`); g.addColorStop(.6, `rgba(255,220,160,${a})`); g.addColorStop(1, "rgba(255,220,160,0)"); cx.fillStyle = g; cx.fillRect(x - c.r, y - c.r, c.r * 2, c.r * 2); }); } }, 0);
+  window.__timelines = window.__timelines || {}; window.__timelines["talking-head-recut"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>

@@ -211,3 +211,6 @@ Cuando pidan palabras o gráficos que pasen por detrás de quien habla, o un niv
 
 ## Edición cómica
 Cuando pidan algo gracioso, navideño o de campaña: leer `comedia/METODO.md`. Trae ejemplo (`comedia/ejemplo-index.html`, `comedia/ejemplo-plan-audio.json`) y `comedia/banda_comica.py`, que genera música y efectos propios.
+
+## Edición seria tipo anuncio de lujo
+Default para marcas que venden calidad: leer `cine/METODO.md` (ejemplo completo y `cine/banda_cine.py` con música navideña dramática propia).
