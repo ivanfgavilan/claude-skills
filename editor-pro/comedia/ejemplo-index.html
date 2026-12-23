@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Lil"; src: url("fonts/lilita.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Lil", sans-serif; }
+  .capa { position: absolute; inset: 0; }
+  .capa video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .o { position: absolute; opacity: 0; }
+  .o img, img.o { display: block; }
+  img.o, .som { filter: drop-shadow(0 14px 16px rgba(0,0,0,.35)); }
+  #subs { z-index: 30; }
+  .sub { position: absolute; left: 40px; width: 1000px; top: 1335px; text-align: center; opacity: 0; }
+  .sub span { display: inline-block; margin: 0 .12em; opacity: 0; color: #fff; -webkit-text-stroke: 14px #2a0b12; paint-order: stroke fill; }
+  .sub .a { font-size: 68px; line-height: 1.12; display: block; }
+  .sub .b { font-size: 124px; line-height: 1.02; display: block; white-space: nowrap; }
+  .sub .b span { color: #ffd23f; -webkit-text-stroke-width: 20px; }
+  #notif { left: 70px; top: 205px; width: 940px; height: 190px; border-radius: 44px; background: rgba(250,250,252,.96); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  #notif img { position: absolute; left: 28px; top: 27px; width: 136px; }
+  #notif .n { position: absolute; left: 192px; top: 34px; font-size: 48px; color: #17131c; }
+  #notif .h { position: absolute; right: 38px; top: 42px; font-size: 32px; color: #6a6672; }
+  #notif .m { position: absolute; left: 192px; top: 100px; font-size: 44px; color: #3a3642; white-space: nowrap; }
+  #cal { left: 745px; top: 395px; width: 250px; height: 270px; border-radius: 30px; background: #fff; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.35); text-align: center; }
+  #cal .t { height: 74px; background: #d7263d; color: #fff; font-size: 42px; line-height: 74px; }
+  .dia { position: absolute; left: 0; width: 250px; top: 74px; height: 196px; background: #fff; font-size: 158px; line-height: 190px; color: #1d1822; }
+  .cartel { background: #fff8e8; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.4); color: #2a0b12; text-align: center; }
+  #anio { left: 340px; top: 215px; width: 700px; padding: 26px 0 30px; }
+  #anio .p, #rev .p { font-size: 48px; line-height: 1.1; color: #6b2a35; }
+  #anio .g { font-size: 150px; line-height: 1; color: #c3172f; }
+  #parte { transform-origin: 0 0; left: 60px; top: 190px; width: 740px; height: 470px; background: #fffdf6; border-radius: 28px; box-shadow: 0 20px 46px rgba(0,0,0,.42); color: #2a0b12; }
+  #parte .tt { position: absolute; left: 34px; top: 24px; font-size: 50px; color: #c3172f; }
+  .fila { position: absolute; left: 30px; top: 0; width: 690px; height: 84px; opacity: 0; }
+  .fila img { position: absolute; left: 0; top: 0; width: 82px; }
+  .fila b { position: absolute; left: 104px; top: 12px; font-weight: 400; font-size: 52px; white-space: nowrap; }
+  .fila i { position: absolute; right: 0; top: 2px; font-style: normal; font-size: 64px; color: #d7263d; }
+  #bocad { left: 500px; top: 700px; width: 380px; height: 150px; border-radius: 60px; background: #fff; color: #2a0b12; font-size: 66px; line-height: 146px; text-align: center; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  .vid { position: absolute; left: 250px; top: 520px; width: 580px; height: 580px; opacity: 0; }
+  .vid div { width: 580px; height: 580px; border-radius: 60px; transform: scaleY(.5) rotate(45deg) scale(.72); background: linear-gradient(135deg, rgba(255,255,255,.75), rgba(150,215,255,.38) 45%, rgba(255,255,255,.62)); border: 7px solid rgba(255,255,255,.95); box-shadow: 14px 14px 0 rgba(120,190,235,.75); }
+  #x5 { left: 640px; top: 330px; width: 340px; text-align: center; font-size: 230px; line-height: 1; color: #ffd23f; -webkit-text-stroke: 24px #2a0b12; paint-order: stroke fill; }
+  #rev { left: 150px; top: 520px; width: 780px; padding: 34px 0 34px; }
+  #rev .g { font-size: 230px; line-height: 1; color: #1f8a4c; font-variant-numeric: tabular-nums; }
+  #btn { left: 190px; top: 1290px; width: 700px; height: 170px; border-radius: 85px; background: #1faa59; border: 9px solid #fff; color: #fff; font-size: 96px; line-height: 146px; text-align: center; box-shadow: 0 22px 44px rgba(0,0,0,.4); }
+  #feliz { left: 0; top: 205px; width: 1080px; text-align: center; font-size: 172px; line-height: .98; color: #fff; -webkit-text-stroke: 26px #c3172f; paint-order: stroke fill; }
+  #rayos { left: -520px; top: -250px; width: 1800px; height: 1800px; background: repeating-conic-gradient(rgba(255,222,120,.62) 0 9deg, rgba(255,222,120,0) 9deg 20deg); -webkit-mask: radial-gradient(circle, #000 12%, transparent 62%); mask: radial-gradient(circle, #000 12%, transparent 62%); }
+  .conv { position: absolute; left: 0; top: 0; width: 900px; height: 330px; opacity: 0; }
+  .conv img { position: absolute; }
+  #noche { opacity: 0; background: linear-gradient(#0d1238 0%, #27225f 55%, #51347f 100%); z-index: 20; overflow: hidden; }
+  #suelo { position: absolute; left: -100px; top: 1165px; width: 1280px; height: 900px; border-radius: 50% 50% 0 0 / 12% 12% 0 0; background: linear-gradient(#ffffff, #cfd6f5); }
+  #burb { left: 300px; top: 740px; width: 480px; height: 480px; border-radius: 50%; border: 9px solid rgba(160,230,255,.95); background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.55), rgba(120,210,255,.2) 60%, rgba(120,210,255,.4)); }
+  #rebota { left: 40px; top: 1255px; width: 1000px; text-align: center; font-size: 100px; line-height: 1.02; color: #2b1c5a; }
+  #logo { left: 290px; top: 1490px; width: 500px; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="32" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam" class="capa">
+    <div class="capa"><video id="v0" src="base.mp4" playsinline data-has-audio="true" data-start="0" data-duration="32" data-track-index="1"></video></div>
+    <div id="detras" class="capa">
+      <img id="santa" class="o" src="img/1f385.webp" style="left:95px;top:430px;width:330px">
+      <div id="cal" class="o"><div class="t">DICIEMBRE</div><div class="dia" id="d24">24</div><div class="dia" id="d23">23</div><div class="dia" id="d22">22</div><div class="dia" id="d21">21</div></div>
+      <img id="web1" class="o" src="img/1f578-fe0f.webp" style="left:815px;top:640px;width:230px">
+      <img id="web2" class="o" src="img/1f578-fe0f.webp" style="left:690px;top:860px;width:170px">
+      <div id="rayos" class="o"></div>
+      <div id="feliz" class="o">FELIZ<br>NAVIDAD</div>
+      <div id="conv1" class="conv"></div>
+    </div>
+    <div id="per1" class="capa"><video id="v1" src="p1.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="7.6667" data-track-index="2"></video></div>
+    <div id="per2" class="capa" style="opacity:0"><video id="v2" src="p2.webm" muted playsinline data-has-audio="false" data-start="22.4333" data-duration="6.5" data-track-index="3"></video></div>
+    <svg id="halo" class="o" width="330" height="120" viewBox="0 0 330 120" style="left:222px;top:350px" fill="none"><ellipse cx="165" cy="60" rx="140" ry="40" stroke="#fff3b0" stroke-width="30" opacity=".6"/><ellipse cx="165" cy="60" rx="140" ry="40" stroke="#ffd23f" stroke-width="16"/></svg>
+  </div>
+  <canvas id="nieve" class="capa" width="1080" height="1920" style="z-index:8"></canvas>
+
+  <div id="ui" class="capa" style="z-index:10">
+    <div id="notif" class="o"><img src="img/1f385.webp"><div class="n">Papá Noel</div><div class="h">ahora</div><div class="m">Hola! Hacéis trineos? Es urgente</div></div>
+    <div id="hilo" class="o" style="left:618px;top:0;width:5px;height:820px;background:rgba(255,255,255,.85);transform-origin:0 0"></div>
+    <img id="arana" class="o" src="img/1f577-fe0f.webp" style="left:531px;top:790px;width:180px">
+    <div id="anio" class="o cartel"><div class="p">Último lavado</div><div class="g">1823</div></div>
+    <svg id="marcas" class="capa" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke="#ffd23f" stroke-width="13" stroke-linecap="round">
+      <path class="mk" d="M80 1020 C120 900 380 900 400 1040 C410 1180 130 1200 70 1080 C50 1030 90 960 170 935" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>
+      <path class="mk" transform="translate(-370 -235)" d="M610 1460 C640 1390 790 1390 800 1480 C805 1570 640 1580 605 1500 C595 1470 620 1430 660 1415" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>
+    </svg>
+    <img id="lupa" class="o" src="img/1f50d.webp" style="left:90px;top:900px;width:420px">
+    <div id="resina" class="o" style="left:610px;top:700px;width:330px"><svg width="330" height="380" viewBox="0 0 330 380"><defs><radialGradient id="amb" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ffd773"/><stop offset=".45" stop-color="#f09a1a"/><stop offset="1" stop-color="#a84f05"/></radialGradient></defs><path d="M160 30 C250 18 315 80 308 165 C304 215 282 232 280 280 C279 310 246 312 244 282 C243 258 228 250 212 256 C196 264 200 330 194 352 C186 376 156 374 152 348 C148 316 152 272 128 262 C104 256 100 290 90 306 C78 322 56 312 56 288 C58 250 22 220 20 165 C16 84 76 40 160 30Z" fill="url(#amb)"/><path d="M66 128 C76 88 112 66 150 62" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none" opacity=".85"/><circle cx="60" cy="166" r="9" fill="#fff" opacity=".85"/></svg><img src="img/1f332.webp" style="position:absolute;left:85px;top:38px;width:165px;transform:rotate(24deg);opacity:.92"></div>
+    <img id="caca" class="o" src="img/1f4a9.webp" style="left:330px;top:760px;width:420px;transform-origin:50% 100%">
+    <img id="caca2" class="o" src="img/1f4a9.webp" style="left:690px;top:545px;width:170px;transform-origin:50% 100%">
+    <img id="reno" class="o" src="img/1f98c.webp" style="left:600px;top:850px;width:500px">
+    <div id="bocad" class="o">Yo no fui</div>
+    <svg id="cera" class="capa" width="1080" height="1920" viewBox="0 0 1080 1920" style="opacity:0"></svg>
+    <div id="parte" class="o"><div class="tt">PARTE DE DAÑOS</div>
+      <div class="fila" style="top:98px"><img src="img/1f3e0.webp"><b>Microarañazos</b><i>x</i></div>
+      <div class="fila" style="top:188px"><img src="img/1f332.webp"><b>Resina de pino</b><i>x</i></div>
+      <div class="fila" style="top:278px"><img src="img/1f98c.webp"><b>Regalito de reno</b><i>x</i></div>
+      <div class="fila" style="top:368px"><img src="img/1f56f-fe0f.webp"><b>Cera de vela</b><i>x</i></div>
+    </div>
+    <div id="byn" class="capa" style="opacity:0;background:radial-gradient(ellipse at 50% 42%, transparent 35%, rgba(60,0,8,.78))"></div>
+    <svg id="ecg" class="o" style="left:0;top:270px" width="1080" height="260" viewBox="0 0 1080 260" fill="none"><path id="ecgp" d="M0 130 H170 l25 -30 l25 30 h30 l28 60 l36 -180 l36 190 l24 -70 H520 l25 -30 l25 30 h20 l28 60 l36 -180 l36 190 l24 -70 H1080" stroke="#ff3b52" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+    <img id="esteto" class="o" src="img/1fa7a.webp" style="left:740px;top:930px;width:290px">
+    <div id="capas5"></div>
+    <div id="x5" class="o">x5</div>
+    <img id="escudo" class="o" src="img/1f6e1-fe0f.webp" style="left:290px;top:500px;width:500px">
+    <img id="caca3" class="o" src="img/1f4a9.webp" style="left:430px;top:680px;width:210px">
+    <div id="rev" class="o cartel"><div class="p">Próxima revisión</div><div class="g" id="num">2026</div></div>
+    <img class="o bri" src="img/2728.webp" style="left:90px;top:470px;width:210px"><img class="o bri" src="img/2728.webp" style="left:800px;top:900px;width:190px"><img class="o bri" src="img/2728.webp" style="left:130px;top:1020px;width:150px">
+    <div id="btn" class="o">ESCRÍBENOS</div>
+    <img id="dedo" class="o" src="img/1f446.webp" style="left:690px;top:1400px;width:190px">
+  </div>
+  <div id="subs" class="capa"></div>
+
+  <div id="noche" class="capa">
+    <img src="img/1f319.webp" style="position:absolute;left:770px;top:215px;width:190px">
+    <div id="suelo"></div>
+    <div id="conv2" class="conv"></div>
+    <img id="auto" src="img/1f697.webp" style="position:absolute;left:350px;top:800px;width:380px">
+    <div id="burb" class="o"></div>
+    <img id="caca4" class="o" src="img/1f4a9.webp" style="left:465px;top:590px;width:150px">
+    <div id="rebota" class="o">Con PPF,<br>hasta esto rebota</div>
+    <svg id="logo" class="o" viewBox="0 0 500 270" width="500" height="270" fill="none"><text x="250" y="242" text-anchor="middle" font-family="Lil" font-size="44" fill="#2b1c5a">TU NEGOCIO</text></svg>
+  </div>
+  <div id="flash" class="capa" style="z-index:40;background:#fff;opacity:0"></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const q = (t) => Math.round(t * 30) / 30, tl = gsap.timeline({ paused: true }), $ = (s) => document.querySelector(s);
+  const F = (el, a, b, t) => tl.fromTo(el, a, { immediateRender: false, ...b }, q(t));
+  const pop = (el, t, o = {}) => { tl.set(el, { opacity: 1 }, q(t)); F(el, { scale: .2, rotation: o.r0 ?? -14 }, { scale: 1, rotation: o.r ?? 0, duration: o.d ?? .5, ease: "elastic.out(1,.55)" }, t); };
+  const chau = (el, t) => { tl.to(el, { scale: .1, duration: .14, ease: "back.in(2)" }, q(t)); tl.set(el, { opacity: 0 }, q(t + .14)); };
+  const flash = (t, a = .8) => F("#flash", { opacity: a }, { opacity: 0, duration: .22, ease: "power2.out" }, t);
+  const cam = (t, s, o, s2, d) => { tl.set("#cam", { transformOrigin: o, scale: s, x: 0, y: 0 }, q(t)); if (s2) tl.to("#cam", { scale: s2, duration: d, ease: "none" }, q(t)); };
+  const temblor = (t, a = 16) => [[a, -a], [-a, a * .7], [a * .6, a * .5], [-a * .3, -a * .3], [0, 0]].forEach((p, i) => tl.set("#cam", { x: p[0], y: p[1] }, q(t + i / 30)));
+
+  // convoy: dos renos + trineo con Papá Noel (todos miran a la izquierda)
+  ["#conv1", "#conv2"].forEach((c) => $(c).innerHTML = `<svg style="position:absolute;left:0;top:0" width="900" height="330"><path d="M150 190 C330 240 430 200 640 235" stroke="#8a4a1c" stroke-width="7" fill="none"/></svg><img class="r1" src="img/1f98c.webp" style="left:0;top:70px;width:200px"><img class="r2" src="img/1f98c.webp" style="left:225px;top:70px;width:200px"><img src="img/1f385.webp" style="left:660px;top:15px;width:165px"><img src="img/1f6f7.webp" style="left:580px;top:85px;width:280px">`);
+  const vuela = (c, t, d, y0, y1, s) => { tl.set(c, { opacity: 1, scale: s }, q(t)); F(c, { x: 1150 }, { x: -1050, duration: d, ease: "none" }, t); F(c, { y: y0, rotation: 5 }, { y: y1, rotation: -3, duration: d, ease: "sine.inOut" }, t);
+    F(c + " .r1", { y: 0 }, { y: -26, duration: .18, repeat: Math.ceil(d / .18), yoyo: true, ease: "sine.inOut" }, t); F(c + " .r2", { y: -26 }, { y: 0, duration: .18, repeat: Math.ceil(d / .18), yoyo: true, ease: "sine.inOut" }, t); };
+
+  // A · encargo
+  cam(0, 1.22, "540px 800px", 1.12, .0); F("#cam", { scale: 1.32 }, { scale: 1.12, duration: .45, ease: "power3.out" }, 0);
+  tl.set("#notif", { opacity: 1 }, q(.6)); F("#notif", { y: -430 }, { y: 0, duration: .5, ease: "back.out(1.6)" }, .6);
+  [.95, 1.02, 1.09, 1.16, 1.23].forEach((t, i) => tl.set("#notif", { rotation: [2, -2, 1.5, -1, 0][i] }, q(t)));
+  F("#notif", { y: 0 }, { y: -430, duration: .25, ease: "back.in(1.4)" }, 1.95); tl.set("#notif", { opacity: 0 }, q(2.2));
+  tl.set("#santa", { opacity: 1 }, q(2.1)); F("#santa", { x: 330, y: 160, rotation: 30 }, { x: 0, y: 0, rotation: -10, duration: .5, ease: "back.out(2)" }, 2.1);
+  F("#santa", { rotation: -10 }, { rotation: 8, duration: .24, repeat: 7, yoyo: true, ease: "sine.inOut" }, 2.6); F("#santa", { x: 0 }, { x: 330, duration: .25, ease: "back.in(1.5)" }, 4.6); tl.set("#santa", { opacity: 0 }, q(4.85));
+  pop("#cal", 4.7, { r: 5 }); [["#d21", 5.0], ["#d22", 5.2], ["#d23", 5.4]].forEach(([d, t]) => F(d, { y: 0, rotation: 0, opacity: 1 }, { y: 330, rotation: 30, opacity: 1, duration: .2, ease: "power2.in" }, t));
+  F("#cal", { scale: 1 }, { scale: 1.22, duration: .12, yoyo: true, repeat: 3 }, 5.62); tl.set("#cal", { opacity: 0 }, q(6.133));
+  // A2 · años sin tocarlo
+  cam(6.133, 1.6, "1080px 800px", 1.7, 1.53);
+  pop("#web1", 6.5); pop("#web2", 6.7, { r: 25 });
+  tl.set("#hilo, #arana", { opacity: 1 }, q(6.75)); F("#hilo", { scaleY: 0 }, { scaleY: 1, duration: .5, ease: "back.out(1.7)" }, 6.75); F("#arana", { y: -760 }, { y: 0, duration: .5, ease: "back.out(1.7)" }, 6.75);
+  pop("#anio", 6.55, { r: -3 }); tl.set("#web1, #web2, #hilo, #arana, #anio", { opacity: 0 }, q(7.667));
+
+  // B/C · parte de daños
+  cam(7.667, 1.25, "420px 900px", 1.32, .73); cam(8.4, 1.02, "50% 50%", 1.12, 4.16);
+  tl.set("#parte", { opacity: 1 }, q(7.75)); tl.set("#parte", { scale: .76 }, q(7.75)); tl.set("#parte", { scale: 1 }, q(8.4)); tl.set("#parte", { scale: .76 }, q(12.567)); F("#parte", { x: -900, rotation: -12 }, { x: 0, rotation: -2, duration: .45, ease: "back.out(1.5)" }, 7.75);
+  const filas = document.querySelectorAll(".fila"), T = [8.05, 10.25, 11.85, 13.45];
+  filas.forEach((f, i) => { tl.set(f, { opacity: 1 }, q(T[i])); F(f, { x: -60 }, { x: 0, duration: .25, ease: "back.out(2)" }, T[i]); F(f.querySelector("i"), { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: .3, ease: "back.out(3)" }, T[i] + .35); });
+  document.querySelectorAll(".mk").forEach((m, i) => { tl.set(m, { opacity: 1 }, q(8.7 + i * .35)); tl.to(m, { strokeDashoffset: 0, duration: .35, ease: "power2.inOut" }, q(8.7 + i * .35)); tl.set(m, { opacity: 0 }, q(10.15)); });
+  tl.set("#lupa", { opacity: 1 }, q(8.9)); F("#lupa", { x: -520, y: 200 }, { x: 0, y: 0, duration: .4, ease: "back.out(1.4)" }, 8.9); F("#lupa", { x: 0, y: 0 }, { x: 130, y: 250, duration: .65, ease: "sine.inOut" }, 9.35); chau("#lupa", 10.02);
+  tl.set("#resina", { opacity: 1 }, q(10.5)); F("#resina", { y: -1100, scaleX: .6, scaleY: 1.5 }, { y: 0, duration: .22, ease: "power2.in" }, 10.5); F("#resina", { scaleX: 1.5, scaleY: .5 }, { scaleX: 1, scaleY: 1, duration: .6, ease: "elastic.out(1,.4)" }, 10.72); temblor(10.72, 9); chau("#resina", 11.7);
+  // la caca del reno
+  tl.set("#caca", { opacity: 1 }, q(11.82)); F("#caca", { y: -1300, scaleX: .75, scaleY: 1.3 }, { y: 0, duration: .33, ease: "power2.in" }, 11.82); F("#caca", { scaleX: 1.55, scaleY: .45 }, { scaleX: 1, scaleY: 1, duration: .4, ease: "elastic.out(1,.35)" }, 12.15); temblor(12.15, 22); tl.set("#caca", { opacity: 0 }, q(12.567));
+  cam(12.567, 1.0, "50% 50%", 1.05, 2.3);
+  tl.set("#caca2, #reno", { opacity: 1 }, q(12.567)); F("#caca2", { scaleX: 1.3, scaleY: .7 }, { scaleX: 1, scaleY: 1, duration: .5, ease: "elastic.out(1,.4)" }, 12.567);
+  F("#reno", { x: 560 }, { x: 0, duration: .32, ease: "back.out(1.3)" }, 12.57); pop("#bocad", 12.75, { r: -4 }); chau("#bocad", 13.5); F("#reno", { x: 0 }, { x: 620, duration: .28, ease: "back.in(1.6)" }, 13.5); tl.set("#reno", { opacity: 0 }, q(13.8));
+  // cera que chorrea
+  const L = [[0, 120, 380], [120, 110, 640], [230, 150, 260], [380, 120, 520], [500, 170, 330], [670, 110, 760], [780, 140, 430], [920, 160, 620]]; let c = `<g id="ceraG"><rect x="0" y="-900" width="1080" height="1010" fill="#f6e3c0"/>`;
+  L.forEach(([x, w, h]) => c += `<path d="M${x - 14} 90 Q${x} 110 ${x} 150 V${h - w / 2} a${w / 2 - 12} ${w / 2 - 12} 0 0 0 ${w - 24} 0 V150 Q${x + w - 24} 110 ${x + w - 4} 90 Z" fill="#f6e3c0"/><path d="M${x + 20} 160 V${h - w / 2 - 20}" stroke="#fffaf0" stroke-width="12" stroke-linecap="round"/>`); $("#cera").innerHTML = c + "</g>";
+  tl.set("#cera", { opacity: 1 }, q(13.5)); F("#ceraG", { y: -820 }, { y: -60, duration: 1.1, ease: "power1.out" }, 13.5); F("#ceraG", { y: -60 }, { y: -900, duration: .22, ease: "power2.in" }, 14.66); tl.set("#cera", { opacity: 0 }, q(14.88));
+  F("#parte", { x: 0, rotation: -2 }, { x: -950, rotation: -20, duration: .25, ease: "back.in(1.3)" }, 14.66); tl.set("#parte", { opacity: 0 }, q(14.91));
+
+  // D · caso clínico: tres zooms de telenovela
+  tl.set("#caca2", { opacity: 0 }, q(15.4));
+  tl.set("#ecg", { opacity: 1 }, q(15.0)); tl.to("#ecgp", { strokeDashoffset: 0, duration: 1.0, ease: "none" }, q(15.0));
+  tl.set("#esteto", { opacity: 1 }, q(15.1)); F("#esteto", { x: 420, rotation: 40 }, { x: 0, rotation: -8, duration: .4, ease: "back.out(1.6)" }, 15.1); tl.set("#esteto", { opacity: 0 }, q(16));
+  tl.set("#cam", { filter: "grayscale(1) contrast(1.25) brightness(.9)" }, q(15.97)); tl.set("#byn", { opacity: 1 }, q(15.97));
+  [[15.967, 1.5], [16.267, 2.15], [16.567, 3.1]].forEach(([t, s]) => { cam(t, s, "425px 800px"); temblor(t, 10 * s); });
+  tl.to("#cam", { scale: 3.3, duration: .5, ease: "none" }, q(16.6));
+  tl.set("#ecg", { opacity: 0 }, q(15.967));
+
+  // E · la cura
+  tl.set("#cam", { filter: "none" }, q(17.1)); tl.set("#byn", { opacity: 0 }, q(17.1)); flash(17.1, 1); cam(17.1, 1.0, "50% 50%", 1.1, 3.1);
+  const C5 = $("#capas5"); for (let i = 0; i < 5; i++) { const d = document.createElement("div"); d.className = "vid"; d.id = "vd" + i; d.innerHTML = "<div></div>"; C5.appendChild(d); const t = 17.3 + i * .15; tl.set(d, { opacity: 1 }, q(t)); F(d, { y: -900 }, { y: 130 - i * 66, duration: .2, ease: "power2.in" }, t); }
+  F("#capas5", { scaleY: 1 }, { scaleY: 1.03, duration: .1, yoyo: true, repeat: 1 }, 18.1); pop("#x5", 18.0, { r: 8 }); chau("#x5", 18.5);
+  for (let i = 0; i < 5; i++) { tl.to("#vd" + i, { y: 400, scale: .3, duration: .16, ease: "power2.in" }, q(18.44)); tl.set("#vd" + i, { opacity: 0 }, q(18.6)); }
+  pop("#escudo", 18.6); 
+  tl.set("#caca3", { opacity: 1 }, q(19.2)); F("#caca3", { x: 760, y: -500, rotation: 0 }, { x: 40, y: 0, rotation: -200, duration: .3, ease: "none" }, 19.2); F("#escudo", { scaleX: .86, scaleY: 1.1 }, { scaleX: 1, scaleY: 1, duration: .5, ease: "elastic.out(1,.35)" }, 19.5); temblor(19.5, 10);
+  F("#caca3", { x: 40, rotation: -200 }, { x: 800, rotation: 500, duration: .55, ease: "none" }, 19.5); F("#caca3", { y: 0 }, { y: -320, duration: .22, ease: "power2.out" }, 19.5); F("#caca3", { y: -320 }, { y: 500, duration: .33, ease: "power2.in" }, 19.72); tl.set("#caca3", { opacity: 0 }, q(20.05));
+  chau("#escudo", 20.08);
+  document.querySelectorAll(".bri").forEach((b, i) => { pop(b, 17.15 + i * .12, { r: 10 }); chau(b, 18.0 + i * .1); pop(b, 21.75 + i * .06, { r: 15 }); tl.set(b, { opacity: 0 }, q(22.5)); });
+  cam(20.2333, 1.12, "50% 50%", 1.2, 2.26); pop("#rev", 20.35, { r: -3 });
+  const n = { v: 2026 }, num = $("#num"); F(n, { v: 2026 }, { v: 4026, duration: .85, ease: "power2.inOut", onUpdate: () => { num.textContent = Math.round(n.v); } }, 20.85);
+  F("#rev", { scale: 1 }, { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 21.72); tl.set("#rev", { opacity: 0 }, q(22.5));
+
+  // F · cierre con la persona
+  tl.set("#per2", { opacity: 1 }, q(22.5)); cam(22.5, 1.1, "400px 900px", 1.16, 1.35);
+  cam(23.8667, 1.3, "385px 800px", 1.36, 1.6); tl.set("#rayos", { opacity: 1 }, q(23.8667)); F("#rayos", { rotation: 0 }, { rotation: 40, duration: 1.0, ease: "none" }, 23.8667); tl.set("#rayos", { opacity: 0 }, q(24.8));
+  tl.set("#halo", { opacity: 1 }, q(23.8667)); F("#halo", { y: -420 }, { y: 0, duration: .5, ease: "bounce.out" }, 23.8667); F("#halo", { rotation: -5 }, { rotation: 5, duration: .25, yoyo: true, repeat: 2 }, 24.35); tl.set("#halo", { opacity: 0 }, q(25.4667));
+  pop("#btn", 24.8, { r: -2 }); tl.set("#dedo", { opacity: 1 }, q(24.95)); F("#dedo", { x: 300, y: 420 }, { x: 0, y: 0, duration: .22, ease: "power3.out" }, 24.95); F("#btn", { scale: 1 }, { scale: .88, duration: .08, yoyo: true, repeat: 1 }, 25.2); F("#dedo", { scale: 1 }, { scale: .84, duration: .08, yoyo: true, repeat: 1 }, 25.2); tl.set("#btn, #dedo", { opacity: 0 }, q(25.4667));
+  cam(25.4667, 1.0, "400px 900px", 1.06, 3.4); pop("#feliz", 25.6, { r: -3, d: .7 }); vuela("#conv1", 26.5, 2.2, 600, 440, .85);
+
+  // G · remate nocturno: rebota
+  tl.set("#noche", { opacity: 1 }, q(28.9)); flash(28.9, .9); vuela("#conv2", 28.95, 1.9, 330, 230, .95);
+  tl.set("#caca4", { opacity: 1 }, q(29.75)); F("#caca4", { y: -150, rotation: 0 }, { y: 20, rotation: 90, duration: .28, ease: "power2.in" }, 29.75);
+  tl.set("#burb", { opacity: 1 }, q(30.0)); F("#burb", { scaleX: 1.14, scaleY: .84 }, { scaleX: 1, scaleY: 1, duration: .6, ease: "elastic.out(1,.35)" }, 30.03); tl.to("#burb", { opacity: .35, duration: .3 }, q(30.7));
+  F("#caca4", { x: 0, rotation: 90 }, { x: 720, rotation: 700, duration: .7, ease: "none" }, 30.03); F("#caca4", { y: 20 }, { y: -330, duration: .32, ease: "power2.out" }, 30.03); F("#caca4", { y: -330 }, { y: 300, duration: .38, ease: "power2.in" }, 30.35); tl.set("#caca4", { opacity: 0 }, q(30.75));
+  F("#auto", { scaleX: 1.08, scaleY: .9, transformOrigin: "50% 90%" }, { scaleX: 1, scaleY: 1, duration: .5, ease: "elastic.out(1,.4)" }, 30.03);
+  pop("#rebota", 30.25, { r: -2 }); pop("#logo", 30.65, { r0: 0 });
+
+  // subtítulos de dibujito: cada palabra salta
+  const S = [
+    [0, 1.0, [["Nos", .03], ["ha", .16], ["llegado", .26]], [["un encargo", .63]]], [1.05, 2.05, [["bastante", 1.09]], [["ESPECIAL", 1.5]]],
+    [2.1, 2.8, [], [["PAPÁ", 2.1], ["NOEL", 2.33]]], [2.85, 4.4, [["quiere", 2.85], ["que", 2.92], ["le", 2.99], ["hagamos", 3.09]], [["cerámico", 3.47], ["y PPF", 4.1]]], [4.4, 4.98, [["al", 4.4]], [["TRINEO", 4.5]]], [5.0, 6.1, [["antes", 5.03], ["del", 5.35]], [["24", 5.6]]],
+    [6.15, 7.65, [["Dice", 6.2], ["que", 6.36], ["lleva", 6.51], ["años", 6.79]], [["sin tocarlo", 7.08]]],
+    [7.8, 8.52, [], [["Microarañazos", 7.84]]], [8.53, 10.15, [["por", 8.55], ["todas", 8.65], ["las", 8.99]], [["chimeneas", 9.08]]],
+    [10.2, 11.7, [["Resina", 10.22], ["de", 10.6], ["pino", 10.73]], [["incrustada", 11.0]]], [11.8, 12.56, [["Excrementos", 11.84]], [["de RENO", 12.3]]], [12.57, 13.38, [["en", 12.6], ["el", 12.7]], [["CAPÓ", 12.84]]],
+    [13.42, 14.65, [["Cera", 13.45], ["de", 13.62], ["vela", 13.8]], [["derretida", 14.02]]], [14.9, 17.08, [["Esto", 14.92], ["es", 15.02], ["un", 15.09]], [["CASO", 15.21], ["CLÍNICO", 15.46]]],
+    [17.2, 18.42, [["Cerámico", 17.22], ["de", 17.4]], [["5", 17.5], ["CAPAS", 17.65]]], [18.44, 20.2, [["y", 18.44], ["PPF", 18.5], ["en", 18.74], ["todo", 18.82], ["el", 19.22]], [["FRONTAL", 19.43]]],
+    [20.35, 22.48, [["Listo", 20.36], ["para", 20.5], ["otros", 20.69], ["2.000", 20.94], ["años", 21.69]], [["de reparto", 21.98]]],
+    [22.7, 23.8, [["Si", 22.74], ["tu", 22.8], ["coche", 22.85], ["también", 22.97]], [["necesita", 23.35]]], [23.83, 24.78, [["un", 23.83]], [["MILAGRO", 23.88]]],
+    [26.5, 27.95, [["de", 26.5], ["parte", 26.56], ["de", 26.92]], [["todo el equipo", 27.07]]], [27.97, 28.9, [["de", 27.97]], [["TU NEGOCIO", 28.13]]]];
+  S.forEach(([a, b, ch, gr], k) => { const d = document.createElement("div"); d.className = "sub"; d.id = "s" + k; const w = (x) => `<span>${x[0].replace("&", "&amp;")}</span>`;
+    d.innerHTML = `<div class="a">${ch.map(w).join("")}</div><div class="b">${gr.map(w).join("")}</div>`; $("#subs").appendChild(d); tl.set(d, { opacity: 1 }, q(a)); tl.set(d, { opacity: 0 }, q(b));
+    const sp = d.querySelectorAll("span"); [...ch, ...gr].forEach((x, i) => { const g = i >= ch.length; tl.set(sp[i], { opacity: 1 }, q(x[1])); F(sp[i], g ? { scale: .3, rotation: i % 2 ? 9 : -9, y: 40 } : { scale: .7, y: 16 }, { scale: 1, rotation: g ? -2 : 0, y: 0, duration: g ? .45 : .16, ease: g ? "elastic.out(1,.5)" : "back.out(2)" }, x[1]); }); });
+
+  // nieve (solo con la persona de pie y en el remate)
+  const cx = $("#nieve").getContext("2d"), noche = document.createElement("canvas"); noche.width = 1080; noche.height = 1920; noche.className = "capa"; noche.id = "nieve2"; $("#noche").insertBefore(noche, $("#suelo")); const cn = noche.getContext("2d");
+  let sem = 7; const R = () => (sem = (sem * 16807) % 2147483647) / 2147483647; const cop = Array.from({ length: 80 }, () => ({ x: R() * 1080, y: R() * 1980, r: 3 + R() * 7, v: 130 + R() * 190, f: R() * 6.28 }));
+  const rel = { t: 0 }; tl.fromTo(rel, { t: 0 }, { t: 32, duration: 32, ease: "none", onUpdate: () => { const t = rel.t, on = t < 7.65 || (t >= 22.5 && t < 28.9), k = t >= 28.88 ? cn : cx; cx.clearRect(0, 0, 1080, 1920); cn.clearRect(0, 0, 1080, 1920); if (!on && k === cx) return;
+    k.fillStyle = "rgba(255,255,255,.88)"; cop.forEach((c) => { k.beginPath(); k.arc(c.x + Math.sin(t * 1.4 + c.f) * 26, (c.y + c.v * t) % 1980 - 30, c.r, 0, 6.29); k.fill(); }); } }, 0);
+  window.__timelines = window.__timelines || {}; window.__timelines["talking-head-recut"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>

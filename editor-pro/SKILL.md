@@ -208,3 +208,6 @@ Para tapar tomas que faltan (pantalla negra, plano que "se nota IA") o explicar 
 
 ## Estilo "capas" (textos por detrás de la persona)
 Cuando pidan palabras o gráficos que pasen por detrás de quien habla, o un nivel tipo anuncio de IA: leer `capas/METODO.md`. Trae ejemplo completo (`capas/ejemplo-index.html`), los tiempos exactos de los subtítulos y un generador de sonidos (`capas/sonidos_capas.py`).
+
+## Edición cómica
+Cuando pidan algo gracioso, navideño o de campaña: leer `comedia/METODO.md`. Trae ejemplo (`comedia/ejemplo-index.html`, `comedia/ejemplo-plan-audio.json`) y `comedia/banda_comica.py`, que genera música y efectos propios.
