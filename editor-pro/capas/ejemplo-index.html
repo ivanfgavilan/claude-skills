@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Blk"; src: url("fonts/inter-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+  @font-face { font-family: "Ser"; src: url("fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  .capa { position: absolute; inset: 0; }
+  .capa video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #cam { transform-origin: 540px 640px; }
+  /* CAPAS: 1 fondo · 2 papel · 3 textos/gráficos detrás · 4 persona recortada · 5 cinta delante · 6 subtítulos */
+  #fondo { z-index: 1; filter: brightness(.62) contrast(1.12) saturate(1.15); }
+  #vin { z-index: 1; background: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(120,60,200,.10), rgba(8,4,20,.62)); }
+  #papel { z-index: 2; background: #f0ede6; opacity: 0; }
+  #detras { z-index: 3; }
+  #persona { z-index: 4; }
+  #delante { z-index: 5; }
+  #subs { z-index: 6; }
+  .blk { font-family: "Blk", sans-serif; font-weight: 900; letter-spacing: -.045em; }
+  .ser { font-family: "Ser", serif; font-style: italic; letter-spacing: -.02em; }
+  #arco { position: absolute; left: 0; top: 0; }
+  #arco span { position: absolute; left: 0; top: 0; font-family: "Blk", sans-serif; font-weight: 900; font-size: 92px; line-height: 1; color: #fff; opacity: 0; white-space: pre; }
+  #precio { position: absolute; left: 0; width: 1080px; top: 170px; text-align: center; font-size: 222px; white-space: nowrap; line-height: 1; color: #ffc31f; opacity: 0; text-shadow: 0 0 60px rgba(255,195,31,.35); }
+  #tarj { position: absolute; left: 170px; top: 130px; width: 740px; height: 330px; border-radius: 34px; background: #17141f; border: 2px solid rgba(255,255,255,.16);
+          box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; opacity: 0; }
+  #err1 { position: absolute; left: 0; width: 1080px; top: 150px; text-align: center; font-size: 104px; line-height: 1; color: #121212; opacity: 0; }
+  #err2 { position: absolute; left: 0; width: 1080px; top: 275px; text-align: center; font-size: 292px; line-height: 1; color: #121212; opacity: 0; white-space: nowrap; }
+  .sub { position: absolute; left: 0; width: 1080px; top: 1255px; text-align: center; color: #17141f; }
+  .sub .a { font-size: 58px; line-height: 1.05; display: block; }
+  .sub .b { font-size: 104px; line-height: 1; display: block; }
+  .sub .ser.b { color: #6a2bb0; font-size: 122px; }
+  .sub i, #err1 i { font-style: inherit; display: inline-block; opacity: 0; margin: 0 .11em; }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="6.3" data-fps="30" data-width="1080" data-height="1920">
+  <div id="cam" class="capa">
+    <div id="fondo" class="capa"><video id="v1" src="base.mp4" playsinline data-has-audio="true" data-start="0" data-duration="6.3" data-track-index="1"></video></div>
+    <div id="vin" class="capa"></div>
+    <div id="papel" class="capa"></div>
+    <div id="detras" class="capa">
+      <div id="arco"></div>
+      <div id="precio" class="blk">40.000 €</div>
+      <div id="tarj">
+        <svg width="740" height="330" viewBox="0 0 740 330">
+          <circle cx="34" cy="30" r="7" fill="#ff5f57"/><circle cx="58" cy="30" r="7" fill="#febc2e"/><circle cx="82" cy="30" r="7" fill="#28c840"/>
+          <rect x="0" y="282" width="740" height="48" fill="#262133"/>
+          <g id="auto"><path d="M0 250 q4 -34 40 -38 l34 -6 q34 -40 78 -40 h44 q42 0 72 42 l30 8 q22 6 22 34 z" fill="#8a4be0"/><path d="M88 204 q26 -26 62 -26 h8 v28 z M170 178 h26 q28 0 48 28 h-74 z" fill="#17141f"/><circle cx="72" cy="254" r="28" fill="#0c0a12"/><circle cx="72" cy="254" r="12" fill="#b9b4c8"/><circle cx="252" cy="254" r="28" fill="#0c0a12"/><circle cx="252" cy="254" r="12" fill="#b9b4c8"/></g>
+          <g id="cep"></g>
+        </svg>
+      </div>
+      <svg class="capa" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none"><path id="cintaA" d="M 330 -80 C 40 420, -40 900, 300 1010 S 900 1080, 1200 1060" stroke="#ffc31f" stroke-width="74" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
+      <div id="err1" class="ser"><i>es</i><i>un</i><i>error</i><i>de</i></div>
+      <div id="err2" class="ser">3.000 €</div>
+    </div>
+    <div id="persona" class="capa"><video id="v2" src="persona.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="6.3" data-track-index="2"></video></div>
+    <svg id="delante" class="capa" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none"><path id="cintaB" d="M -120 1760 C 260 1640, 700 1560, 1200 1420" stroke="#6a2bb0" stroke-width="74" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/></svg>
+  </div>
+  <div id="subs" class="capa"></div>
+  <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const q = (t) => Math.round(t * 30) / 30, tl = gsap.timeline({ paused: true });
+  const NIT = "blur(0px)", BOR = "blur(16px)";
+  const entra = (el, t, o = {}) => tl.fromTo(el, { opacity: 0, filter: BOR, y: o.y ?? 26, scale: o.s ?? 1 }, { opacity: 1, filter: NIT, y: 0, scale: 1, duration: o.d ?? .26, ease: "power3.out", immediateRender: false }, q(t));
+  const sale = (el, t, o = {}) => tl.to(el, { opacity: 0, filter: BOR, y: o.y ?? -24, duration: .18, ease: "power2.in" }, q(t));
+  // desenfoque de movimiento DIRECCIONAL (vertical u horizontal), no borroso parejo: entra rápido y frena largo
+  const defs = document.getElementById("defs"); let nf = 0;
+  function mb(el, t, eje, dist, d = .42) { const id = "mb" + nf++, B = Math.min(34, Math.abs(dist) * .3);
+    const f = document.createElementNS("http://www.w3.org/2000/svg", "filter"), g = document.createElementNS("http://www.w3.org/2000/svg", "feGaussianBlur");
+    f.id = id; f.setAttribute("x", "-40%"); f.setAttribute("width", "180%"); f.setAttribute("y", "-60%"); f.setAttribute("height", "220%"); g.setAttribute("in", "SourceGraphic"); g.setAttribute("stdDeviation", "0 0"); f.appendChild(g); defs.appendChild(f);
+    const o = { v: 1 }, pinta = () => { const v = (B * o.v).toFixed(2); g.setAttribute("stdDeviation", eje === "x" ? v + " 0" : "0 " + v); };
+    tl.set(el, { filter: `url(#${id})` }, q(t)); tl.fromTo(el, { [eje]: dist }, { [eje]: 0, duration: d, ease: "expo.out", immediateRender: false }, q(t));
+    tl.fromTo(o, { v: 1 }, { v: 0, duration: d * .75, ease: "expo.out", onUpdate: pinta, immediateRender: false }, q(t));
+    tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: .08, ease: "none", immediateRender: false }, q(t)); tl.set(el, { filter: "none" }, q(t + d)); }
+  const COLOR = "brightness(1.03) contrast(1.06) saturate(1.1) grayscale(0)";
+
+  // 1 · arranque: silueta blanca -> gris -> color (se "ve" el recorte)
+  tl.set("#persona", { filter: "brightness(0) invert(1)" }, 0);
+  tl.set("#persona", { filter: "brightness(1.25) contrast(.7) saturate(0) grayscale(1)" }, q(.17));
+  tl.to("#persona", { filter: COLOR, duration: .2 }, q(.2));
+  tl.fromTo("#cam", { scale: 1.12 }, { scale: 1, duration: .6, ease: "power3.out" }, 0);
+
+  // 2 · palabras en arco que pasan por detrás de la cabeza
+  // anillo inclinado: cada letra viaja por una elipse; entra por la derecha, pasa arriba y se va achicando por la izquierda, detrás de la cabeza
+  const arco = document.getElementById("arco"), LET = [];
+  const ANCHO = { m: 82, C: 68, i: 26, r: 40, s: 52, " ": 30, c: 54, a: 54 };
+  let acum = 0;
+  [["Compras", .1], ["un", .28], ["coche", .36], ["de", .52]].forEach(([w, t]) => { for (const ch of w + " ") { const e = document.createElement("span"); e.textContent = ch; arco.appendChild(e); const an = ANCHO[ch] || 56; LET.push({ e, t, a: acum + an / 2, an }); acum += an; } });
+  const anillo = { t: 0 };
+  tl.fromTo(anillo, { t: 0 }, { t: 1.2, duration: 1.2, ease: "none", onUpdate: () => { const t = anillo.t;
+    LET.forEach((L) => { const vis = Math.max(0, Math.min(1, (t - L.t) / .1)) * Math.max(0, Math.min(1, (.93 - t) / .14));
+      const fi = (28 + (t - .1) * 172 - L.a * .125 + 30) * Math.PI / 180;
+      const x = 540 + 440 * Math.cos(fi), y = 600 - 350 * Math.sin(fi), k = .55 + .5 * Math.max(0, Math.sin(fi)) ;
+      const rot = Math.atan2(-350 * Math.cos(fi), -440 * Math.sin(fi)) * 180 / Math.PI + 180;
+      L.e.style.opacity = fi < -.1 || fi > Math.PI + .1 ? 0 : vis; L.e.style.filter = `blur(${(9 * (1 - Math.min(1, (t - L.t) / .16)) + 1.2).toFixed(1)}px)`;
+      L.e.style.transform = `translate(${x - L.an / 2}px, ${y - 46}px) rotate(${rot}deg) scale(${k})`; }); } }, 0);
+  // 3 · precio gigante detrás
+  mb("#precio", .8, "y", 190, .5); tl.to("#precio", { scale: 1.05, duration: .6, ease: "none" }, q(1.1)); sale("#precio", 1.78, { y: -90 });
+
+  // 4 · tarjeta: el túnel de lavado
+  const cep = document.getElementById("cep");
+  [330, 440, 550].forEach((x, k) => { let r = ""; const c = ["#3fb6ff", "#ffc31f", "#ff5a7a"][k];
+    for (let i = -2; i < 12; i++) r += `<path d="M-40 ${-100 + i * 26} l80 26" stroke="rgba(255,255,255,.55)" stroke-width="9"/>`;
+    cep.innerHTML += `<clipPath id="cl${k}"><rect x="-38" y="-108" width="76" height="222" rx="36"/></clipPath><g transform="translate(${x} 166)"><g clip-path="url(#cl${k})"><rect x="-38" y="-108" width="76" height="222" fill="${c}"/><g class="cp">${r}</g></g></g>`; });
+  mb("#tarj", 2.75, "y", 220, .5);
+  tl.fromTo("#auto", { x: -330 }, { x: 420, duration: 1.45, ease: "power1.inOut" }, q(2.75));
+  tl.fromTo(".cp", { y: 0 }, { y: -52, duration: .3, ease: "none", repeat: 4 }, q(2.75));
+  sale("#tarj", 4.0, { y: -140 });
+
+  // 5 · golpe gráfico: papel + persona en blanco y negro + cinta
+  const G = 4.12;
+  tl.set("#persona", { filter: "brightness(0) invert(1)" }, q(G - .06));
+  tl.set("#papel", { opacity: 1 }, q(G));
+  tl.set("#persona", { filter: "grayscale(1) contrast(1.28) brightness(.94) saturate(1)" }, q(G + .06));
+  tl.fromTo("#cam", { scale: 1.1 }, { scale: 1, duration: .5, ease: "power3.out", immediateRender: false }, q(G));
+  tl.set("#cintaA, #cintaB", { opacity: 1 }, q(G));
+  tl.to("#cintaA", { strokeDashoffset: 0, duration: .75, ease: "power2.inOut" }, q(G));
+  tl.to("#cintaB", { strokeDashoffset: 0, duration: .6, ease: "power2.inOut" }, q(G + .5));
+  tl.set("#err1", { opacity: 1 }, q(G));
+  document.querySelectorAll("#err1 i").forEach((e, k) => entra(e, [4.28, 4.4, 4.52, 4.81][k], { d: .18 }));
+  mb("#err2", 4.88, "x", 420, .5);
+  tl.to("#cam", { scale: 1.05, duration: 1.35, ease: "none" }, q(4.9));
+
+  // subtítulos: chico negro + remate en serif de color, sobre la remera blanca
+  const S = [[1.67, 2.72, [["y", 1.67], ["lo", 1.72], ["primero", 1.8]], ["que haces", 2.18, "ser"]], [2.7, 4.06, [["es", 2.7], ["llevarlo", 2.81], ["al", 3.31]], ["túnel de lavado", 3.4, "blk"]]];
+  S.forEach(([a, b, ws, [k, kt, cl]], n) => {
+    const d = document.createElement("div"); d.className = "sub"; d.id = "s" + n;
+    d.innerHTML = `<span class="a blk">${ws.map((w) => `<i>${w[0]}</i>`).join("")}</span><span class="b ${cl}"><i>${k}</i></span>`;
+    document.getElementById("subs").appendChild(d); const it = d.querySelectorAll("i");
+    ws.forEach((w, i) => tl.fromTo(it[i], { opacity: 0 }, { opacity: 1, duration: .05, ease: "none", immediateRender: false }, q(w[1])));
+    cl === "ser" ? mb(it[it.length - 1], kt, "y", 38, .42) : mb(it[it.length - 1], kt, "x", 90, .3); tl.set(d, { opacity: 0 }, q(b));
+  });
+  window.__timelines = window.__timelines || {}; window.__timelines["talking-head-recut"] = tl;
+})();
+</script>
+</div>
+</body>
+</html>

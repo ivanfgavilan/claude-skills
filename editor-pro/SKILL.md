@@ -205,3 +205,6 @@ Para tapar tomas que faltan (pantalla negra, plano que "se nota IA") o explicar 
 - Si una toma "se nota IA" o es floja, taparla ENTERA con animaciones a pantalla completa (no superpuestas), una por cosa que nombra la voz, renderizadas en una composición aparte, cortadas a `public/stock/NN.mp4` y metidas por `"stock"` en `proyecto.json`.
 - Remera blanca: los subtítulos no se leen encima. Bajar `subs_top` a la zona oscura (pantalón, ~1570) y reforzar la sombra.
 - Si mandan un tema comercial (rap, hits): hacer la versión principal con música libre y la otra aparte, avisando que en anuncios de Meta lo pueden silenciar y que la letra pisa la voz.
+
+## Estilo "capas" (textos por detrás de la persona)
+Cuando pidan palabras o gráficos que pasen por detrás de quien habla, o un nivel tipo anuncio de IA: leer `capas/METODO.md`. Trae ejemplo completo (`capas/ejemplo-index.html`), los tiempos exactos de los subtítulos y un generador de sonidos (`capas/sonidos_capas.py`).
