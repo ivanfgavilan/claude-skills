@@ -11,6 +11,9 @@ Todo local y gratis: HyperFrames + GSAP para el render, ffmpeg, Python puro, Whi
 Herramientas en `herramientas/` (de esta skill). Proyectos en `~/Documents/Editor-Pro/proyectos/<id>/`.
 Biblioteca de sonidos en `~/Documents/Editor-Pro/sonidos/` (ver «Biblioteca»).
 
+## Anuncio con celular (persona + maqueta de teléfono)
+Cuando pidan un anuncio serio de un servicio, con mockup de Instagram/WhatsApp o "como el de referencia": seguir `anuncio-celular/METODO.md`.
+
 ## Flujo
 
 ### 1 · Preparar

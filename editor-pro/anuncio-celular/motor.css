@@ -1,0 +1,52 @@
+@font-face { font-family: "Int"; src: url("fonts/inter500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Int"; src: url("fonts/inter700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Ser"; src: url("fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0908; font-family: "Int", sans-serif; font-weight: 500; color: #fff; }
+.capa { position: absolute; inset: 0; }
+.o { position: absolute; opacity: 0; }
+.ser { font-family: "Ser", serif; font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+.oro { color: #ffd9a0; }
+#fondo { position: absolute; left: -54px; top: -96px; width: 1188px; height: 2112px; }
+#fondo, #pers { filter: brightness(1.07); }
+#fondo img { width: 100%; height: 100%; display: block; }
+#pers video, .stock video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.stock { opacity: 0; overflow: hidden; background: #000; }
+#vin { background: linear-gradient(180deg, rgba(8,5,4,.45) 0%, rgba(8,5,4,0) 22%, rgba(8,5,4,0) 52%, rgba(8,5,4,.6) 70%, rgba(8,5,4,.86) 100%); }
+/* subtítulos */
+.sub { position: absolute; left: 40px; width: 1000px; top: 1330px; text-align: center; opacity: 0; text-shadow: 0 3px 20px rgba(0,0,0,.85), 0 1px 5px rgba(0,0,0,.7); }
+.sub i { font-style: inherit; display: inline-block; margin: 0 .12em; opacity: 0; }
+.sub .a { display: block; font-size: 54px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; min-height: 65px; }
+.sub .b { display: block; font-size: var(--b, 122px); line-height: 1.08; white-space: nowrap; }
+/* celular */
+.cel3d { position: absolute; perspective: 2400px; opacity: 0; }
+.cel { position: relative; width: 540px; height: 1090px; border-radius: 84px; padding: 13px; background: linear-gradient(135deg, #5b5a5f, #1b1b1e 22%, #0c0c0e 70%, #46454a); box-shadow: 0 50px 90px rgba(0,0,0,.6), 0 10px 26px rgba(0,0,0,.5); }
+.pan { position: relative; width: 514px; height: 1064px; border-radius: 72px; overflow: hidden; background: #0c0f14; }
+.isla { position: absolute; left: 187px; top: 16px; width: 140px; height: 38px; border-radius: 20px; background: #000; z-index: 9; }
+.hora { position: absolute; left: 50px; top: 18px; font-size: 26px; font-weight: 700; z-index: 9; }
+.bat { position: absolute; right: 44px; top: 24px; width: 44px; height: 21px; border-radius: 7px; border: 2px solid currentColor; z-index: 9; }
+.bat::after { content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 28px; border-radius: 3px; background: currentColor; }
+/* chat */
+.wa { position: absolute; inset: 0; background: #efe7dd; color: #111b21; }
+.wa .cab { position: absolute; left: 0; top: 0; width: 100%; height: 162px; padding: 72px 24px 0 24px; background: #f7f5f3; display: flex; gap: 16px; align-items: center; z-index: 3; border-bottom: 1px solid rgba(0,0,0,.08); }
+.wa .av { width: 66px; height: 66px; border-radius: 50%; flex: none; background: #7d5a3c; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; overflow: hidden; }
+.wa .nm { font-size: 29px; font-weight: 700; line-height: 1.15; white-space: nowrap; } .wa .es { font-size: 22px; color: #1f8f4e; }
+.wa .msgs { position: absolute; left: 0; right: 0; top: 176px; padding: 0 16px; }
+.m { position: relative; width: fit-content; max-width: 420px; margin-bottom: 12px; padding: 13px 18px 12px; border-radius: 22px; font-size: 30px; line-height: 1.25; opacity: 0; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.m.in { background: #fff; border-top-left-radius: 5px; transform-origin: 0 100%; } .m.out { background: #d6f8c9; border-top-right-radius: 5px; margin-left: auto; transform-origin: 100% 100%; }
+.m small { display: block; text-align: right; font-size: 19px; color: #667781; margin-top: 2px; } .m b { font-weight: 700; } .m small em { font-style: normal; color: #2f9be3; font-weight: 700; letter-spacing: -.25em; margin-right: .6em; }
+.m.foto { padding: 7px; } .m.foto img { display: block; width: 380px; height: 236px; object-fit: cover; border-radius: 17px; }
+.pts { position: absolute; left: 16px; padding: 22px 22px; background: #fff; border-radius: 22px; display: flex; gap: 9px; opacity: 0; } .pts u { width: 13px; height: 13px; border-radius: 50%; background: #9aa5ab; }
+.ej { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font-size: 19px; color: #6b665f; }
+/* notificación */
+.noti { position: absolute; width: 760px; padding: 24px 28px; border-radius: 38px; background: rgba(250,247,243,.95); color: #17130f; display: flex; gap: 22px; align-items: center; opacity: 0; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.noti .ic { width: 88px; height: 88px; flex: none; } .noti .t { font-size: 32px; font-weight: 700; line-height: 1.2; } .noti .d { font-size: 32px; line-height: 1.22; color: #3f3933; } .noti .h { margin-left: auto; align-self: flex-start; font-size: 24px; color: #857c73; }
+/* cierre con formulario */
+#fin { background: radial-gradient(ellipse 90% 55% at 50% 40%, #35204a, #0d0812 78%); opacity: 0; overflow: hidden; }
+#fin .t1 { left: 0; width: 1080px; top: 262px; text-align: center; font-size: 76px; font-weight: 700; letter-spacing: -.025em; } #fin .t2 { left: 0; width: 1080px; top: 352px; text-align: center; font-size: 128px; line-height: 1.1; }
+#form { left: 130px; top: 590px; width: 820px; padding: 52px 52px 56px; border-radius: 48px; background: #fff; color: #1b1424; box-shadow: 0 50px 110px rgba(0,0,0,.55); }
+#form .c { margin-bottom: 28px; } #form .l { font-size: 27px; font-weight: 700; color: #6d6379; margin-bottom: 10px; } #form .f { position: relative; height: 92px; border-radius: 22px; background: #f3eff7; border: 3px solid #e2dbea; padding: 22px 26px; font-size: 36px; white-space: nowrap; overflow: hidden; }
+#boton { height: 112px; border-radius: 30px; background: linear-gradient(95deg, #6a14ff, #e32cf0); color: #fff; font-size: 42px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 38px; }
+#fin .logo { left: 440px; top: 1440px; width: 200px; }
+#dedo { width: 96px; height: 96px; border-radius: 50%; background: rgba(27,20,36,.28); border: 5px solid rgba(255,255,255,.9); z-index: 5; }
