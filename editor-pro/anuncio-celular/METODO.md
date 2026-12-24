@@ -32,3 +32,7 @@ Persona hablando a cámara, recortada y puesta otra vez sobre su propio fondo, c
 9. **Textos detrás de la cabeza**: arriba de todo (`top` 20-60 px) y con zoom 1,0-1,04; si la persona está muy cerca de cámara, no ponerlos (se tapan) o pasarlos adelante.
    Tira lateral: estirar una columna de pared lisa, no espejar si hay cuadros. Si baja a leer mientras habla, llevar el celular al centro y taparlo.
    El primer pedazo puede ser puro ruido de acomodarse: transcribir cada pedazo SOLO antes de darlo por bueno.
+10. **Voz**: extraer con `pan=mono|c0=c0` (NUNCA `-ac 1`: suma 3 dB y satura los picos) y reducción de ruido suave (`afftdn=nr=6:nf=-50`).
+    Después `herramientas/voz_pareja.py` (levanta las sílabas dichas bajito) y recién ahí la mezcla, que ya no usa loudnorm en la voz.
+11. **Última palabra**: dejar ~0,3 s de imagen después, sin golpe de sonido encima y con la música bajando recién al final. Si la última sílaba quedó
+    más de 8 dB abajo del resto, subirla a mano. Control: transcribir el video YA MEZCLADO; si ahí se pierde una palabra, la gente tampoco la oye.
