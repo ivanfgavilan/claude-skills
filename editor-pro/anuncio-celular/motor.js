@@ -1,6 +1,9 @@
 // Motor de anuncios "persona + celular": capas, subtítulos, chats de WhatsApp de ejemplo, notificaciones y cierre con formulario.
-window.Motor = function (DUR) {
-  const q = (t) => Math.round(t * 30) / 30, tl = gsap.timeline({ paused: true }), $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
+// mapa (opcional) = [[desde, hasta], …] pedazos que quedaron al sacar silencios: todo se escribe en tiempos del corte viejo y se corre solo.
+// fondoReal: el fondo es el propio video y se mueve pegado a la persona.
+window.Motor = function (DUR, mapa, fondoReal) {
+  const conv = (t) => { if (!mapa) return t; let n = 0; for (const [a, b] of mapa) { if (t < a) return n; if (t < b) return n + t - a; n += b - a; } return n + t - mapa[mapa.length - 1][1]; };
+  const q = (t) => Math.round(conv(t) * 30) / 30, tl = gsap.timeline({ paused: true }), $ = (s) => document.querySelector(s), $$ = (s) => document.querySelectorAll(s);
   const F = (el, a, b, t) => tl.fromTo(el, a, { immediateRender: false, ...b }, q(t));
   const on = (el, t) => tl.set(el, { opacity: 1 }, q(t)), off = (el, t) => tl.set(el, { opacity: 0 }, q(t));
   const fin = (el, t, d = .4) => F(el, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t), fout = (el, t, d = .25) => tl.to(el, { opacity: 0, duration: d, ease: "power1.in" }, q(t));
@@ -8,13 +11,13 @@ window.Motor = function (DUR) {
   let nf = 0; function mb(el, t, eje, dist, d = .6) { if (typeof el === "string") el = $(el); const id = "mb" + nf++, ns = "http://www.w3.org/2000/svg", f = document.createElementNS(ns, "filter"), g = document.createElementNS(ns, "feGaussianBlur"), B = Math.min(30, Math.abs(dist) * .3);
     f.id = id; [["x", "-40%"], ["width", "180%"], ["y", "-60%"], ["height", "220%"]].forEach(([k, v]) => f.setAttribute(k, v)); g.setAttribute("in", "SourceGraphic"); g.setAttribute("stdDeviation", "0 0"); f.appendChild(g); $("#defs").appendChild(f);
     const o = { v: 1 }; tl.set(el, { filter: `url(#${id})` }, q(t)); F(el, { [eje]: dist }, { [eje]: 0, duration: d, ease: "expo.out" }, t); F(o, { v: 1 }, { v: 0, duration: d * .75, ease: "expo.out", onUpdate: () => { const v = (B * o.v).toFixed(2); g.setAttribute("stdDeviation", eje === "x" ? v + " 0" : "0 " + v); } }, t);
-    F(el, { opacity: 0 }, { opacity: 1, duration: .12, ease: "none" }, t); tl.set(el, { filter: "none" }, q(t + d)); }
+    F(el, { opacity: 0 }, { opacity: 1, duration: .12, ease: "none" }, t); tl.set(el, { filter: "none" }, q(t) + d); }
   // encuadre de cada pedazo: persona (x, y, escala inicial → final) y el fondo se mueve menos (profundidad)
-  const plano = (a, b, x, y, s0, s1) => { tl.set("#pers", { transformOrigin: "50% 38%", x, y }, q(a)); F("#pers", { scale: s0 }, { scale: s1, duration: b - a, ease: "none" }, a); F("#fondo", { scale: 1 + (s0 - 1) * .4, x: x * .18 }, { scale: 1 + (s1 - 1) * .4, x: x * .18, duration: b - a, ease: "none" }, a); };
+  const plano = (a, b, x, y, s0, s1) => { const d = conv(b) - conv(a), P = fondoReal ? "#pers, #fondo" : "#pers"; tl.set(P, { transformOrigin: "50% 38%", x, y }, q(a)); F(P, { scale: s0 }, { scale: s1, duration: d, ease: "none" }, a); if (!fondoReal) F("#fondo", { scale: 1 + (s0 - 1) * .4, x: x * .18 }, { scale: 1 + (s1 - 1) * .4, x: x * .18, duration: d, ease: "none" }, a); };
   const mover = (t, x, d = .6) => { tl.to("#pers", { x, duration: d, ease: "expo.inOut" }, q(t)); };
   const celular = (id, padre, x, y, dentro, claro) => { const c = div("cel3d", `<div class="cel"><div class="pan" style="color:${claro ? "#111" : "#fff"}"><div class="hora"></div><div class="isla"></div><div class="bat"></div>${dentro}</div></div>`, padre, `left:${x}px;top:${y}px`); c.id = id; return c; };
   const entraCel = (id, t, ry = -16, d = .9) => { on(id, t); F(id + " .cel", { x: ry < 0 ? 620 : -620, rotationY: ry * 3, rotationZ: ry < 0 ? 7 : -7 }, { x: 0, rotationY: ry, rotationZ: ry < 0 ? 2.5 : -2.5, duration: d, ease: "expo.out" }, t); };
-  const flota = (id, a, b, ry = -16) => tl.to(id + " .cel", { rotationY: ry * .45, rotationZ: 0, y: -14, duration: b - a, ease: "sine.inOut" }, q(a));
+  const flota = (id, a, b, ry = -16) => tl.to(id + " .cel", { rotationY: ry * .45, rotationZ: 0, y: -14, duration: conv(b) - conv(a), ease: "sine.inOut" }, q(a));
   const saleCel = (id, t, dir = 1) => { tl.to(id + " .cel", { x: 760 * dir, rotationY: -40 * dir, duration: .4, ease: "power3.in" }, q(t)); off(id, t + .4); };
   const chat = (nombre, estado, inicial, img) => `<div class="wa"><div class="cab"><div class="av">${img ? `<img src="${img}" style="width:100%">` : inicial}</div><div><div class="nm">${nombre}</div><div class="es">${estado}</div></div></div><div class="msgs"></div><div class="ej">Conversación de ejemplo</div></div>`;
   // msgs: [segundo, "in"|"out", html, hora, {pts: segundos escribiendo, cls}]
@@ -33,5 +36,5 @@ window.Motor = function (DUR) {
     const f = $$("#form .f"); escribe(f[0], "Laura", t + .7, 16); escribe(f[1], "Cabañas del Bosque", t + 1.05, 34); escribe(f[2], "11 •••• ••••", t + 1.6, 26);
     fin("#dedo", t + 1.95, .15); F("#dedo", { left: 860, top: 1420 }, { left: 560, top: 1180, duration: .5, ease: "power3.out" }, t + 1.95); tl.to("#dedo", { scale: .75, duration: .1, yoyo: true, repeat: 1 }, q(t + 2.5)); tl.to("#boton", { scale: .95, duration: .1, yoyo: true, repeat: 1 }, q(t + 2.5)); fout("#dedo", t + 2.8, .2); fin("#fin .logo", t + .8, .5); F("#fin .t1, #fin .t2, #form, #fin .logo", { scale: 1 }, { scale: 1.015, duration: DUR - t - 2.75, ease: "none" }, t + 2.75); };
   const listo = () => { window.__timelines = window.__timelines || {}; window.__timelines["talking-head-recut"] = tl; };
-  return { q, tl, $, $$, F, on, off, fin, fout, div, mb, plano, mover, celular, entraCel, flota, saleCel, chat, mensajes, noti, subs, escribe, cierre, listo, icoWA, icoIG };
+  return { conv, q, tl, $, $$, F, on, off, fin, fout, div, mb, plano, mover, celular, entraCel, flota, saleCel, chat, mensajes, noti, subs, escribe, cierre, listo, icoWA, icoIG };
 };

@@ -1,15 +1,25 @@
 # Anuncio "persona + celular" (serio, para vender un servicio)
 
-Persona hablando a cámara, recortada y puesta sobre un fondo cuidado, con un celular 3D al lado que muestra lo que va diciendo.
+Persona hablando a cámara, recortada y puesta otra vez sobre su propio fondo, con un celular 3D al lado que muestra lo que va diciendo.
 
 1. **Tomas**: `herramientas/tomas.py` (transcribe por tramos; evita que Whisper invente repeticiones en las pausas largas) → elegir SIEMPRE la última
    repetición buena → `cortes.json` → `herramientas/cortar_tomas.py crudo.mov carpeta`. Volver a transcribir el corte para confirmar.
-   Si el anuncio va a formulario, cortar el "comentá la palabra…" hablado y poner el llamado en pantalla.
+   No sacar el llamado hablado ("comentá la palabra…") aunque el anuncio vaya a formulario: preguntar antes.
 2. **Recorte**: `npx hyperframes remove-background base.mp4 -o persona.webm --quality best` (dos a la vez = ~2 fps cada uno; correr en segundo plano).
 3. **Borde**: `herramientas/limpiar_borde.sh persona.webm public/p.webm`. Filmado a contraluz queda un halo claro: hay que comer ~5 px.
    Mirar hombros y manos AMPLIADOS después: una limpieza por color demasiado amplia les saca pedacitos (por eso `CORTE` y `MANO`).
-4. **Fondo**: una imagen generada, desenfocada, con el centro y el cuarto de arriba oscuros y lisos (ahí van los textos que pasan por detrás).
-   Avisar siempre que el fondo no es el real.
+4. **Fondo: por defecto, el REAL de la toma** (el propio video detrás de la silueta; los textos igual pasan por detrás de la persona).
+   Cambiarlo por uno generado solo si lo piden: con ropa informal, un lobby elegante queda falso. Con fondo real usar la silueta CRUDA de `remove-background`, sin `limpiar_borde.sh` (se come el pelo),
+   con el mismo brillo en `#fondo` y `#pers`: el borde desaparece y el pelo queda entero delante de los textos.
+   `Motor(DUR, pedazos, true)` mueve fondo y persona pegados. Si se corre a la persona para hacerle lugar al celular, tapar el costado que queda
+   vacío con una tira hecha del mismo fondo (mediana de muchos cuadros espejada, o la columna del borde estirada): nunca un cuadro suelto, sale un brazo reflejado.
+4b. **Cero silencios y nunca "leyendo"**: quien graba suele mirar el celular o acercarse apenas termina la frase. Cortar donde termina la VOZ, no donde
+   empieza la frase siguiente. Ojo: roces del micrófono y movimiento parecen voz en un medidor de volumen (hubo 0,9 s así): escuchar o transcribir
+   el tramo dudoso solo. Después mirar SIEMPRE el primer y el último cuadro de cada pedazo. Aplicar con `herramientas/corte_al_ras.py`.
+   **No comerse la última sílaba**: las "s" y las vocales finales son tan suaves que en volumen parecen silencio ("días", "ocupadas", "-mente"). Medir cada
+   final y cada arranque también con los agudos solos (`highpass=f=3000`) contra el crudo, unos 0,4 s más allá del corte, y dejar que termine la letra.
+   Transcribir cada pedazo del resultado por separado. Buscar tartamudeos ("y cua… y cuando"): Whisper los borra, se ven como sílabas de más en el volumen.
+   Al apretar el corte, revisar que ningún subtítulo caiga en una pausa eliminada (no llegaría a verse).
 5. **Composición**: `motor.css` + `motor.js`. Ayudas: `plano` (encuadre y zoom por pedazo; esconde los cortes), `celular/entraCel/flota`,
    `chat/mensajes` (siempre con "Conversación de ejemplo"), `noti`, `subs`, `cierre` (formulario que se completa solo).
    Persona corrida ~120-250 px y celular de 540 px del otro lado. Si la persona se sale de cuadro, taparla con el celular al centro.
