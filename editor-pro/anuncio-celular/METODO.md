@@ -28,3 +28,7 @@ Persona hablando a cámara, recortada y puesta otra vez sobre su propio fondo, c
 6. **Sonido**: `mezcla_anuncio.py render.mp4 voz.m4a salida.mp4 plan.json`. Un sonido por aparición, bajito; golpe grave solo en los cambios de idea.
    Resultado de referencia: −16 LUFS, pico −1,5. Si la transcripción del final saltea una frase, transcribir ese tramo solo antes de tocar la mezcla.
 7. Perfil de Instagram en el celular: rearmarlo con la foto y las publicaciones reales (capturas), no pegar una captura plana: así se puede deslizar.
+8. **Gustos ya confirmados**: sin logo ni placa al final (termina en la última palabra, `fundido` .45), música a `vol_musica` .29.
+9. **Textos detrás de la cabeza**: arriba de todo (`top` 20-60 px) y con zoom 1,0-1,04; si la persona está muy cerca de cámara, no ponerlos (se tapan) o pasarlos adelante.
+   Tira lateral: estirar una columna de pared lisa, no espejar si hay cuadros. Si baja a leer mientras habla, llevar el celular al centro y taparlo.
+   El primer pedazo puede ser puro ruido de acomodarse: transcribir cada pedazo SOLO antes de darlo por bueno.
