@@ -1,0 +1,129 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: "Int"; src: url("fonts/inter500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Int"; src: url("fonts/inter700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+* { margin:0; padding:0; box-sizing:border-box; }
+:root { --v:#3ee686; --m:#a77bff; --r:#ff5a5a; --bg:#0b0d13; --p:#151924; --l:#262c3b; }
+body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); font-family:"Int"; color:#fff; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+.o { position:absolute; opacity:0; }
+#gl { position:absolute; left:-160px; top:-120px; width:1400px; height:1400px; }
+#gl i { position:absolute; inset:0; opacity:0; } #g1 { background:radial-gradient(circle at 50% 46%, rgba(62,230,134,.24), transparent 58%); } #g2 { background:radial-gradient(circle at 50% 46%, rgba(167,123,255,.30), transparent 58%); } #g3 { background:radial-gradient(circle at 50% 46%, rgba(255,90,90,.26), transparent 58%); }
+#gr { position:absolute; left:0; top:0; width:1080px; height:1152px; background-image:radial-gradient(rgba(255,255,255,.10) 1.6px, transparent 1.8px); background-size:44px 44px; -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 20%, transparent 72%); }
+#cam { position:absolute; inset:0; clip-path:inset(1152px 0 0 0); } #cam video { position:absolute; left:-220px; top:1060px; width:1520px; height:1080px; transform-origin:760px 430px; }
+#sm { position:absolute; left:0; top:1150px; width:1080px; height:190px; background:linear-gradient(#0b0d13, rgba(11,13,19,.72) 34%, rgba(11,13,19,0)); }
+#sb { position:absolute; left:0; bottom:0; width:1080px; height:300px; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.35)); }
+.es { position:absolute; left:0; top:0; width:1080px; height:1152px; opacity:0; }
+.bad { left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:20px; height:104px; padding:0 44px; border-radius:52px; font-size:54px; font-weight:700; letter-spacing:.02em; white-space:nowrap; } .bad b { width:24px; height:24px; border-radius:50%; background:currentColor; }
+.cv { color:var(--v); background:rgba(62,230,134,.13); border:3px solid rgba(62,230,134,.55); } .cm { color:#c3a5ff; background:rgba(167,123,255,.16); border:3px solid rgba(167,123,255,.6); } .cr { color:#ff8c8c; background:rgba(255,90,90,.14); border:3px solid rgba(255,90,90,.55); }
+.ola { position:absolute; display:flex; align-items:center; justify-content:center; } .ola u { flex:none; border-radius:20px; transform-origin:50% 50%; }
+.caja { background:var(--p); border:2px solid var(--l); border-radius:44px; box-shadow:0 40px 90px rgba(0,0,0,.5); }
+.t { font-weight:700; letter-spacing:-.02em; }
+#sub { position:absolute; left:60px; width:960px; top:1040px; height:220px; } .sb { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; text-align:center; text-shadow:0 4px 22px rgba(0,0,0,.75), 0 1px 4px rgba(0,0,0,.6); }
+.sb .w { font-size:50px; font-weight:700; line-height:1.1; height:56px; white-space:nowrap; } .sb .w i { font-style:normal; opacity:0; margin:0 7px; display:inline-block; } .sb .k { font-size:108px; font-weight:700; line-height:1.02; letter-spacing:-.045em; white-space:nowrap; opacity:0; }
+.sb .et { font-size:24px; font-weight:700; letter-spacing:.1em; color:#fff; background:#7c4dff; border-radius:10px; padding:5px 14px; margin-bottom:6px; text-shadow:none; } .sb .tr { font-size:36px; font-weight:500; color:#fff; margin-top:8px; background:rgba(11,13,19,.82); border-radius:14px; padding:4px 18px 6px; text-shadow:none; }
+.k.v { color:var(--v); } .k.m { color:#b993ff; } .k.b { color:#fff; } .k.r { color:#ff6f6f; }
+.paso { left:50%; top:190px; } .cur { width:66px; z-index:9; filter:drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+#ven { left:90px; top:330px; width:900px; height:690px; border-radius:36px; overflow:hidden; } .bar { height:72px; border-bottom:2px solid var(--l); display:flex; align-items:center; gap:14px; padding:0 28px; font-size:30px; font-weight:700; } .bar i { width:20px; height:20px; border-radius:50%; background:#39415a; }
+.men { position:absolute; left:0; top:72px; bottom:0; width:290px; border-right:2px solid var(--l); padding:26px 18px; } .men div { height:78px; border-radius:20px; padding:0 22px; display:flex; align-items:center; font-size:32px; font-weight:500; color:#9aa4bb; margin-bottom:8px; position:relative; } .men em { position:absolute; inset:0; border-radius:20px; background:rgba(167,123,255,.24); border:2px solid rgba(167,123,255,.6); opacity:0; } .men span { position:relative; }
+.pan { position:absolute; left:290px; top:72px; right:0; bottom:0; padding:36px; opacity:0; } .btn { height:112px; border-radius:28px; display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:700; }
+.fila { left:120px; width:840px; height:196px; border-radius:40px; display:flex; align-items:center; gap:36px; padding:0 44px; font-size:54px; } .fila .e { font-size:100px; width:120px; text-align:center; }
+</style></head><body>
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="@@V@@" data-fps="30" data-width="1080" data-height="1920">
+<audio id="voz" src="voz.m4a" data-start="0" data-duration="@@V@@" data-track-index="0"></audio>
+<div id="gl"><i id="g1"></i><i id="g2"></i><i id="g3"></i></div><div id="gr"></div>
+<div id="cam"><video id="v0" src="cam.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="@@V@@" data-track-index="1"></video></div><div id="sm"></div><div id="sb"></div>
+<div id="arr"></div><div id="sub"></div>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+const T = @@T@@, ENV = @@ENV@@, SUB = @@SUB@@, V = T.V;
+const tl = gsap.timeline({ paused: true }), $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const F = (e, a, b, t) => tl.fromTo(e, a, { immediateRender: false, ease: "power3.out", ...b }, t), on = (e, t) => tl.set(e, { opacity: 1 }, t), off = (e, t) => tl.set(e, { opacity: 0 }, t);
+const div = (c, h, p, s) => { const d = document.createElement("div"); d.className = c; d.innerHTML = h || ""; if (s) d.style.cssText = s; (typeof p === "string" ? $(p) : p).appendChild(d); return d; };
+const pop = (e, t, r = 0, c) => F(e, { scale: .5, opacity: 0, rotation: r * 3, ...(c ? { xPercent: 0 } : {}) }, { scale: 1, opacity: 1, rotation: r, duration: .42, ease: "back.out(1.8)" }, t);
+const sube = (e, t, y = 60, d = .5) => F(e, { y, opacity: 0 }, { y: 0, opacity: 1, duration: d }, t);
+const esc = (a, b) => { const e = div("es", "", "#arr"); on(e, a); F(e, { scale: 1.07, filter: "blur(14px)" }, { scale: 1, filter: "blur(0px)", duration: .35 }, a); if (b < V) off(e, b); return e; };
+const cuenta = (e, a, b, t, d, f, ease = "none") => { const o = { n: a }; e.textContent = f(a); tl.fromTo(o, { n: a }, { n: b, duration: d, ease, onUpdate: () => { e.textContent = f(o.n); } }, t); };
+const escribe = (e, s, t, d) => cuenta(e, 0, s.length, t, d, (n) => s.slice(0, Math.round(n)));
+// onda viva: sigue el volumen real de la voz, del centro hacia afuera
+const ola = (p, x, y, w, h, n, col, a, b, live = true, sem = 0) => { const o = div("ola", "", p, `left:${x}px;top:${y}px;width:${w}px;height:${h}px;gap:${(w / n * .42).toFixed(1)}px`), bw = (w / n * .58).toFixed(1), us = [];
+  for (let i = 0; i < n; i++) { const u = document.createElement("u"); u.style.cssText = `width:${bw}px;height:${h}px;background:${col};transform:scaleY(.05)`; o.appendChild(u); us.push(u); }
+  const c = (n - 1) / 2, pinta = (f) => us.forEach((u, i) => { const k = Math.abs(i - c), e = f - k * .55, i0 = Math.floor(e), v = (ENV[i0] || 0) * (1 - (e - i0)) + (ENV[i0 + 1] || 0) * (e - i0), j = .62 + .38 * Math.abs(Math.sin(i * 2.4 + sem)); u.style.transform = `scaleY(${Math.max(.05, v * j * (1 - k / n * .75)).toFixed(3)})`; });
+  if (live) { const s = { t: a }; tl.fromTo(s, { t: a }, { t: b, duration: b - a, ease: "none", onUpdate: () => pinta(s.t * 30) }, a); } else us.forEach((u, i) => { u.style.transform = `scaleY(${(.16 + .8 * Math.abs(Math.sin(i * 1.7) * Math.sin(i * .53 + 1))).toFixed(2)})`; });
+  return o; };
+const luz = (k, t) => ["#g1", "#g2", "#g3"].forEach((g, i) => tl.to(g, { opacity: i === k ? 1 : 0, duration: .35 }, t));
+const bad = (p, c, s, y, t, x) => { const w = div("o", "", p, `left:0;width:1080px;top:${y}px;height:104px`); div("bad " + c, `<b></b>${s}`, w, "position:absolute;" + (x || "")); pop(w, t); return w; };
+const cam = (a, b, z0, z1, x = 0, y = 0) => F("#v0", { scale: z0, x, y }, { scale: z1, x, y, duration: b - a, ease: "none" }, a);
+const cursor = (p, pts) => { const c = div("o cur", `<svg viewBox="0 0 24 24" width="66"><path d="M4 2l15 11.5-6.6.9L9 21z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>`, p, `left:${pts[0][0]}px;top:${pts[0][1]}px`); on(c, pts[0][2]);
+  for (let i = 1; i < pts.length; i++) { const [x, y, t, clic] = pts[i], d = Math.min(.5, t - pts[i - 1][2]); tl.to(c, { x: x - pts[0][0], y: y - pts[0][1], duration: d, ease: "power2.inOut" }, t - d); if (clic) { F(c, { scale: 1 }, { scale: .78, duration: .08, yoyo: true, repeat: 1 }, t); const r = div("o", "", p, `left:${x - 40}px;top:${y - 40}px;width:90px;height:90px;border-radius:50%;border:5px solid #c3a5ff`); F(r, { scale: .2, opacity: 1 }, { scale: 1.3, opacity: 0, duration: .45 }, t); } } return c; };
+const ven = (p) => div("caja", `<div class="bar"><i></i><i></i><i></i><span style="margin-left:14px">ElevenLabs</span></div><div class="men">${["Inicio", "Voces", "Texto a voz", "Proyectos"].map((s) => `<div><em></em><span>${s}</span></div>`).join("")}</div>`, p);
+
+// camara
+cam(0, T.B, 1, 1.05); cam(T.B, T.Bb, .74, .77, 0, -35); cam(T.Bb, T.C, .8, .84, 0, -20); cam(T.C, T.igual, 1, 1.03); cam(T.igual, T.D, 1.12, 1.17, 0, 20); cam(T.D, T.Db, 1, 1.03, 0, 40); cam(T.Db, T.E, 1.04, 1.07, 0, 60);
+F("#cam", { clipPath: "inset(1152px 0 0 0)" }, { clipPath: "inset(690px 0 0 0)", duration: .4, ease: "expo.out" }, T.E); F("#sm", { y: 0 }, { y: -462, duration: .4, ease: "expo.out" }, T.E);
+F("#v0", { scale: 1.1, x: 0, y: -200 }, { scale: 1.3, x: 0, y: -200, duration: .4, ease: "expo.out" }, T.E); tl.to("#v0", { scale: 1.34, duration: T.no - T.E - .4, ease: "none" }, T.E + .4); cam(T.no, T.F, 1.48, 1.54, 0, -190);
+tl.set("#cam", { clipPath: "inset(1152px 0 0 0)" }, T.F); tl.set("#sm", { y: 0 }, T.F);
+cam(T.F, T.uno, 1, 1.02); cam(T.uno, T.norm, 1.1, 1.14, 0, 10); cam(T.norm, T.G, 1, 1.04); cam(T.G, T.voces, 1.08, 1.12, 0, 10); cam(T.voces, T.H, 1, 1.05); cam(T.H, T.tuvoz, 1.08, 1.12, 0, 10); cam(T.tuvoz, T.I, 1, 1.05); cam(T.I, T.en, 1.08, 1.11, 0, 10); cam(T.en, T.J, 1, 1.04);
+cam(T.J, T.j2 - .3, 1, 1.03); cam(T.j2 - .3, T.j3 - .3, 1.1, 1.13, 0, 10); cam(T.j3 - .3, T.K, 1, 1.03); cam(T.K, T.plata, 1.04, 1.1, 0, 5); cam(T.plata, T.llam, 1.16, 1.2, 0, 25); cam(T.llam, T.L, 1.26, 1.3, 0, 40); cam(T.L, T.com, .92, .95, 0, 20); cam(T.com, V, 1.02, 1.08, 0, 40);
+
+// 1 voz real / 2 clonada
+let e = esc(0, T.B); luz(0, 0); bad(e, "cv", "VOZ REAL", 270, 0); ola(e, 110, 470, 860, 440, 41, "var(--v)", 0, T.B);
+e = esc(T.B, T.C); luz(1, T.B); bad(e, "cm", "VOZ CLONADA", 270, T.B); ola(e, 110, 470, 860, 440, 41, "var(--m)", T.B, T.C, true, 1);
+// 3 iguales
+e = esc(T.C, T.D);
+const cj = (x, c, s, col, t, dx) => { const k = div("o caja", `<div class="t" style="position:absolute;left:0;right:0;top:56px;text-align:center;font-size:46px;color:${col}">${s}</div>`, e, `left:${x}px;top:310px;width:420px;height:560px`); ola(k, 40, 180, 336, 300, 17, col, 0, 0, false); F(k, { x: dx, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: "expo.out" }, t); return k; };
+const c1 = cj(60, "", "VOZ REAL", "#3ee686", T.C, -300), c2 = cj(600, "", "VOZ CLONADA", "#b993ff", T.C + .08, 300);
+const ig = div("o t", "=", e, "left:465px;top:510px;width:150px;height:150px;border-radius:50%;background:#fff;color:#0b0d13;font-size:120px;line-height:134px;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.6)"); pop(ig, T.igual);
+tl.to(c1, { opacity: .35, duration: .3 }, T.ia); tl.to(ig, { opacity: 0, scale: .6, duration: .2 }, T.ia); tl.to(c2, { x: -40, scale: 1.12, borderColor: "#a77bff", duration: .4, ease: "back.out(1.5)" }, T.ia);
+const ch = div("o bad cm", "Hecha con IA", e, "left:570px;top:228px;transform:none;background:#7c4dff;color:#fff;font-size:44px;height:88px"); pop(ch, T.ia + .1, -3);
+const mn = div("o t", "", e, "left:560px;top:760px;width:420px;text-align:center;font-size:120px;letter-spacing:-.04em;text-shadow:0 6px 30px #000"); pop(mn, T.dosm); cuenta(mn, 0, 120, T.dosm, .6, (n) => Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0"), "power2.out");
+// 4 ingles
+e = esc(T.D, T.E); const bn = div("o", "🇺🇸", e, "left:0;width:1080px;top:170px;text-align:center;font-size:250px;line-height:1.1"); pop(bn, T.D); bad(e, "cm", "EN INGLÉS", 480, T.D + .1); ola(e, 110, 630, 860, 340, 41, "var(--m)", T.D, T.E, true, 2);
+// 5 yo no
+e = esc(T.E, T.F); luz(0, T.E); const p1 = div("o caja t", "🇺🇸 &nbsp;Mi clon: sí", e, "left:150px;top:230px;width:780px;height:140px;font-size:62px;line-height:134px;text-align:center;color:#c3a5ff"); pop(p1, T.E + .3); const p2 = div("o caja t", "🤷‍♂️ &nbsp;Yo: por ahora no", e, "left:150px;top:400px;width:780px;height:140px;font-size:62px;line-height:134px;text-align:center;color:#3ee686"); pop(p2, T.no);
+// paso 1
+const paso = (p, n, t) => bad(p, "cm", "PASO " + n, 180, t);
+e = esc(T.F, T.G); const as = div("o t", "Así se hace", e, "left:0;width:1080px;top:500px;text-align:center;font-size:130px;letter-spacing:-.045em"); sube(as, T.F); off(as, T.uno); paso(e, 1, T.uno);
+const mic = div("o", `<svg viewBox="0 0 120 160" width="250"><rect x="36" y="6" width="48" height="86" rx="24" fill="#3ee686"/><path d="M18 66v6a42 42 0 0084 0v-6M60 114v30M36 146h48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>`, e, "left:130px;top:400px;width:250px"); pop(mic, T.uno + .05);
+ola(e, 130, 760, 820, 110, 41, "var(--v)", T.uno, T.G); const ct = div("o t", "", e, "left:430px;top:430px;width:560px;font-size:250px;line-height:1;letter-spacing:-.05em"); sube(ct, T.uno + .2); cuenta(ct, 0, 60, T.min - .3, 1.1, (n) => Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0"), "power1.inOut");
+const h1 = div("o bad cv", "✓ Hablando normal", e, "left:70px;top:915px;transform:none;font-size:38px;height:84px;padding:0 28px"); pop(h1, T.norm); const h2 = div("o bad cr", "✕ Sin música", e, "left:620px;top:915px;transform:none;font-size:38px;height:84px;padding:0 28px"); pop(h2, T.mus);
+// paso 2
+e = esc(T.G, T.H); luz(1, T.G); paso(e, 2, T.G); let w = ven(e); w.id = "ven"; w.classList.add("o"); sube(w, T.G + .1, 120, .5);
+let m = w.querySelectorAll(".men em"); on(m[0], T.G); off(m[0], T.voces); on(m[1], T.voces);
+const p0 = div("pan", `<div class="t" style="font-size:44px;margin-bottom:26px">Tu audio</div><div style="height:250px;border-radius:28px;border:4px dashed #4a5370;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:38px;font-weight:700"><span style="font-size:76px;line-height:1">🎙️</span>mi-voz.mp3 · 1:00</div><div style="margin-top:30px;height:18px;border-radius:9px;background:#262c3b;overflow:hidden"><i style="display:block;height:18px;border-radius:9px;background:#3ee686;transform-origin:0 50%" id="sb1"></i></div>`, w); on(p0, T.G); off(p0, T.voces); F("#sb1", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power1.inOut" }, T.G + .4);
+let pn = div("pan", `<div class="t" style="font-size:44px;margin-bottom:26px">Tus voces</div><div class="btn" style="background:#7c4dff" id="bcl">+ Clonar mi voz</div><div class="btn ok" style="margin-top:26px;background:rgba(62,230,134,.14);border:3px solid rgba(62,230,134,.6);color:#3ee686;opacity:0;font-size:40px">✓ Voz clonada</div>`, w); sube(pn, T.voces + .05, 40, .3); pop(pn.querySelector(".ok"), T.clonar + .4);
+F("#bcl", { scale: 1 }, { scale: .94, duration: .09, yoyo: true, repeat: 1 }, T.clonar); ola(pn, 36, 390, 530, 150, 27, "var(--m)", T.voces, T.H);
+cursor(e, [[760, 940, T.el], [250, 535, T.voces, 1], [690, 575, T.clonar, 1]]);
+// paso 3
+e = esc(T.H, T.I); paso(e, 3, T.H); w = ven(e); w.id = "ven2"; w.classList.add("o"); w.style.cssText = "left:90px;top:330px;width:900px;height:690px;border-radius:36px;overflow:hidden"; on(w, T.H);
+m = w.querySelectorAll(".men em"); on(m[1], T.H); off(m[1], T.texto); on(m[2], T.texto);
+const pv = div("pan", `<div class="btn" style="background:rgba(62,230,134,.14);border:3px solid rgba(62,230,134,.6);color:#3ee686;font-size:42px">✓ Voz clonada</div>`, w); on(pv, T.H); off(pv, T.texto);
+pn = div("pan", `<div class="vo" style="height:92px;border-radius:24px;border:3px solid var(--l);display:flex;align-items:center;gap:18px;padding:0 24px;font-size:36px;font-weight:700"><i style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a77bff,#3ee686)"></i><span>Elegir voz</span></div><div style="margin-top:24px;height:230px;border-radius:24px;border:3px solid var(--l);padding:26px;font-size:50px;font-weight:500;line-height:1.25" class="tx"></div>`, w); sube(pn, T.texto + .05, 40, .3);
+const vo = pn.querySelector(".vo"); tl.to(vo, { borderColor: "#a77bff", duration: .15 }, T.tuvoz); cuenta(vo.querySelector("span"), 0, 1, T.tuvoz, .1, (n) => n < .5 ? "Elegir voz" : "Tu voz clonada"); escribe(pn.querySelector(".tx"), "Hola, cómo estás?", T.esc, .85); const oo = ola(pn, 36, 400, 530, 160, 27, "var(--m)", T.diga, T.I); tl.set(oo, { opacity: 0 }, T.H); F(oo, { opacity: 0, scaleX: .4 }, { opacity: 1, scaleX: 1, duration: .3 }, T.diga);
+cursor(e, [[690, 900, T.H], [270, 620, T.texto, 1], [700, 480, T.tuvoz, 1], [820, 640, T.esc + .1]]);
+// paso 4
+e = esc(T.I, T.J); paso(e, 4, T.I); const L = [["🇦🇷", "Español", "Hola, cómo estás?"], ["🇺🇸", "Inglés", "Hi, how are you?"], ["🇫🇷", "Francés", "Salut, ça va ?"], ["🇧🇷", "Portugués", "Oi, tudo bem?"]], tt = [T.I, T.en, T.fr, T.pt, T.J];
+L.forEach(([b, n, s], i) => { const f = div("o caja t", `<span style="font-size:84px">${b}</span><span>${n}</span>`, e, `left:${i % 2 ? 555 : 85}px;top:${i < 2 ? 330 : 490}px;width:440px;height:136px;display:flex;align-items:center;gap:22px;padding:0 28px;font-size:48px;border-radius:32px`); sube(f, T.I + .1 + i * .07, 50, .35); tl.to(f, { borderColor: "#a77bff", backgroundColor: "#33246b", scale: 1.04, duration: .15 }, tt[i] + .02); if (i < 3) tl.to(f, { borderColor: "#262c3b", backgroundColor: "#151924", scale: 1, duration: .15 }, tt[i + 1]);
+  const g = div("o t", s, e, "left:0;width:1080px;top:690px;text-align:center;font-size:88px;letter-spacing:-.035em"); on(g, tt[i]); F(g, { y: 40 }, { y: 0, duration: .3 }, tt[i]); off(g, tt[i + 1]); });
+ola(e, 130, 840, 820, 160, 41, "var(--m)", T.I, T.J);
+// usos
+e = esc(T.J, T.K); luz(0, T.J); const tu = div("o t", "Para qué te sirve", e, "left:0;width:1080px;top:200px;text-align:center;font-size:76px;letter-spacing:-.04em"); sube(tu, T.J); [["🎬", "Voz en off", T.j1], ["💬", "Audios a clientes", T.j2], ["🌍", "Otro idioma", T.j3]].forEach(([i, s, t], k) => { const f = div("o caja fila t", `<span class="e">${i}</span>${s}`, e, `top:${340 + k * 222}px`); F(f, { x: -140, opacity: 0, scale: .9 }, { x: 0, opacity: 1, scale: 1, duration: .45, ease: "back.out(1.6)" }, t); });
+// alerta
+e = esc(T.K, T.L); luz(2, T.K); const al = div("o", `<svg viewBox="0 0 120 108" width="190"><path d="M60 8L114 100H6z" fill="#ff5a5a" stroke="#ff5a5a" stroke-width="12" stroke-linejoin="round"/><path d="M60 40v28" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="60" cy="86" r="6.5" fill="#fff"/></svg>`, e, "left:445px;top:180px"); pop(al, T.K + .05);
+const ce = div("o", "", e, "left:150px;top:400px;width:780px;height:760px;border-radius:84px 84px 0 0;border:14px solid #2a3040;border-bottom:0;background:linear-gradient(#1b2030,#0f121b)"); sube(ce, T.K + .15, 300, .5); div("", "", ce, "position:absolute;left:50%;top:22px;width:190px;height:44px;margin-left:-95px;border-radius:22px;background:#000");
+const no = div("o t", `<i style="font-style:normal;flex:none;width:110px;height:110px;border-radius:28px;background:#1fa463;display:flex;align-items:center;justify-content:center;font-size:60px">💬</i><span style="line-height:1.2">Mamá<br><small style="font-size:38px;font-weight:500;color:#cfd5e4">🎤 Audio · 0:12</small></span>`, ce, "left:40px;top:100px;width:672px;height:168px;border-radius:44px;background:#2b3143;display:flex;align-items:center;gap:26px;padding:0 28px;font-size:50px"); F(no, { y: -120, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .45, ease: "back.out(1.5)" }, T.aud - .05); F(ce, { x: 0 }, { keyframes: { x: [0, -10, 10, -8, 8, -4, 0] }, duration: .45, ease: "none" }, T.aud);
+const pl = div("o t", "“Necesito plata urgente”", ce, "left:40px;top:292px;width:672px;height:120px;border-radius:36px;background:rgba(255,90,90,.18);border:3px solid rgba(255,90,90,.6);color:#ff9d9d;font-size:46px;line-height:112px;text-align:center"); pop(pl, T.plata);
+const ll = div("o t", "📞 &nbsp;Llamá antes", ce, "left:40px;top:442px;width:672px;height:130px;border-radius:65px;background:#1fa463;font-size:54px;line-height:126px;text-align:center"); pop(ll, T.llam); tl.to(ll, { scale: 1.05, duration: .16, yoyo: true, repeat: 1 }, T.llam + .45);
+// cierre
+e = esc(T.L, T.com); luz(1, T.L); const gu = div("o", `<div class="t" style="font-size:40px;color:#7c4dff">GUÍA</div><div class="t" style="font-size:74px;line-height:1.04;letter-spacing:-.04em;margin:14px 0 34px">Cloná tu voz<br>paso a paso</div>${["Grabá 1 minuto", "Subilo y cloná", "Escribí el texto", "Cambiá el idioma"].map((s, i) => `<div style="display:flex;align-items:center;gap:20px;font-size:40px;font-weight:500;margin-bottom:20px"><b style="width:54px;height:54px;border-radius:50%;background:#7c4dff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px">${i + 1}</b>${s}</div>`).join("")}`, e, "left:230px;top:240px;width:620px;height:740px;border-radius:40px;background:#fff;color:#14161f;padding:54px 56px;box-shadow:0 50px 110px rgba(0,0,0,.6)"); F(gu, { y: 400, rotation: 8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: .6, ease: "expo.out" }, T.guia - .35);
+e = esc(T.com, V + 1); luz(0, T.com); const co = div("o t", "Comentá", e, "left:0;width:1080px;top:230px;text-align:center;font-size:130px;letter-spacing:-.045em"); sube(co, T.com); const vz = div("o t", "VOZ", e, "left:0;width:1080px;top:350px;text-align:center;font-size:400px;line-height:1;letter-spacing:-.05em;color:var(--v)"); F(vz, { scale: 1.7, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: .32, ease: "expo.out" }, T.vz);
+const fl = div("o", `<svg viewBox="0 0 100 130" width="170"><path d="M50 8v104M12 76l38 40 38-40" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>`, e, "left:455px;top:790px"); pop(fl, T.vz + .2); for (let i = 0; i < 4; i++) F(fl, { y: 0 }, { y: 26, duration: .18, yoyo: true, repeat: 1, ease: "sine.inOut" }, T.vz + .65 + i * .38);
+
+// subtitulos
+SUB.forEach(([a, b, ws, k, tk, c, et, tr]) => { const s = div("sb", (et ? `<div class="et">${et}</div>` : "") + (ws.length ? `<div class="w">${ws.map((x) => `<i>${x[0]}</i>`).join("")}</div>` : "") + `<div class="k ${c}">${k}</div>` + (tr ? `<div class="tr">${tr}</div>` : ""), "#sub");
+  if (a >= T.E - .01 && a < T.F - .01) s.style.top = "-420px"; if (a >= T.E - .01 && a < T.F - .01) s.style.bottom = "420px";
+  on(s, a); s.querySelectorAll("i").forEach((i, n) => F(i, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .13 }, ws[n][1])); const kk = s.querySelector(".k"); if (k.length > 12) kk.style.fontSize = "92px"; F(kk, { opacity: 0, scale: .7, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: .24, ease: "back.out(2)" }, tk); if (b < V - .8) off(s, b); });
+tl.set({}, {}, V); window.__timelines = window.__timelines || {}; window.__timelines["talking-head-recut"] = tl;
+})();
+</script></div></body></html>

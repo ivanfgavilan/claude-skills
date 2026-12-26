@@ -217,3 +217,6 @@ Cuando pidan algo gracioso, navideño o de campaña: leer `comedia/METODO.md`. T
 
 ## Edición seria tipo anuncio de lujo
 Default para marcas que venden calidad: leer `cine/METODO.md` (ejemplo completo y `cine/banda_cine.py` con música navideña dramática propia).
+
+## Pantalla partida (tutoriales y comparaciones)
+Animación arriba y persona abajo: seguir `pantalla-partida/METODO.md`.
