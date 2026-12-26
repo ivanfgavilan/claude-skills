@@ -9,3 +9,4 @@ Medido sobre 33 reels virales de IA/tutoriales (y la ficha de 45 de los más vis
 - Ofrecer 2-3 opciones cambiando SOLO el audio: mezclar sobre un video negro de la misma duración y pegar el resultado con `-map 0:v -map 1:a -c copy` al video ya aprobado. Tarda segundos y no toca la imagen.
 - Reconocer temas ajenos: Shazam por programa corta enseguida (error 429) y solo lee WAV; TikTok bloquea tras unas 16 páginas. Más rápido: Shazam en el celular mientras suena el reel.
 - Si suena una voz clonada en otro idioma, apagar la música del todo en ese tramo: hasta con 12% la transcripción confundía nombres.
+- **Elegida en la primera prueba: lo-fi hip hop (494 Chill Bro, `vol_musica` .55).** Es el punto de partida para tutoriales a cámara.
