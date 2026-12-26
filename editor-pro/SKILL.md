@@ -221,5 +221,11 @@ Default para marcas que venden calidad: leer `cine/METODO.md` (ejemplo completo 
 ## Pantalla partida (tutoriales y comparaciones)
 Animación arriba y persona abajo: seguir `pantalla-partida/METODO.md`.
 
+## Avatar 2D (personaje dibujado con voz) y chat de IA en pantalla
+Seguir `avatar-2d/METODO.md`. El chat sirve también en pantalla partida con persona real.
+
+## Gancho visual
+Todo video nuevo lleva uno: elegirlo de `GANCHOS-VISUALES.md`.
+
 ## Elegir la música
 Antes de poner música en un talking-head: leer `MUSICA.md`. Nada de electrónica corporativa con bombo parejo.
