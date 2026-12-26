@@ -11,6 +11,10 @@ body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); font-
 #gl i { position:absolute; inset:0; opacity:0; } #g1 { background:radial-gradient(circle at 50% 46%, rgba(62,230,134,.24), transparent 58%); } #g2 { background:radial-gradient(circle at 50% 46%, rgba(167,123,255,.30), transparent 58%); } #g3 { background:radial-gradient(circle at 50% 46%, rgba(255,90,90,.26), transparent 58%); }
 #gr { position:absolute; left:0; top:0; width:1080px; height:1152px; background-image:radial-gradient(rgba(255,255,255,.10) 1.6px, transparent 1.8px); background-size:44px 44px; -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 20%, transparent 72%); }
 #cam { position:absolute; inset:0; clip-path:inset(1152px 0 0 0); } #cam video { position:absolute; left:-220px; top:1060px; width:1520px; height:1080px; transform-origin:760px 430px; }
+#kick { position:absolute; inset:0; transform-origin:540px 1500px; }
+#ar2 { position:absolute; inset:0; transform-origin:540px 600px; } #fla { position:absolute; inset:0; opacity:0; background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); }
+.gn { left:0; width:1080px; top:150px; height:900px; line-height:900px; text-align:center; font-size:980px; font-weight:700; letter-spacing:-.06em; }
+.k.cj { padding:0 30px 10px; border-radius:26px; text-shadow:none; box-shadow:0 18px 44px rgba(0,0,0,.45); margin-top:6px; } .k.cj.v { background:var(--v); color:#08130c; } .k.cj.m { background:#7c4dff; color:#fff; } .k.cj.r { background:var(--r); color:#fff; } .k.cj.b { background:#fff; color:#0b0d13; }
 #sm { position:absolute; left:0; top:1150px; width:1080px; height:190px; background:linear-gradient(#0b0d13, rgba(11,13,19,.72) 34%, rgba(11,13,19,0)); }
 #sb { position:absolute; left:0; bottom:0; width:1080px; height:300px; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.35)); }
 .es { position:absolute; left:0; top:0; width:1080px; height:1152px; opacity:0; }
@@ -32,8 +36,8 @@ body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); font-
 <div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="@@V@@" data-fps="30" data-width="1080" data-height="1920">
 <audio id="voz" src="voz.m4a" data-start="0" data-duration="@@V@@" data-track-index="0"></audio>
 <div id="gl"><i id="g1"></i><i id="g2"></i><i id="g3"></i></div><div id="gr"></div>
-<div id="cam"><video id="v0" src="cam.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="@@V@@" data-track-index="1"></video></div><div id="sm"></div><div id="sb"></div>
-<div id="arr"></div><div id="sub"></div>
+<div id="cam"><div id="kick"><video id="v0" src="cam.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="@@V@@" data-track-index="1"></video></div></div><div id="sm"></div><div id="sb"></div>
+<div id="ar2"><div id="arr"></div></div><div id="fla"></div><div id="sub"></div>
 <script src="vendor/gsap.min.js"></script>
 <script>
 (function () {
@@ -43,7 +47,7 @@ const F = (e, a, b, t) => tl.fromTo(e, a, { immediateRender: false, ease: "power
 const div = (c, h, p, s) => { const d = document.createElement("div"); d.className = c; d.innerHTML = h || ""; if (s) d.style.cssText = s; (typeof p === "string" ? $(p) : p).appendChild(d); return d; };
 const pop = (e, t, r = 0, c) => F(e, { scale: .5, opacity: 0, rotation: r * 3, ...(c ? { xPercent: 0 } : {}) }, { scale: 1, opacity: 1, rotation: r, duration: .42, ease: "back.out(1.8)" }, t);
 const sube = (e, t, y = 60, d = .5) => F(e, { y, opacity: 0 }, { y: 0, opacity: 1, duration: d }, t);
-const esc = (a, b) => { const e = div("es", "", "#arr"); on(e, a); F(e, { scale: 1.07, filter: "blur(14px)" }, { scale: 1, filter: "blur(0px)", duration: .35 }, a); if (b < V) off(e, b); return e; };
+let nE = 0; const esc = (a, b) => { const e = div("es", "", "#arr"); on(e, a); const sg = (nE++ % 2) ? 1 : -1; if (a > 0) { F(e, { x: 620 * sg, scale: 1.12, filter: "blur(26px)" }, { x: 0, scale: 1, filter: "blur(0px)", duration: .42, ease: "expo.out" }, a); F("#fla", { opacity: 1, x: -900 * sg }, { opacity: 0, x: 900 * sg, duration: .4, ease: "power2.out" }, a); } tl.to(e, { scale: 1.05, duration: Math.max(.3, Math.min(b, V) - a - .45), ease: "none" }, a + .44); if (b < V) off(e, b); return e; };
 const cuenta = (e, a, b, t, d, f, ease = "none") => { const o = { n: a }; e.textContent = f(a); tl.fromTo(o, { n: a }, { n: b, duration: d, ease, onUpdate: () => { e.textContent = f(o.n); } }, t); };
 const escribe = (e, s, t, d) => cuenta(e, 0, s.length, t, d, (n) => s.slice(0, Math.round(n)));
 // onda viva: sigue el volumen real de la voz, del centro hacia afuera
@@ -83,7 +87,7 @@ e = esc(T.D, T.E); const bn = div("o", "🇺🇸", e, "left:0;width:1080px;top:1
 // 5 yo no
 e = esc(T.E, T.F); luz(0, T.E); const p1 = div("o caja t", "🇺🇸 &nbsp;Mi clon: sí", e, "left:150px;top:230px;width:780px;height:140px;font-size:62px;line-height:134px;text-align:center;color:#c3a5ff"); pop(p1, T.E + .3); const p2 = div("o caja t", "🤷‍♂️ &nbsp;Yo: por ahora no", e, "left:150px;top:400px;width:780px;height:140px;font-size:62px;line-height:134px;text-align:center;color:#3ee686"); pop(p2, T.no);
 // paso 1
-const paso = (p, n, t) => bad(p, "cm", "PASO " + n, 180, t);
+const paso = (p, n, t) => { const q = div("o", "", "#arr", "inset:-60px;height:1190px;background:#0b0d13"); on(q, t); tl.to(q, { opacity: 0, duration: .22 }, t + .34); const g = div("o gn", n, "#arr", "color:" + (n === 1 ? "#3ee686" : "#a77bff")); F(g, { opacity: 1, scale: .35 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(2)" }, t); tl.to(g, { scale: 3.4, opacity: 0, duration: .32, ease: "power3.in" }, t + .3); return bad(p, "cm", "PASO " + n, 180, t + .3); };
 e = esc(T.F, T.G); const as = div("o t", "Así se hace", e, "left:0;width:1080px;top:500px;text-align:center;font-size:130px;letter-spacing:-.045em"); sube(as, T.F); off(as, T.uno); paso(e, 1, T.uno);
 const mic = div("o", `<svg viewBox="0 0 120 160" width="250"><rect x="36" y="6" width="48" height="86" rx="24" fill="#3ee686"/><path d="M18 66v6a42 42 0 0084 0v-6M60 114v30M36 146h48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>`, e, "left:130px;top:400px;width:250px"); pop(mic, T.uno + .05);
 ola(e, 130, 760, 820, 110, 41, "var(--v)", T.uno, T.G); const ct = div("o t", "", e, "left:430px;top:430px;width:560px;font-size:250px;line-height:1;letter-spacing:-.05em"); sube(ct, T.uno + .2); cuenta(ct, 0, 60, T.min - .3, 1.1, (n) => Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0"), "power1.inOut");
@@ -121,9 +125,11 @@ e = esc(T.com, V + 1); luz(0, T.com); const co = div("o t", "Comentá", e, "left
 const fl = div("o", `<svg viewBox="0 0 100 130" width="170"><path d="M50 8v104M12 76l38 40 38-40" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>`, e, "left:455px;top:790px"); pop(fl, T.vz + .2); for (let i = 0; i < 4; i++) F(fl, { y: 0 }, { y: 26, duration: .18, yoyo: true, repeat: 1, ease: "sine.inOut" }, T.vz + .65 + i * .38);
 
 // subtitulos
-SUB.forEach(([a, b, ws, k, tk, c, et, tr]) => { const s = div("sb", (et ? `<div class="et">${et}</div>` : "") + (ws.length ? `<div class="w">${ws.map((x) => `<i>${x[0]}</i>`).join("")}</div>` : "") + `<div class="k ${c}">${k}</div>` + (tr ? `<div class="tr">${tr}</div>` : ""), "#sub");
+SUB.forEach(([a, b, ws, k, tk, c, et, tr], nS) => { const s = div("sb", (et ? `<div class="et">${et}</div>` : "") + (ws.length ? `<div class="w">${ws.map((x) => `<i>${x[0]}</i>`).join("")}</div>` : "") + `<div class="k ${c}${!et && nS % 2 ? " cj" : ""}">${k}</div>` + (tr ? `<div class="tr">${tr}</div>` : ""), "#sub");
   if (a >= T.E - .01 && a < T.F - .01) s.style.top = "-420px"; if (a >= T.E - .01 && a < T.F - .01) s.style.bottom = "420px";
-  on(s, a); s.querySelectorAll("i").forEach((i, n) => F(i, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .13 }, ws[n][1])); const kk = s.querySelector(".k"); if (k.length > 12) kk.style.fontSize = "92px"; F(kk, { opacity: 0, scale: .7, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: .24, ease: "back.out(2)" }, tk); if (b < V - .8) off(s, b); });
+  on(s, a); s.querySelectorAll("i").forEach((i, n) => F(i, { opacity: 0, y: 30, scale: .7 }, { opacity: 1, y: 0, scale: 1, duration: .16, ease: "back.out(2.4)" }, ws[n][1])); const kk = s.querySelector(".k"); if (k.length > 12) kk.style.fontSize = "92px"; F(kk, { opacity: 0, scale: .4, y: 24, rotation: nS % 2 ? -5 : 5 }, { opacity: 1, scale: 1, y: 0, rotation: !et && nS % 2 ? -2 : 0, duration: .28, ease: "back.out(2.8)" }, tk);
+  const kz = et ? 1.035 : 1.085; tl.fromTo("#kick", { scale: 1 }, { scale: kz, duration: .07, ease: "power3.out", immediateRender: false }, tk); tl.to("#kick", { scale: 1, duration: Math.min(.4, Math.max(.12, b - tk - .1)), ease: "power2.inOut" }, tk + .1);
+  tl.fromTo("#ar2", { scale: 1 }, { scale: et ? 1.012 : 1.03, duration: .06, immediateRender: false }, tk); tl.to("#ar2", { scale: 1, duration: .22, ease: "power2.out" }, tk + .06); if (b < V - .8) off(s, b); });
 tl.set({}, {}, V); window.__timelines = window.__timelines || {}; window.__timelines["talking-head-recut"] = tl;
 })();
 </script></div></body></html>

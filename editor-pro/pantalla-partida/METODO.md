@@ -8,3 +8,11 @@ Para tutoriales por pasos y comparaciones. `plantilla.html` es un video completo
 - **Comparar voces: sin mejorador** (`"voz":"anull"` en el plan); procesarlas agranda la diferencia. Solo igualar volumen, medido sobre la mezcla final (±1 dB).
 - Nunca dejar una ventana o tarjeta vacía más de 1 s.
 - Si el brief pide preview, mandar los primeros segundos y esperar el visto bueno.
+
+## Que no parezca hecho solo con IA (obligatorio en TODO formato)
+Un video prolijo pero sin sonido ni golpes se siente automático. Antes de entregar, revisar que tenga:
+- **Clic en CADA palabra clave** (`clic`, .72; .34 si tapa otra voz) + golpe de zoom de cámara (`#kick`, 1.085 y vuelve) en el mismo instante.
+- Palabras clave con entrada que rebota, y una de cada dos en caja de color apenas inclinada.
+- **Música que se note**: `vol_musica` .6 con voz sin comprimir (.39 con voz procesada). En los huecos sin voz, la mezcla ronda los -28 dB; a -39 no se oye.
+- Cada cambio de escena con barrido lateral + destello + whoosh (.35), y golpe grave en los pasos (número gigante que se viene encima).
+- Subida antes de los momentos fuertes (comparación, primer paso, CTA). Guía: ~2 efectos por segundo de video.

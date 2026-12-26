@@ -18,7 +18,7 @@ for t, n, g in P["efectos"]:
     for i in range(max(0, -i0), min(len(d), N - i0)): buf[i0 + i] += d[i] * g
 with wave.open(SAL + ".sfx.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(array.array("h", [int(max(-1, min(1, x)) * 32000) for x in buf]).tobytes())
 v, c, FO = P.get("vol_musica", .29), P["sube_en"], P.get("fundido", .45)
-MUDO = "".join(f"*(1-min(1,max(0,(t-{a}+0.15)/0.15))*min(1,max(0,({b}+0.2-t)/0.2)))" for a, b in P.get("callar", []))   # tramos sin nada de musica
+MUDO = "".join(f"*(1-{1-(x[2] if len(x)>2 else 0)}*min(1,max(0,(t-{x[0]}+0.15)/0.15))*min(1,max(0,({x[1]}+0.2-t)/0.2)))" for x in P.get("callar", []))   # [ini, fin, resto]: sin musica, o con ese resto (0-1)
 CAD = P.get("voz", "highpass=f=70,equalizer=f=170:t=q:w=1:g=1.5,equalizer=f=650:t=q:w=1:g=-3,equalizer=f=3000:t=q:w=1:g=2.5,treble=g=1.5:f=9000,deesser=i=0.25,acompressor=threshold=0.1:ratio=3:attack=6:release=140:knee=4")
 # la voz se lleva a nivel con una ganancia FIJA (loudnorm de una pasada bombea y ensucia)
 I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-i", VOZ, "-af", CAD + ",ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1]); GV = -15.5 - I
