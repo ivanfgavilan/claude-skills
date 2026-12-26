@@ -16,3 +16,12 @@ Un video prolijo pero sin sonido ni golpes se siente automático. Antes de entre
 - **Música que se note** (cuál: ver `../MUSICA.md`): `vol_musica` .6 con voz sin comprimir (.39 con voz procesada). En los huecos sin voz, la mezcla ronda los -28 dB; a -39 no se oye.
 - Cada cambio de escena con barrido lateral + destello + whoosh (.35), y golpe grave en los pasos (número gigante que se viene encima).
 - Subida antes de los momentos fuertes (comparación, primer paso, CTA). Guía: ~2 efectos por segundo de video.
+
+## Interfaz real antes que íconos
+Si la voz explica pasos en una app, mostrar esa app (recreada en HTML), no íconos ni tarjetas genéricas. En los dos videos donde se probó, gustó más.
+- Copiar de la documentación oficial los nombres exactos de botones y menús, y los colores (claro u oscuro). No inventar pantallas.
+- Un solo clic por palabra clave, con el cursor llegando justo en esa palabra. Escritura con sonido de teclado.
+- Grabar = grabadora del iPhone con la onda roja que sigue la voz real. Mensajes = WhatsApp (con "grabando audio…" mientras llega). IA = chat (`../avatar-2d/plantilla.html`).
+- La edición va encima: resaltados, banderas, carteles de paso.
+- Sobre pantallas claras, oscurecer la zona del subtítulo o el blanco se pierde.
+- Dejar las tarjetas propias solo para ideas sin pantalla (usos, cierre).
