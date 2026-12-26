@@ -220,3 +220,6 @@ Default para marcas que venden calidad: leer `cine/METODO.md` (ejemplo completo 
 
 ## Pantalla partida (tutoriales y comparaciones)
 Animación arriba y persona abajo: seguir `pantalla-partida/METODO.md`.
+
+## Elegir la música
+Antes de poner música en un talking-head: leer `MUSICA.md`. Nada de electrónica corporativa con bombo parejo.
