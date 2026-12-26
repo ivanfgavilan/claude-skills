@@ -18,7 +18,7 @@ Un video prolijo pero sin sonido ni golpes se siente automático. Antes de entre
 - Subida antes de los momentos fuertes (comparación, primer paso, CTA). Guía: ~2 efectos por segundo de video.
 
 ## Interfaz real antes que íconos
-Si la voz explica pasos en una app, mostrar esa app (recreada en HTML), no íconos ni tarjetas genéricas. En los dos videos donde se probó, gustó más.
+Si la voz explica pasos en una app, mostrar esa app (recreada en HTML), no íconos ni tarjetas genéricas.
 - Copiar de la documentación oficial los nombres exactos de botones y menús, y los colores (claro u oscuro). No inventar pantallas.
 - Un solo clic por palabra clave, con el cursor llegando justo en esa palabra. Escritura con sonido de teclado.
 - Grabar = grabadora del iPhone con la onda roja que sigue la voz real. Mensajes = WhatsApp (con "grabando audio…" mientras llega). IA = chat (`../avatar-2d/plantilla.html`).
