@@ -13,7 +13,7 @@ if not os.path.exists('fx/pop.wav'):
     print(sorted(G[nom]))
 def leer(f,ss=0,t=None): return array.array('h',subprocess.run(['ffmpeg','-v','error','-ss',str(ss),*(['-t',str(t)] if t else []),'-i',f,'-ac','1','-ar',str(SR),'-af','loudnorm=I=-16:TP=-2','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout)
 # musica: alegre hasta que se corta en "al final…"; calida desde "igual esta lindo"
-corte=N['giro']+.12; dos=m(199.4)-.3; A=leer('m/862.mp3'); B=leer('m/510.mp3',11); n=int(V*SR); mus=array.array('h',bytes(2*n))
+corte=N['giro']+.12; dos=m(199.4)-.3; A=leer('m/963.mp3'); B=leer('m/963.mp3'); n=int(V*SR); mus=array.array('h',bytes(2*n))
 cr=SR*2; La=len(A)-SR*4   # si no alcanza, vuelve a empezar encimando 2 s
 for i in range(int(corte*SR)):
     x=A[i] if i<La else (A[i]*(1-(i-La)/cr)+A[SR*8+i-La]*((i-La)/cr) if i<La+cr else A[SR*8+i-La]); mus[i]=int(max(-32000,min(32000,x)))
@@ -28,12 +28,7 @@ sm=[sum(env[max(0,i-4):i+5])/len(env[max(0,i-4):i+5]) for i in range(len(env))]
 for i in range(n): mus[i]=int(mus[i]*sm[i*20//SR])
 w=wave.open('musica.wav','wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mus.tobytes()); w.close()
 Y='../../proyectos/MI-VLOG/'; X=lambda x:Y+f'fx/{x}.wav'; CL='clic/clic-de-rat-n-apple-1.wav'; WH='whoosh/whoosh-cl-sico-1.wav'; SW='swish/whoosh-de-vara-de-bamb-1.wav'; TE='teclado/teclado-apple-escritura-1.wav'
-e=[[.05,X('brillo'),.3],[T['improv'],SW,.35],[T['mision'],WH,.4],[T['mision']+.35,X('sello'),.5]]+[[T['mision']+.6+i*.22,X('pop'),.3] for i in range(6)]+[[T['listafin'],SW,.3]]
-for k,t in T['til'].items(): e+=[[t-.4,SW,.3],[t,X('clic'),.5],[t+.06,X('aviso'),.45]]
-e+=[[s['a'],X('pop'),.32] for s in S]+[[t,WH,.35] for t in T['flash']]
-e+=[[N['coso'],X('sello'),.6],[N['escalera'],X('fiu'),.5]]+[[t,X('tachan'),.75] for t in T['bn']]+[[T['bnfin'],X('boing'),.4],[N['sillalista']-1,X('boing'),.35]]
-e+=[[T['plata'],X('rueda'),.4],[T['plata51'],'dinero/caja-registradora-ka-ching-1.wav',.6],[m(107.4),X('coro'),.4],[m(107.6),X('brillo'),.4],[m(137.0),X('sello'),.55],[T['bus']+.25,TE,.4],[T['busfin']-.1,CL,.5]]
-e+=[[N['giro']+.1,X('rayon'),.7],[N['reves'],X('caida'),.45],[N['reves']+.3,X('fiu'),.4],[T['luz'],X('sello'),.7],[T['luz']+.1,X('plaf') if False else X('boing'),.35],[T['foto'],X('clic'),.8],[T['foto']+.08,WH,.4],[T['foto']+.8,X('brillo'),.45]]
-if m(196.76)+.3<m(197.7)+9: e.append([m(196.76)-.1,X('grillos'),.22])
+e=[[T['mision'],SW,.2]]+[[t,WH,.25] for t in T['flash']]+[[t,'golpe',.35] for t in T['bn']]
+e+=[[T['plata'],X('rueda'),.25],[T['plata51'],'dinero/caja-registradora-ka-ching-1.wav',.4],[T['bus']+.25,TE,.35],[T['busfin']-.1,CL,.4],[N['reves'],SW,.35],[T['foto'],CL,.5]]
 json.dump(dict(biblioteca='~/Documents/Editor-Pro/sonidos/biblioteca',musica=Y+'musica.wav',desde=0,voz='anull',vol_musica=.95,sube_en=V-.01,fundido=1.2,callar=[],efectos=sorted([round(a,3),b,c] for a,b,c in e)),open('plan.json','w'),indent=0)
 print('musica corta',corte,'vuelve',dos,'efectos',len(e))

@@ -6,17 +6,23 @@ Para "hicimos un vlogcito, editalo". Primer uso: 3:37 de crudo a 2:49, 77 tramos
 - **Preguntar o deducir si el crudo ya viene elegido.** Si la persona ya dejó lo importante: respetar orden y escenas, sacar solo silencios (>0,35 s) y acelerar lo que no tiene charla (x1,5 a x3,4).
 - Buscar el **remate** escondido en la charla y armar todo hacia ahí (ej.: subieron la mesa a la terraza y al final comieron abajo porque no había luz).
 
+## Tono: lindo, pero hasta ahí
+La primera versión fue rechazada: letra a mano, papelito con lista "Misión", emojis, nieve y música temática. **Por defecto va sobrio**, aunque el tema sea una fiesta:
+- **Una sola letra limpia** (Poppins 600 para subtítulos, 800 para títulos), blanca, sin rotar ni rebotar.
+- **Sin** listas en papel, emojis, stickers, nieve ni dibujitos.
+- **Música de vlog estándar** (guitarra acústica, tranquila), no la del tema del día.
+- Pocos carteles, uno cada 15-20 s como mucho, y solo si suman: "x3", "mientras tanto…", "mala idea", el precio que cuenta, el buscador con lo que dicen.
+- Efectos de sonido contados (unos 15 en casi 3 minutos): pasada suave en cambios de escena, teclado, caja registradora.
+
 ## Qué lo hace entretenido
-- **Un hilo que vuelve:** papelito "Misión" con lista que se va tildando en cada logro. En el remate aparece un ítem nuevo con una cruz: lo que faltaba.
-- **Chistes que salen de lo que dicen**, no inventados aparte: "experta en tragos" y 10 s después "nunca hicimos tragos" -> cartel "experiencia: 0".
-- Imagen al revés para "tuvimos que bajar" (la misma toma de subir la escalera, en reversa y casi sin color).
-- Rayón de disco y música cortada en el problema; vuelve otra música, cálida, en "igual está lindo".
-- Zoom de novela en 3 golpes para el papelón. Barra de carga y buscador falso para cuando algo no sale.
-- Cierre con la foto en marco de polaroid.
-- Letra a mano (Caveat Brush) para comentarios, letra redonda (Fredoka) para subtítulos.
+- **El ritmo:** silencios afuera, lo que no tiene charla acelerado, encuadre que cambia apenas en cada corte.
+- **Chistes que salen de lo que dicen:** los presentan como expertos en tragos y después "nunca hicimos tragos" -> "experiencia en tragos: 0".
+- Imagen al revés para "tuvimos que bajar". La música se corta en el problema y vuelve en "igual está lindo".
+- Zoom en 3 golpes y blanco y negro para el papelón, una sola vez.
+- Cierre con la foto en marco blanco simple y una línea de texto.
 
 ## Subtítulos
-- **Un color por persona** (blanco/amarillo y rosa). Quién habla se mide por el tono de voz: `python3 subs.py` imprime los Hz (menos de 185 = voz grave).
+- Texto blanco; la palabra clave lleva **un color por persona** (amarillo y rosa), del mismo tamaño que el resto. Quién habla se mide por el tono de voz: `python3 subs.py` imprime los Hz (menos de 185 = voz grave).
 - **Nunca subtitular canciones** ni lo que no se entiende seguro (pedido expreso). Los tramos dudosos van sin texto.
 - Tiempos por palabra: whisper-cli con `-nfa -dtw medium -ojf`; cada marca cae ~0,15 s después del arranque real. Transcribir pedacitos sueltos de 2 s da disparates: usar tramos largos.
 - Ningún cartel sobre los ojos de nadie: revisar una tira de cuadros cada 1 s.
@@ -24,6 +30,6 @@ Para "hicimos un vlogcito, editalo". Primer uso: 3:37 de crudo a 2:49, 77 tramos
 ## Sonido
 - Voz de cada tramo emparejada con ganancia fija, sin mejorador. Música más baja cuando hablan y arriba en los tramos sin charla (la curva va horneada en `musica.wav`).
 - Si en el crudo suena una canción ajena, silenciar ese tramo y poner música libre.
-- Navideñas de Mixkit que funcionaron: 862 (alegre, pareja) y 510 (cálida, desde el segundo 11).
+- Mixkit que calza: 963 (guitarra acústica, tranquila, viaje). Las etiquetas de cada tema en la web dicen instrumento y ánimo: sirven para elegir sin escuchar.
 
 Orden: `corte.py v` -> `subs.py` -> `armar.py` -> render -> `sonido.py` -> mezcla (`anuncio-celular/mezcla_anuncio.py` sin su `loudnorm` en la música).
