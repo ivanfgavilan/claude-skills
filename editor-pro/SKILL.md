@@ -234,4 +234,4 @@ Antes de poner música en un talking-head: leer `MUSICA.md`. Nada de electrónic
 Para videos tipo "esto lo editó una IA": gancho crudo | editado lado a lado, pedidos que se escriben y disparan cada efecto, y pasos con la onda real de la grabación. Ver `se-edita-solo/METODO.md`.
 
 ## Vlog corto (varias tomas de celular, entretenido)
-Para "hicimos un vlog, editalo": corta silencios sin sacar escenas, gráfica sobria (una letra limpia, sin stickers ni listas), música de vlog acústica, chistes que salen de lo que dicen. Ver `vlog/METODO.md`.
+Para "hicimos un vlog, editalo": corta silencios sin sacar escenas, dos estilos (juguetón con lista de misión, o sobrio), chistes que salen de lo que dicen. Ver `vlog/METODO.md`.

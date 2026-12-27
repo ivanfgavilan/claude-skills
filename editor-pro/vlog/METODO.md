@@ -7,7 +7,11 @@ Para "hicimos un vlogcito, editalo". Primer uso: 3:37 de crudo a 2:49, 77 tramos
 - Buscar el **remate** escondido en la charla y armar todo hacia ahí (ej.: subieron la mesa a la terraza y al final comieron abajo porque no había luz).
 
 ## Tono: lindo, pero hasta ahí
-La primera versión fue rechazada: letra a mano, papelito con lista "Misión", emojis, nieve y música temática. **Por defecto va sobrio**, aunque el tema sea una fiesta:
+Hay dos estilos y **conviene mostrar los dos**: en el primer vlog una persona pidió la sobria y la otra terminó eligiendo la primera.
+
+**A) Juguetón (el elegido), en `con-lista/`:** letra a mano, lista "Misión" que se va tildando, música del tema, chistes con sonido. Ajustes pedidos: la lista **sin hoja de papel, solo las letras** con sombra, y el **título del principio sin emojis**.
+
+**B) Sobrio, en esta carpeta:**
 - **Una sola letra limpia** (Poppins 600 para subtítulos, 800 para títulos), blanca, sin rotar ni rebotar.
 - **Sin** listas en papel, emojis, stickers, nieve ni dibujitos.
 - **Música de vlog estándar** (guitarra acústica, tranquila), no la del tema del día.
@@ -26,6 +30,9 @@ La primera versión fue rechazada: letra a mano, papelito con lista "Misión", e
 - **Nunca subtitular canciones** ni lo que no se entiende seguro (pedido expreso). Los tramos dudosos van sin texto.
 - Tiempos por palabra: whisper-cli con `-nfa -dtw medium -ojf`; cada marca cae ~0,15 s después del arranque real. Transcribir pedacitos sueltos de 2 s da disparates: usar tramos largos.
 - Ningún cartel sobre los ojos de nadie: revisar una tira de cuadros cada 1 s.
+
+- **Subtitular también las preguntas dichas bajito y las respuestas con gestos** (mueve la cabeza que no -> "no…"). Revisar los tramos marcados como "sin charla" antes de bajarles el volumen: ahí se escondía un chiste.
+- Si alguien canta a cámara, sí se subtitula, con ♪. Lo que no se subtitula es la música de fondo.
 
 ## Sonido
 - Voz de cada tramo emparejada con ganancia fija, sin mejorador. Música más baja cuando hablan y arriba en los tramos sin charla (la curva va horneada en `musica.wav`).
