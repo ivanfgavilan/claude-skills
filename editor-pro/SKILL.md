@@ -222,7 +222,7 @@ Default para marcas que venden calidad: leer `cine/METODO.md` (ejemplo completo 
 Animación arriba y persona abajo: seguir `pantalla-partida/METODO.md`.
 
 ## Avatar 2D (personaje dibujado con voz) y chat de IA en pantalla
-Seguir `avatar-2d/METODO.md`. El chat sirve también en pantalla partida con persona real.
+Seguir `avatar-2d/METODO.md`. El chat sirve también en pantalla partida con persona real. Si el guion habla de noticias o cosas que existen, usar la variante con fragmentos reales arriba (`avatar-2d/con-clips/`).
 
 ## Gancho visual
 Todo video nuevo lleva uno: elegirlo de `GANCHOS-VISUALES.md`.

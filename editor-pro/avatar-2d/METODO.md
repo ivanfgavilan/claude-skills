@@ -28,3 +28,16 @@ Video vertical con un personaje dibujado (SVG) abajo y un chat que parece real a
 - Gancho 01 (`../GANCHOS-VISUALES.md`): franja con los ojos que se abre a golpes.
 - En la parte del secreto, bajar la música (`callar`) y no mostrar la respuesta.
 - Cierre: palabra a comentar gigante + tarjeta con lo que se manda.
+
+## Variante: fragmentos reales arriba (`con-clips/`)
+Para guiones de noticias o predicciones. Arriba (1080x1056) videos reales sin marco, abajo el personaje. Video completo de 59 s.
+1. `alinear.py` primero: los cortes van con SUS tiempos, no con los de whisper (difieren hasta 0,5 s). Los años se le pasan en letras (`FIX={'2027':'dosmilveintisiete'}`), y los nombres en inglés como suenan.
+2. `arriba.py`: tabla con segundo, archivo, desde, recorte y zoom. Une todo en `arriba.mp4`. Recortar para dejar afuera logos y subtítulos ajenos, y mirar el PRIMER cuadro de cada fragmento (suele colarse el plano anterior).
+3. El fragmento muestra literalmente la frase: si dice "el mouse se mueve solo", tiene que verse el mouse moviéndose. Si no, cambiarlo por otro del mismo video.
+4. Subtítulo en la unión: cajita blanca + palabra clave en color, mitad sobre el video y mitad sobre la pared del personaje. Bajar el encuadre del personaje para que el pelo quede debajo.
+5. Fuente chica en la esquina de cada fragmento ajeno, y nunca su audio debajo.
+6. Lo que no tiene material se dibuja (onda con la voz real + pedido que se escribe), con la palabra "Ejemplo". No simular una demo de un producto real.
+7. Cambio a serio: corte a negro, sin música, frase grande en blanco y ceja baja.
+8. Juego o demo propia: entera, sin cortes, con sus sonidos en el segundo exacto (sacarlos del propio juego, no a ojo).
+9. Cierre "Seguime": tarjeta con cara, botón que se toca y pasa a "Siguiendo", y 3 fotos del video. La voz tiene que decirlo: si no lo dice, regrabar solo esa frase, generándola junto con la anterior para que el tono pegue, y cortar en el silencio.
+10. Sonidos del juego bajo la voz: bajos (motor .09, ladrido .2). Transcribir la mezcla Y la voz sola por separado: si las dos fallan igual es el transcriptor, si falla solo la mezcla hay un efecto tapando la palabra.
