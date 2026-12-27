@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family:"Bru"; src:url("fonts/brush.woff2") format("woff2"); font-display:block; }
+@font-face { font-family:"Fre"; src:url("fonts/fredoka.woff2") format("woff2"); font-weight:700; font-display:block; }
+@font-face { font-family:"Dms"; src:url("fonts/dmserif-italic.woff2") format("woff2"); font-display:block; }
+* { margin:0; padding:0; box-sizing:border-box; }
+:root { --cr:#FFF8EA; --am:#FFD84D; --ro:#E5383B; --ve:#1E7A4C; --t:#2A2320; }
+body { width:1080px; height:1920px; overflow:hidden; background:#000; font-family:"Fre"; font-weight:700; color:#fff; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+#cam,#sac { position:absolute; inset:0; transform-origin:50% 45%; } #cam video { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+.x { position:absolute; opacity:0; } .br { font-family:"Bru"; font-weight:400; text-shadow:0 5px 0 rgba(42,35,32,.55), 0 10px 34px rgba(0,0,0,.45); }
+.sb { position:absolute; left:60px; width:960px; top:1322px; text-align:center; font-size:66px; line-height:82px; text-wrap:balance; letter-spacing:-.005em; opacity:0; -webkit-text-stroke:13px rgba(30,24,22,.92); paint-order:stroke fill; text-shadow:0 10px 24px rgba(0,0,0,.4); }
+.sb i { display:inline-block; font-style:normal; margin:0 9px; } .sb i.k { color:var(--am); font-size:88px; line-height:92px; } .sb.B { color:#FFC4DC; } .sb.B i.k { color:#FF7DB3; }
+.nota { position:absolute; background:var(--cr); color:var(--t); border-radius:10px; box-shadow:0 22px 50px rgba(0,0,0,.42); font-family:"Bru"; } .nota:before { content:""; position:absolute; left:50%; top:-26px; width:170px; height:48px; margin-left:-85px; background:rgba(229,56,59,.82); transform:rotate(-2deg); }
+#lis { left:40px; top:150px; width:670px; height:770px; padding:58px 60px; opacity:0; transform-origin:0 0; } #lis h1 { font-size:96px; line-height:96px; font-weight:400; color:var(--ro); margin-bottom:20px; } #lis p { position:relative; font-size:68px; line-height:90px; padding-left:92px; } #lis p b { position:absolute; left:0; top:16px; width:60px; height:60px; border:6px solid var(--t); border-radius:12px; } #lis svg { position:absolute; left:4px; top:0; width:84px; height:80px; overflow:visible; }
+.pap { padding:14px 40px 18px; background:var(--cr); color:var(--t); border-radius:14px; font-family:"Bru"; box-shadow:0 14px 36px rgba(0,0,0,.4); white-space:nowrap; }
+.x img, img.x { display:block; }
+#osc { inset:0; background:#000; } #pol { left:110px; top:330px; width:860px; height:850px; background:#fff; padding:36px; box-shadow:0 40px 90px rgba(0,0,0,.6); } #pol img { width:788px; height:588px; } #pol p { font-family:"Bru"; color:var(--t); font-size:88px; line-height:150px; text-align:center; }
+#bus { left:110px; top:230px; width:860px; height:120px; border-radius:60px; background:#fff; color:#222; font-size:46px; line-height:116px; padding-left:112px; box-shadow:0 18px 44px rgba(0,0,0,.4); white-space:nowrap; } #bus svg { position:absolute; left:38px; top:34px; }
+#car { left:190px; top:230px; width:700px; } #car div { margin-top:14px; height:44px; border-radius:22px; border:6px solid #fff; overflow:hidden; background:rgba(0,0,0,.35); } #car u { display:block; height:100%; background:var(--am); transform-origin:0 50%; }
+.nie { position:absolute; border-radius:50%; background:#fff; opacity:0; }
+</style></head><body><div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="@@V@@" data-width="1080" data-height="1920" data-fps="30">
+<div id="sac"><div id="cam"><video id="v" src="base.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="@@V@@" data-track-index="0"></video></div></div>
+<div class="x" id="osc"></div>
+<div id="h1" class="x br" style="left:0;width:1080px;top:150px;text-align:center;font-size:250px;line-height:230px;color:#fff">Navidad</div><div id="h2" class="x br" style="left:0;width:1080px;top:350px;text-align:center;font-size:118px;line-height:120px;color:var(--am)">SUBTITULO</div><img id="h3" class="x" src="e/1f384.webp" style="left:60px;top:120px;width:150px"><img id="h4" class="x" src="e/1f334.webp" style="left:880px;top:120px;width:150px">
+<div class="nota" id="lis"><h1>Misión Navidad</h1>@@LIS@@</div>
+@@STK@@
+<div class="x" id="bus"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#888" stroke-width="7" stroke-linecap="round"><circle cx="23" cy="23" r="17"/><path d="M36 36L49 49"/></svg><span></span></div>
+<div class="x br" id="car" style="font-size:84px;text-align:center">buscando la base…<div><u></u></div></div>
+<div class="x br" id="pre" style="left:0;width:1080px;top:200px;text-align:center;font-size:210px;line-height:200px;color:var(--am)"></div>
+<div class="x" id="pol"><img src="foto.jpg"><p>nuestra Navidad</p></div><div class="x br" id="fel" style="left:0;width:1080px;top:1230px;text-align:center;font-size:190px;line-height:180px">Feliz Navidad</div><div class="x br" id="fel2" style="left:0;width:1080px;top:1420px;text-align:center;font-size:84px;line-height:100px;color:var(--am)">LUGAR, AÑO</div>
+<div id="subs"></div><div class="x" id="fla" style="inset:0;background:#fff"></div>
+<script src="vendor/gsap.min.js"></script><script>
+(()=>{ const V=@@V@@, SUB=@@SUB@@, CUT=@@CUT@@, STK=@@SJ@@, T=@@TT@@, $=s=>document.querySelector(s), tl=gsap.timeline({paused:true});
+const F=(e,a,b,t)=>tl.fromTo(e,a,{immediateRender:false,ease:"power3.out",...b},t), P=(e,v,t)=>tl.set(e,v,t);
+const pop=(e,t,b,r=0,s=1)=>{ F(e,{opacity:0,scale:.3*s,rotation:r-12},{opacity:1,scale:s,rotation:r,duration:.3,ease:"back.out(2.4)"},t); if(b)tl.to(e,{opacity:0,scale:.7*s,duration:.16,ease:"power2.in"},b-.16); };
+// cortes: cambia el encuadre apenas, para que el salto parezca buscado
+CUT.forEach(c=>F("#cam",{scale:c[2],x:0,y:0},{scale:c[3],duration:Math.max(.05,c[1]-c[0]-.01),ease:"none"},c[0]));
+const sac=(t,d=14)=>F("#sac",{x:0,y:0,scale:1.03},{keyframes:{x:[0,-d,d,-d*.6,d*.4,0],y:[0,d*.7,-d*.5,d*.4,0,0],scale:[1.03,1.03,1.03,1.02,1.01,1]},duration:.32,ease:"none"},t);
+const fla=(t,o=.7)=>F("#fla",{opacity:o},{opacity:0,duration:.22},t);
+// subtitulos
+SUB.forEach(([a,b,x,q],n)=>{ const s=document.createElement("div"); s.className="sb "+q; let k=0; s.innerHTML=x.split(" ").map(w=>{ const ini=w[0]=="*",fin=w.endsWith("*"); if(ini)k=1; const o=`<i class="${k?"k":""}">${w.replace(/\*/g,"")}</i>`; if(fin)k=0; return o; }).join(""); $("#subs").appendChild(s);
+ const W=[...s.children], tot=W.reduce((p,w)=>p+w.textContent.length+1,0); let c=0; P(s,{opacity:1},a); if(b<V)P(s,{opacity:0},b); W.forEach(w=>{ const t=a+(Math.min(b,a+2)-a)*.86*c/tot; c+=w.textContent.length+1; F(w,{opacity:0,scale:.6,y:22},{opacity:1,scale:1,y:0,rotation:w.className?-2:0,duration:.14,ease:"back.out(2.2)"},t); }); });
+STK.forEach((e,i)=>pop("#k"+i,e.a,e.b,e.r));
+// titulo
+gsap.set("#h1,#h2,#h3,#h4",{opacity:1}); gsap.set("#h1",{rotation:-3}); gsap.set("#h2",{rotation:-3}); F("#h1",{scale:.92},{scale:1,duration:.4,ease:"back.out(3)"},0); F("#h3",{rotation:-14},{rotation:10,duration:.6,yoyo:true,repeat:5,ease:"sine.inOut"},0); F("#h4",{rotation:14},{rotation:-10,duration:.6,yoyo:true,repeat:5,ease:"sine.inOut"},0); tl.to("#h1,#h2,#h3,#h4",{y:-500,opacity:0,duration:.25,ease:"power2.in",stagger:.03},T.improv);
+// lista
+F("#lis",{opacity:0,y:-900,rotation:14,scale:1,x:0},{opacity:1,y:0,rotation:-3,duration:.45,ease:"back.out(1.4)"},T.mision); document.querySelectorAll("#lis p").forEach((p,i)=>{ if(p.id!="pluz")F(p,{opacity:0,x:-40},{opacity:1,x:0,duration:.18},T.mision+.6+i*.22); }); gsap.set("#pluz",{opacity:0}); tl.to("#lis",{x:-1300,rotation:-20,duration:.3,ease:"power2.in"},T.listafin); P("#lis",{opacity:0},T.listafin+.3);
+gsap.set("#lis path",{strokeDasharray:200,strokeDashoffset:200});
+const tilde=(id,t,d=1.7)=>{ F("#lis",{x:-820,y:20,scale:.62,rotation:-10,opacity:1},{x:10,y:20,scale:.62,rotation:-3,opacity:1,duration:.28,ease:"back.out(1.4)"},t-.4); tl.fromTo("#"+id+" path",{strokeDashoffset:200},{strokeDashoffset:0,duration:.24,ease:"power2.out",immediateRender:false},t); F("#"+id,{scale:1},{scale:1.12,duration:.12,yoyo:true,repeat:1,transformOrigin:"0 50%"},t); tl.to("#lis",{x:-1000,rotation:-14,duration:.25,ease:"power2.in"},t+d-.4); P("#lis",{opacity:0},t+d-.14); };
+Object.entries(T.til).forEach(([k,t])=>tilde("p"+k,t));
+// blanco y negro de novela
+T.bn.forEach((t,i)=>{ F("#sac",{scale:1+.14*(i+1),x:0,y:-26*(i+1)},{scale:1.03+.14*(i+1),duration:(T.bn[i+1]||T.bnfin)-t-.01,ease:"none"},t); }); P("#sac",{scale:1,x:0,y:0},T.bnfin);
+T.golpe.forEach(t=>sac(t)); T.flash.forEach(t=>fla(t));
+// plata
+const pl={get v(){return this._v||0},set v(x){this._v=x;$("#pre").textContent="$"+Math.round(x/100)*100/1000+(Math.round(x/100)%10==0?".000":"00");}}; tl.fromTo(pl,{v:0},{v:50000,duration:.8,ease:"power2.out",immediateRender:false},T.plata); tl.fromTo(pl,{v:50000},{v:51000,duration:.2,immediateRender:false},T.plata51); pop("#pre",T.plata,T.platafin,-3); F("#pre",{scale:1},{scale:1.16,duration:.12,yoyo:true,repeat:1},T.plata51);
+// buscador y barra
+const TX="cómo poner la licuadora en la base", bus={get n(){return this._n||0},set n(x){this._n=x;$("#bus span").textContent=TX.slice(0,Math.round(x))+(x<TX.length?"|":"");}}; pop("#bus",T.bus,T.busfin,0); tl.fromTo(bus,{n:0},{n:TX.length,duration:1.7,ease:"none",immediateRender:false},T.bus+.25);
+pop("#car",T.busfin,T.licua,-2); tl.fromTo("#car u",{scaleX:.03},{keyframes:{scaleX:[.03,.4,.44,.46,.9,.92,1]},duration:T.licua-T.busfin-.25,ease:"none",immediateRender:false},T.busfin);
+// licuadora: todo tiembla
+F("#sac",{x:0},{keyframes:{x:[0,...Array.from({length:30},(_,i)=>i%2?7:-7),0]},duration:T.licuafin-T.licua,ease:"none"},T.licua);
+// falta la luz
+P("#lis",{height:860},T.luz-1); P("#pluz",{opacity:1},T.luz-.7); tilde("pluz",T.luz,2);
+F("#osc",{opacity:0},{keyframes:{opacity:[0,.85,.1,.8,.75,0]},duration:.55,ease:"none"},T.luz-.05);
+// final
+F("#osc",{opacity:0},{opacity:.5,duration:.5},T.foto-.01); fla(T.foto,1); F("#pol",{opacity:0,y:900,rotation:18},{opacity:1,y:0,rotation:-4,duration:.55,ease:"back.out(1.2)"},T.foto+.05); F("#pol",{scale:1},{scale:1.05,duration:V-T.foto-.6,ease:"none"},T.foto+.6); pop("#fel",T.foto+.8,0,-3); pop("#fel2",T.foto+1.2,0,-3);
+for(let i=0;i<46;i++){ const e=document.createElement("div"); e.className="nie"; const r=(i*7919%97)/97, z=8+(i*31%14); e.style.cssText=`left:${(i*421%1080)}px;top:-40px;width:${z}px;height:${z}px`; $("#stage").insertBefore(e,$("#pol")); const t0=T.vista+r*3; F(e,{y:0,x:0,opacity:.9},{y:2000,x:60*Math.sin(i),opacity:.9,duration:3.6+r*2,ease:"none"},t0); }
+tl.set({}, {}, V); window.__timelines=window.__timelines||{}; window.__timelines["talking-head-recut"]=tl; })();
+</script></div></body></html>

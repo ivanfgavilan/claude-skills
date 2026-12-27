@@ -232,3 +232,6 @@ Antes de poner música en un talking-head: leer `MUSICA.md`. Nada de electrónic
 
 ## Se edita solo (caja de chat que dispara efectos)
 Para videos tipo "esto lo editó una IA": gancho crudo | editado lado a lado, pedidos que se escriben y disparan cada efecto, y pasos con la onda real de la grabación. Ver `se-edita-solo/METODO.md`.
+
+## Vlog corto (varias tomas de celular, entretenido)
+Para "hicimos un vlog, editalo": corta silencios sin sacar escenas, lista de misión que se tilda, chistes que salen de lo que dicen, subtítulos con un color por persona. Ver `vlog/METODO.md`.
