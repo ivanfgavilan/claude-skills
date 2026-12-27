@@ -229,3 +229,6 @@ Todo video nuevo lleva uno: elegirlo de `GANCHOS-VISUALES.md`.
 
 ## Elegir la música
 Antes de poner música en un talking-head: leer `MUSICA.md`. Nada de electrónica corporativa con bombo parejo.
+
+## Se edita solo (caja de chat que dispara efectos)
+Para videos tipo "esto lo editó una IA": gancho crudo | editado lado a lado, pedidos que se escriben y disparan cada efecto, y pasos con la onda real de la grabación. Ver `se-edita-solo/METODO.md`.

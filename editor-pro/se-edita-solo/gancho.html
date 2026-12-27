@@ -1,0 +1,25 @@
+<style>
+@font-face { font-family:"Ser"; src:url("fonts/dmserif-italic.woff2") format("woff2"); font-display:block; }
+#hk { position:absolute; inset:0; z-index:6; background:radial-gradient(900px 700px at 82% 40%, #1C5566 0, rgba(28,85,102,0) 70%), #0C191E; }
+#tit,#tit2 { position:absolute; left:0; top:262px; width:1080px; text-align:center; font-size:104px; line-height:108px; letter-spacing:-.05em; } #tit em,#tit2 em { font-style:normal; color:var(--c); } #tit2 { opacity:0; }
+.pan { position:absolute; top:566px; width:510px; height:907px; border-radius:34px; overflow:hidden; background:#000; } #pa { left:20px; transform-origin:0 0; } #pa video { position:absolute; left:0; top:0; width:510px; height:907px; } #pb { left:550px; box-shadow:0 0 0 5px var(--c), 0 24px 80px rgba(34,211,238,.35); }
+.eti { position:absolute; top:524px; height:62px; border-radius:31px; padding:0 26px; font-size:29px; letter-spacing:.02em; display:flex; align-items:center; gap:13px; white-space:nowrap; z-index:3; } .eti b { width:18px; height:18px; border-radius:50%; background:currentColor; } #e1 { left:275px; transform:translateX(-50%); background:#fff; color:var(--t); } #e1 b { background:var(--r); } #e2 { left:805px; transform:translateX(-50%); background:var(--c); color:var(--t); }
+#pb .f { position:absolute; inset:0; opacity:0; overflow:hidden; } #fv video,#per video { position:absolute; left:0; top:0; width:510px; height:938px; } #fv { opacity:1 !important; } #per { position:absolute; inset:0; transform-origin:255px 420px; } #fvd { position:absolute; inset:0; background:#06161D; opacity:.68; }
+#pb .g { position:absolute; left:0; width:510px; text-align:center; white-space:nowrap; }
+#f2 { background:#F6F3EC; } #f3 { background:var(--c); } #f5 { background:radial-gradient(360px 420px at 50% 42%, #14586B, #07141A); }
+#rayos { position:absolute; left:-345px; top:-200px; width:1200px; height:1200px; background:repeating-conic-gradient(rgba(255,255,255,.34) 0 7deg, rgba(255,255,255,0) 7deg 20deg); border-radius:50%; }
+#pfl { position:absolute; inset:0; background:#fff; opacity:0; } #pb svg { position:absolute; left:0; top:0; width:510px; height:907px; overflow:visible; }
+</style>
+<div id="hk"><div id="tit">Este video<br>lo editó <em>una IA</em></div><div id="tit2">Yo solamente<br><em>hablé</em></div>
+ <div class="pan" id="pb"><div id="pin" style="position:absolute;inset:0;transform-origin:255px 400px">
+  <div class="f" id="fv"><video id="v5" src="tcolor.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="3.13" data-track-index="5"></video><div id="fvd"></div></div>
+  <div class="f" id="f1"><div class="g" id="w1" style="top:52px;font-size:128px;line-height:120px;letter-spacing:-.05em">ESTE</div><div class="g" id="w2" style="top:160px;font-size:158px;line-height:160px;letter-spacing:-.06em;color:var(--c)">VIDEO</div></div>
+  <div class="f" id="f2"><svg viewBox="0 0 510 907" fill="none"><path id="tra" d="M-40 700C90 420 -10 200 150 250S420 560 560 330" stroke="#22D3EE" stroke-width="64" stroke-linecap="round"/></svg><div class="g" id="w3" style="top:74px;font-family:Ser;font-size:150px;line-height:150px;color:#101010;letter-spacing:-.02em">lo editó</div></div>
+  <div class="f" id="f3"><div id="rayos"></div><div class="g" id="w4" style="top:28px;font-size:430px;line-height:400px;letter-spacing:-.07em;color:var(--t)">IA</div></div>
+  <div class="f" id="f5"><svg id="ond" viewBox="0 0 510 907" fill="#22D3EE"></svg><div class="g" id="w6" style="top:70px;font-family:Ser;font-size:190px;line-height:180px;letter-spacing:-.02em">hablé</div></div>
+  <div id="per"><video id="v6" src="persona.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="3.13" data-track-index="6"></video></div>
+  <div class="f" id="f4"><svg viewBox="0 0 510 907"><defs><path id="arc" d="M38 330A217 217 0 0 1 472 330"/></defs><text font-family="Int" font-weight="700" font-size="66" fill="#fff" letter-spacing="-1" text-anchor="middle" style="filter:drop-shadow(0 4px 12px rgba(0,30,50,.6))"><textPath href="#arc" startOffset="50%" id="atx"></textPath></text></svg></div>
+ </div><div id="pfl"></div></div>
+ <div class="pan" id="pa"><video id="v4" src="crudo.mp4" muted playsinline data-has-audio="false" data-start="0" data-duration="3.13" data-track-index="7"></video></div>
+ <div class="eti" id="e1"><b></b>CRUDO</div><div class="eti" id="e2"><b></b>EDITADO POR CLAUDE</div>
+</div>
