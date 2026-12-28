@@ -1,7 +1,7 @@
 # Ganchos visuales (24)
 Si el brief dice "gancho visual: 06", usar ese. Si no dice nada, **proponer uno y explicar por qué**. Se copia el recurso, nunca el material de referencia.
 
-Ya hechos como código: **01** (franja que se abre a golpes, `PA` en `avatar-2d/armar.py`), **06** y **07** (niveles de color arriba y marcas rojo/verde, `nivel()` y `sello()` en `avatar-2d/plantilla.html`), **03** (texto o logo detrás de la persona, `capas/`). Faltan de prioridad A: 04, 05 y 09.
+Ya hechos como código: **01** (franja que se abre a golpes, `PA` en `avatar-2d/armar.py`), **06** y **07** (niveles de color arriba y marcas rojo/verde, `nivel()` y `sello()` en `avatar-2d/plantilla.html`), **03** (texto o logo detrás de la persona, `capas/`). **Rafaga + 03 + 05** (escenas a toda velocidad, palabra gigante detras de la cabeza y corte seco: `avatar-2d/con-clips/rafaga.py`). Faltan de prioridad A: 04 y 09.
 
 ## A. Los hace la edición sola (la persona solo habla a cámara)
 

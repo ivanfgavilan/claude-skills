@@ -41,3 +41,10 @@ Para guiones de noticias o predicciones. Arriba (1080x1056) videos reales sin ma
 8. Juego o demo propia: entera, sin cortes, con sus sonidos en el segundo exacto (sacarlos del propio juego, no a ojo).
 9. Cierre "Seguime": tarjeta con cara, botón que se toca y pasa a "Siguiendo", y 3 fotos del video. La voz tiene que decirlo: si no lo dice, regrabar solo esa frase, generándola junto con la anterior para que el tono pegue, y cortar en el silencio.
 10. Sonidos del juego bajo la voz: bajos (motor .09, ladrido .2). Transcribir la mezcla Y la voz sola por separado: si las dos fallan igual es el transcriptor, si falla solo la mezcla hay un efecto tapando la palabra.
+
+### Gancho de rafaga (`rafaga.py` + `#hk` en la plantilla)
+- 0 a 3,4 s a pantalla completa: 15 escenas del propio video (0,17 s cada una mientras dice el año, 0,27 s despues), el personaje recortado (`fondo:false`) adelante y la palabra gigante entre las escenas y su cabeza.
+- La palabra gigante es la que dice la voz y esta desde el cuadro 1. Cambia con la frase.
+- Corte seco a la pantalla partida en la palabra que lo justifica ("desde tu pieza": aparece la pieza).
+- Cada escena entra con zoom de 1,20 a 1,03 y un giro minimo, nunca con flash blanco. Clic bajito por corte, golpe en las palabras gigantes, subida antes del corte.
+- El personaje apoyado en el borde de abajo: si se ven los codos, parece que flota. Mirar un cuadro de cada escena: a veces cae uno negro.
