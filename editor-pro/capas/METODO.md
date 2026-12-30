@@ -37,3 +37,9 @@ Destello de silueta blanca (2 cuadros) → fondo papel + persona en blanco y neg
 - Un gráfico por sustantivo dicho, detrás de la persona. Un solo color de acento + el de marca.
 - Cambio de idea visual cada 2-4 s, con un zoom corto al entrar.
 - Fondo feo: se puede reemplazar por una imagen fija detrás del recorte (misma luz que la persona). Avisar al cliente que es un decorado.
+
+## Variante "aire libre": anuncio de servicio con cielo despejado (`aire-libre/`)
+- Persona chica y mucho cielo arriba: los graficos van en ese hueco, detras de la cabeza, uno por idea (perfil vacio que se llena, avisos, celulares, mapa, lista con tildes, chat). Texto gigante oscuro sobre cielo claro; subtitulos blancos con remate serif amarillo sobre la ropa negra.
+- **Pantallazo de trabajos**: tres celulares suben con videos reales ya editados; en "como este" el del medio crece a 1.02 detras de la persona, los otros se corren y el fondo se oscurece 42 %. El montaje de ese celular se arma para que la toma con la persona del rubro caiga justo en el golpe.
+- Elegir de muestra un trabajo del MISMO rubro que el publico del anuncio. Pedir el ok del cliente que aparece.
+- Clics solo en remates (~10 en 23 s). Musica .34, y .15 donde habla rapido: probar la mezcla sobre un video negro de 64x64 y pasarla por whisper contra la voz sola; tarda segundos.
