@@ -16,14 +16,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .g{position:absolute;left:0;width:1080px;text-align:center;line-height:1;white-space:nowrap;opacity:0;color:#15202b}
 .card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 26px 60px rgba(20,30,50,.24),0 2px 0 rgba(255,255,255,.9) inset;opacity:0}
 .pill{position:absolute;white-space:nowrap;border-radius:99px;background:#fff;padding:16px 30px;font-size:36px;line-height:1.1;box-shadow:0 14px 34px rgba(20,30,50,.2);opacity:0}
-/* perfil */
-#perf{left:215px;top:250px;width:650px;height:440px;padding:34px}
-#perf .av{width:96px;height:96px;border-radius:50%;background:linear-gradient(140deg,#ffd447,#f29a2e);display:flex;align-items:center;justify-content:center}
-#perf .hd{display:flex;gap:26px;align-items:center;font-size:36px}
-#perf small{display:block;font-family:"In5";font-size:27px;color:#6b7683;margin-top:6px}
-#perf .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-#perf .c{position:relative;height:246px;border-radius:18px;background:#e9edf1;overflow:hidden;border:3px dashed #c6ced6}
-#perf .c img{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);object-fit:cover;opacity:0}
+/* muro de publicaciones */
+#muro{left:90px;top:190px;width:900px;height:876px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:12px;border-radius:40px}
+#muro .t{position:relative;opacity:0}
+#muro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+#muro .fr{filter:saturate(.25) contrast(.92)}
+#muro .vi{opacity:0}
 /* celulares */
 .cel{position:absolute;background:#0d1117;border-radius:64px;padding:14px;box-shadow:0 50px 110px rgba(8,14,28,.5),0 0 0 3px #3a424d inset;opacity:0}
 .cel .pa{position:relative;width:100%;height:100%;border-radius:51px;overflow:hidden;background:#000}
@@ -33,36 +31,31 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 #mapa{left:150px;top:290px;width:780px;height:430px;overflow:hidden;background:#eaf0ea}
 /* fotos */
 .fo{position:absolute;width:300px;height:400px;border-radius:26px;border:10px solid #fff;object-fit:cover;box-shadow:0 26px 54px rgba(20,30,50,.3);opacity:0}
-#lista{left:240px;top:270px;width:600px;height:400px;padding:36px 44px}
-#lista div{display:flex;align-items:center;gap:26px;height:109px;font-size:46px}
 .sub{position:absolute;left:0;width:1080px;top:1300px;text-align:center;color:#fff;opacity:0;text-shadow:0 3px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
 .sub .a{display:block;font-size:58px;line-height:1.12;letter-spacing:-.025em}
 .sub .b{display:block;font-size:124px;line-height:1.02;color:var(--ac);margin-top:-2px}
 .sub i{font-style:inherit;display:inline-block;margin:0 .12em;opacity:0}
 #fle{position:absolute;left:480px;top:1590px;width:120px;height:150px;opacity:0}
 </style></head><body>
-<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="23.1" data-fps="30" data-width="1080" data-height="1920">
+<div id="stage" data-composition-id="talking-head-recut" data-start="0" data-duration="24.6" data-fps="30" data-width="1080" data-height="1920">
 <div id="cam" class="capa">
-  <div class="capa"><video class="full" id="v1" src="base.mp4" playsinline data-has-audio="true" data-start="0" data-duration="23.1" data-track-index="1"></video></div>
+  <div class="capa"><video class="full" id="v1" src="base.mp4" playsinline data-has-audio="true" data-start="0" data-duration="24.6" data-track-index="1"></video></div>
   <div id="dim" class="capa"></div>
   <div id="detras" class="capa">
-    <div id="g1" class="g ser" style="top:270px;font-size:236px">Agente</div>
-    <div id="g2" class="g ser" style="top:486px;font-size:172px">inmobiliario</div>
-    <div class="card" id="perf"><div class="hd"><div class="av"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></div><div>Tu inmobiliaria<small id="sm1">Sin publicaciones nuevas</small></div></div>
-      <div class="gr"><div class="c"><img src="casa1.jpg"></div><div class="c"><img src="casa5.jpg"></div><div class="c"><img src="casa7.jpg"></div></div></div>
+        <div id="g2" class="g ser" style="top:405px;font-size:172px">Inmobiliaria</div>
+    <div class="card" id="muro"><div class="t"><img class="fr" src="f1.jpg"><img class="vi" src="r1.jpg"></div><div class="t"><img class="fr" src="f2.jpg"><img class="vi" src="r2.jpg"></div><div class="t"><img class="fr" src="f3.jpg"><img class="vi" src="r3.jpg"></div><div class="t"><img class="fr" src="f4.jpg"><img class="vi" src="r4.jpg"></div><div class="t"><img class="fr" src="f5.jpg"><img class="vi" src="r5.jpg"></div><div class="t"><img class="fr" src="f6.jpg"><img class="vi" src="r6.jpg"></div><div class="t"><img class="fr" src="f7.jpg"><img class="vi" src="r7.jpg"></div><div class="t"><img class="fr" src="f8.jpg"><img class="vi" src="r8.jpg"></div><div class="t"><img class="fr" src="f9.jpg"><img class="vi" src="r9.jpg"></div></div>
     <div id="g3" class="g ser" style="top:330px;font-size:400px">Nombre</div>
-    <div class="cel" id="c2" style="left:30px;top:290px;width:330px;height:640px"><div class="pa"><video id="vm" src="trabajo2.mp4" muted playsinline data-has-audio="false" data-start="7.85" data-duration="3.33" data-track-index="3"></video></div><div class="is"></div></div>
-    <div class="cel" id="c3" style="left:720px;top:290px;width:330px;height:640px"><div class="pa"><video id="vh" src="trabajo3.mp4" muted playsinline data-has-audio="false" data-start="7.85" data-duration="3.33" data-track-index="4"></video></div><div class="is"></div></div>
-    <div class="cel" id="c1" style="left:215px;top:120px;width:650px;height:1240px"><div class="pa"><video id="ve" src="trabajo1.mp4" muted playsinline data-has-audio="false" data-start="7.85" data-duration="3.33" data-track-index="5"></video></div><div class="is"></div></div>
+    <div class="cel" id="c2" style="left:30px;top:290px;width:330px;height:640px"><div class="pa"><video id="vm" src="trabajo2.mp4" muted playsinline data-has-audio="false" data-start="9.6" data-duration="3.37" data-track-index="3"></video></div><div class="is"></div></div>
+    <div class="cel" id="c3" style="left:720px;top:290px;width:330px;height:640px"><div class="pa"><video id="vh" src="trabajo3.mp4" muted playsinline data-has-audio="false" data-start="9.6" data-duration="3.37" data-track-index="4"></video></div><div class="is"></div></div>
+    <div class="cel" id="c1" style="left:215px;top:120px;width:650px;height:1240px"><div class="pa"><video id="ve" src="trabajo1.mp4" muted playsinline data-has-audio="false" data-start="9.6" data-duration="3.37" data-track-index="5"></video></div><div class="is"></div></div>
     <div class="card" id="mapa"><svg width="780" height="430" viewBox="0 0 780 430"><g stroke="#fff" stroke-width="20" fill="none"><path d="M-20 90H800M-20 330H800M120-20V450M300-20V450M480-20V450M650-20V450"/><path d="M-20 210H800" stroke-width="30"/><path d="M-20 440L560-30" stroke-width="26" stroke="#ffe9a6"/></g><path d="M500 230h140v88H500z" fill="#c5e3c4"/><circle class="an" cx="390" cy="225" r="60" fill="#f29a2e" opacity="0"/><circle class="an" cx="390" cy="225" r="60" fill="#f29a2e" opacity="0"/><g id="casas"></g><g id="pin"><path d="M390 230c-34-44-52-64-52-92a52 52 0 0 1 104 0c0 28-18 48-52 92z" fill="#15202b"/><circle cx="390" cy="138" r="21" fill="#ffd447"/></g></svg></div>
     <div class="pill" id="act" style="left:318px;top:206px;display:flex;align-items:center;gap:22px;font-size:40px">Campaña activa<svg width="92" height="52" viewBox="0 0 92 52"><rect id="tb" width="92" height="52" rx="26" fill="#c6ced6"/><circle id="tc" cx="26" cy="26" r="20" fill="#fff"/></svg></div>
-    <img class="fo" id="f1" src="casa1.jpg" style="left:130px;top:300px"><img class="fo" id="f3" src="casa7.jpg" style="left:650px;top:300px"><img class="fo" id="f2" src="casa5.jpg" style="left:390px;top:250px">
-    <div class="card" id="lista"><div><svg class="tk" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f9d55"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Contenido</div><div><svg class="tk" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f9d55"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Videos</div><div><svg class="tk" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f9d55"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Campañas</div></div>
+    <img class="fo" id="f1" src="f2.jpg" style="left:130px;top:300px"><img class="fo" id="f3" src="f7.jpg" style="left:650px;top:300px"><img class="fo" id="f2" src="f4.jpg" style="left:390px;top:250px">
   </div>
-  <div class="capa"><video class="full" id="v2" src="persona.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="23.1" data-track-index="2"></video></div>
+  <div class="capa"><video class="full" id="v2" src="persona.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="24.6" data-track-index="2"></video></div>
 </div>
 <div id="sombra" class="capa"></div>
-<div id="p0" class="pill" style="left:540px;top:180px">Si sos</div>
+<div id="p0" class="pill" style="left:540px;top:290px">Si tenés una</div>
 <div id="subs" class="capa"></div>
 <svg id="fle" viewBox="0 0 120 150"><circle cx="60" cy="75" r="56" fill="#ffd447"/><path d="M60 46v54M36 78l24 25 24-25" stroke="#15202b" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
@@ -78,71 +71,54 @@ function mb(el,t,eje,dist,d=.42){const id="mb"+nf++,B=Math.min(30,Math.abs(dist)
  tl.set(el,{filter:`url(#${id})`},q(t));FT(el,{[eje]:dist},{[eje]:0,duration:d,ease:"expo.out"},t);
  FT(o,{v:1},{v:0,duration:d*.75,ease:"expo.out",onUpdate:p},t);FT(el,{opacity:0},{opacity:1,duration:.08,ease:"none"},t);tl.set(el,{filter:"none"},q(t+d))}
 const pop=(el,t,s=.8,y=40)=>FT(el,{opacity:0,scale:s,y},{opacity:1,scale:1,y:0,duration:.42,ease:"back.out(1.5)"},t);
-const sale=(el,t,y=-50)=>tl.to(el,{opacity:0,y,duration:.16,ease:"power2.in"},q(t-.16));
+const sale=(el,t,y=-50)=>FT(el,{opacity:1,y:0},{opacity:0,y,duration:.16,ease:"power2.in"},t-.16);
 const cam=(t,a,b,d)=>FT("#cam",{scale:a},{scale:b,duration:d,ease:"none"},t);
 // camara: un plano por idea, con empuje lento
-cam(0,1.03,1.07,2.9);cam(2.933,1.15,1.18,.86);cam(3.8,1.04,1.07,1.3);cam(5.1,1.18,1.24,2.73);cam(7.85,1,1.02,1.95);cam(9.8,1.06,1.09,1.37);cam(11.183,1.03,1.08,3.9);cam(15.1,1.0,1.04,1.93);cam(17.05,1.12,1.15,1.65);cam(18.717,1.08,1.13,2.68);cam(21.417,1.22,1.27,1.68);
+cam(0,1.03,1.06,1.6);cam(1.6,1,1.03,2.33);cam(3.93,1.05,1.07,.89);cam(4.82,1.04,1.07,1.6);cam(6.42,1.17,1.24,3.2);cam(9.62,1,1.02,2.08);cam(11.7,1.06,1.09,1.27);cam(12.97,1.03,1.08,3.95);cam(16.917,1,1.04,1.92);cam(18.833,1.16,1.2,1.47);cam(20.3,1.07,1.12,2.85);cam(23.15,1.22,1.27,1.45);
 // 1 gancho: completo desde el cuadro 1
 gsap.set("#p0",{xPercent:-50});
 tl.fromTo("#p0",{opacity:1,rotation:-2},{opacity:1,rotation:-2,duration:.1},0);
-tl.fromTo("#g1",{opacity:1,scale:1.12},{opacity:1,scale:1,duration:.5,ease:"expo.out"},0);tl.fromTo("#g2",{opacity:1,scale:1.07},{opacity:1,scale:1,duration:.6,ease:"expo.out"},0);
-["#p0","#g1","#g2"].forEach(e=>sale(e,1.5));
-pop("#perf",1.55);
-FT("#perf .c",{scale:1},{scale:.95,duration:.14,yoyo:true,repeat:1,stagger:.07},2.35);
-[2.95,3.1,3.25].forEach((t,k)=>FT($$("#perf img")[k],{opacity:0,scale:1.35},{opacity:1,scale:1,duration:.32,ease:"power3.out"},t));
-const sm=$("#sm1"),txt={v:0};tl.fromTo(txt,{v:0},{v:1,duration:23,ease:"none",onUpdate(){const t=txt.v*23;sm.textContent=t<3.1?"Sin publicaciones nuevas":"3 publicaciones nuevas";sm.style.color=t<3.1?"#6b7683":"#1f9d55";}},0);
-tl.set("#perf",{opacity:0},q(3.8));
+tl.fromTo("#g2",{opacity:1,scale:1.07},{opacity:1,scale:1,duration:.6,ease:"expo.out"},0);
+["#p0","#g2"].forEach(e=>sale(e,1.6));
+FT("#muro",{opacity:0,y:70,scale:.94},{opacity:1,y:0,scale:1,duration:.4,ease:"expo.out"},1.6);
+$$("#muro .t").forEach((e,k)=>{FT(e,{opacity:0,scale:.7},{opacity:1,scale:1,duration:.24,ease:"power3.out"},1.72+k*.12);
+ const t=3.86+[0,3,1,6,4,2,7,5,8].indexOf(k)*.05,f=e.children[0],v=e.children[1];
+ FT(f,{scaleX:1,opacity:1},{scaleX:0,opacity:1,duration:.12,ease:"power2.in"},t);
+ FT(v,{scaleX:0,opacity:1},{scaleX:1,opacity:1,duration:.2,ease:"back.out(1.6)"},t+.12)});
+tl.set("#muro",{opacity:0},q(4.82));
 // 2 presentacion
-mb("#g3",4.13,"y",200,.55);sale("#g3",5.1);
+mb("#g3",5.14,"y",200,.55);sale("#g3",6.4);
 // 3 celulares + pantallazo
 gsap.set(".cel",{transformPerspective:1600});
-FT("#c1",{opacity:0,y:700,scale:.56,rotationY:0,rotationZ:0},{opacity:1,y:-60,scale:.56,duration:.55,ease:"expo.out"},7.96);
-FT("#c2",{opacity:0,y:600,x:30,rotationZ:-3,scale:.92,rotationY:22},{opacity:1,y:0,rotationZ:-7,duration:.6,ease:"expo.out"},8.08);
-FT("#c3",{opacity:0,y:600,x:-30,rotationZ:3,scale:.92,rotationY:-22},{opacity:1,y:0,rotationZ:7,duration:.6,ease:"expo.out"},8.19);
-tl.to("#c1",{y:-85,duration:1.1,ease:"sine.inOut"},q(8.6));tl.to("#c2,#c3",{y:-22,duration:1.1,ease:"sine.inOut"},q(8.7));
-tl.to("#c2",{x:-90,scale:.86,rotationZ:-12,opacity:.7,duration:.35,ease:"power3.out"},q(9.8));tl.to("#c3",{x:90,scale:.86,rotationZ:12,opacity:.7,duration:.35,ease:"power3.out"},q(9.8));
-FT("#c1",{scale:.56,y:-85,rotationY:0,rotationZ:0},{scale:1.02,y:0,rotationZ:-3,duration:.42,ease:"back.out(1.5)"},9.8);
-FT("#c1",{rotationY:-28},{rotationY:0,duration:.6,ease:"power3.out"},9.8);
-FT("#dim",{opacity:0},{opacity:.42,duration:.25},9.8);tl.set("#dim",{opacity:0},q(11.183));tl.set(".cel",{opacity:0},q(11.183));
+// cada tramo define TODAS las propiedades: si falta una, los procesos del render la calculan distinto y el marco tiembla
+const cel=(id,x0,rz0,rz1,t,s)=>{
+ FT(id,{opacity:0,x:x0,y:600,scale:.92,rotationY:0,rotationZ:rz0},{opacity:1,x:0,y:0,scale:.92,rotationY:0,rotationZ:rz1,duration:.6,ease:"expo.out"},t);
+ FT(id,{opacity:1,x:0,y:0,scale:.92,rotationY:0,rotationZ:rz1},{opacity:1,x:0,y:-22,scale:.92,rotationY:0,rotationZ:rz1,duration:q(PZ)-q(t+.6),ease:"sine.inOut"},t+.6);
+ FT(id,{opacity:1,x:0,y:-22,scale:.92,rotationY:0,rotationZ:rz1},{opacity:.7,x:-90*s,y:-22,scale:.86,rotationY:0,rotationZ:-12*s,duration:.35,ease:"power3.out"},PZ)};
+const P0=9.72,PZ=11.7;
+cel("#c2",30,-3,-7,P0+.12,1);cel("#c3",-30,3,7,P0+.23,-1);
+FT("#c1",{opacity:0,y:700,scale:.56,rotationY:0,rotationZ:0},{opacity:1,y:-60,scale:.56,rotationY:0,rotationZ:0,duration:.55,ease:"expo.out"},P0);
+FT("#c1",{opacity:1,y:-60,scale:.56,rotationY:0,rotationZ:0},{opacity:1,y:-85,scale:.56,rotationY:0,rotationZ:0,duration:q(PZ)-q(P0+.55),ease:"sine.inOut"},P0+.55);
+FT("#c1",{opacity:1,y:-85,scale:.56,rotationY:-28,rotationZ:0},{opacity:1,y:0,scale:1.02,rotationY:0,rotationZ:-3,duration:.42,ease:"back.out(1.5)"},PZ);
+FT("#dim",{opacity:0},{opacity:.42,duration:.25},PZ);tl.set("#dim",{opacity:0},q(12.967));tl.set(".cel",{opacity:0},q(12.967));
 // 4 campaña
 const cs=$("#casas");[[70,150],[210,60],[215,275],[560,60],[570,165],[715,265],[210,385],[700,60],[70,285],[565,390]].forEach(([x,y])=>{cs.innerHTML+=`<g class="ca" opacity="0"><circle cx="${x}" cy="${y}" r="29" fill="#fff"/><path d="M${x-15} ${y}l15-13 15 13v14h-30z" fill="#f29a2e"/></g>`});
-pop("#mapa",11.72,.86,60);FT("#act",{opacity:0,y:30},{opacity:1,y:0,duration:.3,ease:"power3.out"},11.95);
-FT("#tc",{attr:{cx:26}},{attr:{cx:66},duration:.2,ease:"power2.out"},12.3);FT("#tb",{attr:{fill:"#c6ced6"}},{attr:{fill:"#1f9d55"},duration:.2},12.3);
-FT("#pin",{y:-260,opacity:0},{y:0,opacity:1,duration:.45,ease:"bounce.out"},12.35);
-[12.8,13.5].forEach((t,k)=>FT($$(".an")[k],{attr:{r:20},opacity:.45},{attr:{r:460},opacity:0,duration:1.5,ease:"power1.out"},t));
-$$(".ca").forEach((e,k)=>FT(e,{opacity:0,scale:.2,svgOrigin:e.firstChild.getAttribute("cx")+" "+e.firstChild.getAttribute("cy")},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},13.45+k*.11));
-tl.set("#mapa,#act",{opacity:0},q(15.1));
+pop("#mapa",13.48,.86,60);FT("#act",{opacity:0,y:30},{opacity:1,y:0,duration:.3,ease:"power3.out"},13.7);
+FT("#tc",{attr:{cx:26}},{attr:{cx:66},duration:.2,ease:"power2.out"},14.06);FT("#tb",{attr:{fill:"#c6ced6"}},{attr:{fill:"#1f9d55"},duration:.2},14.06);
+FT("#pin",{y:-260,opacity:0},{y:0,opacity:1,duration:.45,ease:"bounce.out"},14.12);
+[14.55,15.25].forEach((t,k)=>FT($$(".an")[k],{attr:{r:20},opacity:.45},{attr:{r:460},opacity:0,duration:1.5,ease:"power1.out"},t));
+$$(".ca").forEach((e,k)=>FT(e,{opacity:0,scale:.2,svgOrigin:e.firstChild.getAttribute("cx")+" "+e.firstChild.getAttribute("cy")},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},15.15+k*.11));
+tl.set("#mapa,#act",{opacity:0},q(16.917));
 // 5 propiedades / lista
-[["#f1",15.9,-9],["#f2",16.05,1],["#f3",16.2,9]].forEach(([e,t,r])=>FT(e,{opacity:0,y:260,rotation:0,scale:.8},{opacity:1,y:0,rotation:r,scale:1,duration:.45,ease:"back.out(1.3)"},t));
-tl.set(".fo",{opacity:0},q(17.05));pop("#lista",17.08,.88,40);
-$$(".tk").forEach((e,k)=>FT(e,{opacity:0,scale:.3,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.28,ease:"back.out(2.2)"},[17.5,17.8,18.1][k]));
-tl.set("#lista",{opacity:0},q(18.717));
+[["#f1",17.85,-9],["#f2",18.0,1],["#f3",18.15,9]].forEach(([e,t,r])=>FT(e,{opacity:0,y:260,rotation:0,scale:.8},{opacity:1,y:0,rotation:r,scale:1,duration:.45,ease:"back.out(1.3)"},t));
+tl.set(".fo",{opacity:0},q(18.833));
 // 6 llamado
-pop("#fle",19.03,.4,-40);for(let k=0;k<8;k++)FT("#fle",{y:0},{y:24,duration:.22,ease:"sine.inOut",yoyo:true,repeat:1},19.5+k*.45);
+pop("#fle",20.53,.4,-40);for(let k=0;k<8;k++)FT("#fle",{y:0},{y:24,duration:.22,ease:"sine.inOut",yoyo:true,repeat:1},20.98+k*.44);
 // subtitulos
-const S=[
-[1.32,2.93,[["y",1.32],["no",1.38],["sabés",1.54],["qué",1.8],["hacer",1.95],["con",2.07]],["tus redes",2.21]],
-[2.94,3.8,[["yo",2.94],["te",3.04]],["puedo ayudar",3.12]],
-[3.93,4.5,[["Soy",3.96]],null],
-[4.51,5.63,[["me",4.51],["dedico",4.63],["a",4.97],["que",5.01]],["más dueños",5.12]],
-[5.65,6.31,[["te",5.65]],["conozcan",5.72]],
-[6.32,7.85,[["antes",6.32],["de",6.65],["vender",6.75],["su",7.08]],["propiedad",7.16]],
-[7.86,8.8,[["Te",7.86],["creo",7.96]],["contenido",8.19]],
-[8.81,9.8,[["edito",8.81],["tus",9.13]],["videos",9.32]],
-[9.81,11.18,[["como",9.81],["este",10.11],["que",10.36],["estás",10.42]],["viendo",10.68]],
-[11.19,12.44,[["También",11.19],["te",11.58],["armo",11.69],["las",11.89]],["campañas",12.02]],
-[12.45,13.26,[],["publicitarias",12.47]],
-[13.27,14.5,[["para",13.27],["que",13.47],["te",13.61],["vean",13.82],["los",14.01]],["dueños",14.14]],
-[14.51,15.1,[["de",14.51]],["tu zona",14.6]],
-[15.21,17.04,[["Vos",15.21],["encargate",15.41],["de",15.84],["mostrar",15.9]],["propiedades",16.24]],
-[17.05,17.92,[["que",17.05],["de",17.47]],["tus redes",17.54]],
-[17.93,18.71,[["me",17.93],["ocupo",18.05]],["yo",18.4]],
-[18.72,19.8,[["Tocá",18.72],["el",18.97]],["botón",19.03],[["de",19.33],["acá",19.41],["abajo",19.55]]],
-[19.81,21.42,[["contame",19.81],["en",20.28],["qué",20.37]],["zona trabajás",20.59]],
-[21.46,23.1,[["y",21.46],["vemos",21.6],["juntos",21.86],["por",22.09],["dónde",22.27]],["empezar",22.47]]];
+const S=[[1.6, 2.35, [["pero", 1.6]], ["tus redes", 1.7]], [2.36, 3.02, [["son", 2.36], ["puras", 2.5]], ["fotos", 2.76]], [3.03, 3.92, [["de", 3.03]], ["propiedades", 3.08]], [3.93, 4.82, [["yo", 3.95], ["te", 4.12]], ["puedo ayudar", 4.2]], [4.95, 5.53, [["Soy", 5.04]], null], [5.54, 6.41, [["y", 5.54], ["me", 5.62], ["dedico", 5.73], ["a", 6.19], ["que", 6.28]], null], [6.42, 7.24, [["más", 6.42], ["gente", 6.66]], ["conozca", 6.88]], [7.25, 8.22, [["tu", 7.25]], ["inmobiliaria", 7.34]], [8.23, 9.6, [["antes", 8.23], ["de", 8.58], ["vender", 8.68], ["su", 9.0]], ["propiedad", 9.11]], [9.62, 10.63, [["Te", 9.64], ["creo", 9.79]], ["contenido", 10.02]], [10.64, 11.69, [["y", 10.64], ["edito", 10.7], ["tus", 11.03]], ["videos", 11.19]], [11.7, 12.96, [["como", 11.7], ["este", 11.98], ["que", 12.2], ["estás", 12.28]], ["viendo", 12.56]], [12.97, 14.14, [["También", 12.97], ["te", 13.35], ["armo", 13.45], ["las", 13.64]], ["campañas", 13.79]], [14.15, 15.0, [], ["publicitarias", 14.18]], [15.02, 16.2, [["para", 15.02], ["que", 15.29], ["te", 15.43], ["vean", 15.55], ["los", 15.75]], ["dueños", 15.84]], [16.21, 16.91, [["de", 16.21]], ["tu zona", 16.3]], [16.95, 18.82, [["Vos", 16.98], ["ocupate", 17.25], ["de", 17.7], ["mostrar", 17.81]], ["propiedades", 18.17]], [18.83, 19.42, [["que", 18.83], ["de", 18.95]], ["tus redes", 19.03]], [19.43, 20.29, [["me", 19.43], ["ocupo", 19.57]], ["yo", 19.88]], [20.3, 21.55, [["Tocá", 20.3], ["el", 20.47]], ["botón", 20.53], [["de", 20.81], ["acá", 20.9], ["abajo", 21.32]]], [21.56, 23.14, [["contame", 21.56], ["en", 21.95], ["qué", 22.03]], ["zona trabajás", 22.24]], [23.15, 24.6, [["y", 23.17], ["vemos", 23.29], ["juntos", 23.54], ["por", 23.78], ["dónde", 23.96]], ["empezar", 24.15]]];
 S.forEach(([a,b,ws,k,c],n)=>{const d=document.createElement("div");d.className="sub";d.id="s"+n;const sp=(w,cl)=>`<span class="a ${cl}">${w.map(x=>`<i>${x[0]}</i>`).join("")}</span>`;
  d.innerHTML=sp(ws,"")+(k?`<span class="b ser"><i>${k[0]}</i></span>`:"")+(c?sp(c,"c"):"");$("#subs").appendChild(d);
- tl.set(d,{opacity:1},q(a));if(b<23)tl.set(d,{opacity:0},q(b));const it=[...d.querySelectorAll("i")];
+ tl.set(d,{opacity:1},q(a));if(b<24.5)tl.set(d,{opacity:0},q(b));const it=[...d.querySelectorAll("i")];
  const mu=(e,t)=>FT(e,{opacity:0,y:16},{opacity:1,y:0,duration:.16,ease:"power3.out"},t);
  ws.forEach((w,i)=>mu(it[i],w[1]));if(k)mb(it[ws.length],k[1]-.03,n%2?"x":"y",n%2?110:46,.42);if(c)c.forEach((w,i)=>mu(it[ws.length+1+i],w[1]))});
 window.__timelines=window.__timelines||{};window.__timelines["talking-head-recut"]=tl;

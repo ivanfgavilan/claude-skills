@@ -44,3 +44,5 @@ Destello de silueta blanca (2 cuadros) → fondo papel + persona en blanco y neg
 - En el celular del medio va una pieza con el titulo en el tercio de arriba: la cabeza tapa el resto. Los demas trabajos, a los costados y al 70 %.
 - Elegir de muestra un trabajo del MISMO rubro que el publico del anuncio. Pedir el ok del cliente que aparece.
 - Clics solo en remates (~10 en 23 s). Musica .34, y .15 donde habla rapido: probar la mezcla sobre un video negro de 64x64 y pasarla por whisper contra la voz sola; tarda segundos.
+- **Muro antes/despues** (`#muro`): "tus redes son puras fotos" = 9 fotos parecidas, casi grises, que entran de a una; en "yo te puedo ayudar" cada una gira y pasa a ser un cuadro de un trabajo real en color. Es el ejemplo de grafico que SI suma: muestra el problema y la solucion. Cada cuadro tiene que leerse solo (titulo o precio), ninguno vacio.
+- Segundo anuncio de la misma serie: mismos subtitulos y celulares, cambia el gancho y lo que se ve en los primeros 5 s.

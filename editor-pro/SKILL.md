@@ -22,6 +22,11 @@ Pedido explícito del usuario: delatan que "lo editó una IA, y medio mal". Ante
 - Dejar tramos sin gráficos es edición, no falta de edición. (No aplica a los videos donde el chat o la pantalla ES el tema.)
 
 
+## Control obligatorio después de cada render: `herramientas/saltos.py`
+`python3 herramientas/saltos.py render.mp4` (3 s). El render se reparte en 4 procesos; si una animación no está del todo definida, uno la dibuja distinta y **tiembla 1 de cada 4 cuadros** (un marco de celular salió así, y las hojas de muestras no lo mostraron).
+- Señal de falla: saltos repetidos cada 4 cuadros (0,133 s). Los sueltos suelen ser una mano rápida: mirarlos.
+- Para evitarlo: `fromTo` con las MISMAS propiedades en el "desde" y el "hasta" (x, y, scale, rotationY, rotationZ, opacity), en cada tramo. No encadenar `.to()` sueltos sobre el mismo elemento.
+
 ## Flujo
 
 ### 1 · Preparar
