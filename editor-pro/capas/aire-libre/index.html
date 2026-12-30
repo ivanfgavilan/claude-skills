@@ -24,10 +24,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 #perf .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
 #perf .c{position:relative;height:246px;border-radius:18px;background:#e9edf1;overflow:hidden;border:3px dashed #c6ced6}
 #perf .c img{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);object-fit:cover;opacity:0}
-/* avisos */
-.av2{left:170px;width:740px;height:134px;border-radius:32px;display:flex;align-items:center;gap:24px;padding:0 28px;font-size:36px;line-height:1.18}
-.av2 small{display:block;font-family:"In5";font-size:28px;color:#6b7683}
-.ico{flex:none;width:80px;height:80px;border-radius:24px;display:flex;align-items:center;justify-content:center}
 /* celulares */
 .cel{position:absolute;background:#0d1117;border-radius:64px;padding:14px;box-shadow:0 50px 110px rgba(8,14,28,.5),0 0 0 3px #3a424d inset;opacity:0}
 .cel .pa{position:relative;width:100%;height:100%;border-radius:51px;overflow:hidden;background:#000}
@@ -39,8 +35,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .fo{position:absolute;width:300px;height:400px;border-radius:26px;border:10px solid #fff;object-fit:cover;box-shadow:0 26px 54px rgba(20,30,50,.3);opacity:0}
 #lista{left:240px;top:270px;width:600px;height:400px;padding:36px 44px}
 #lista div{display:flex;align-items:center;gap:26px;height:109px;font-size:46px}
-/* chat */
-.bu{position:absolute;border-radius:38px;padding:26px 38px;font-size:44px;line-height:1.15;white-space:nowrap;box-shadow:0 20px 44px rgba(20,30,50,.2);opacity:0}
 .sub{position:absolute;left:0;width:1080px;top:1300px;text-align:center;color:#fff;opacity:0;text-shadow:0 3px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
 .sub .a{display:block;font-size:58px;line-height:1.12;letter-spacing:-.025em}
 .sub .b{display:block;font-size:124px;line-height:1.02;color:var(--ac);margin-top:-2px}
@@ -57,9 +51,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
     <div class="card" id="perf"><div class="hd"><div class="av"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></div><div>Tu inmobiliaria<small id="sm1">Sin publicaciones nuevas</small></div></div>
       <div class="gr"><div class="c"><img src="casa1.jpg"></div><div class="c"><img src="casa5.jpg"></div><div class="c"><img src="casa7.jpg"></div></div></div>
     <div id="g3" class="g ser" style="top:330px;font-size:400px">Nombre</div>
-    <div class="card av2" id="n1" style="top:250px"><div class="ico" style="background:#ffe9a6"><svg width="46" height="46" viewBox="0 0 24 24" fill="#d98a12"><path d="M12 21s-8-5-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6-8 11-8 11z"/></svg></div><div>Un dueño vio tu video<small>Hace 1 min</small></div></div>
-    <div class="card av2" id="n2" style="top:402px"><div class="ico" style="background:#d8ecff"><svg width="46" height="46" viewBox="0 0 24 24" fill="#2b7fd0"><circle cx="12" cy="8" r="4.4"/><path d="M3.5 21c0-5 4-7.5 8.500-7.500s8.500 2.500 8.500 7.500z"/></svg></div><div>Un dueño te empezó a seguir<small>Hace 1 min</small></div></div>
-    <div class="card av2" id="n3" style="top:554px"><div class="ico" style="background:#d5f5df"><svg width="46" height="46" viewBox="0 0 24 24" fill="#1f9d55"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></div><div>“Quiero vender mi casa”<small>Mensaje nuevo</small></div></div>
     <div class="cel" id="c2" style="left:30px;top:290px;width:330px;height:640px"><div class="pa"><video id="vm" src="trabajo2.mp4" muted playsinline data-has-audio="false" data-start="7.85" data-duration="3.33" data-track-index="3"></video></div><div class="is"></div></div>
     <div class="cel" id="c3" style="left:720px;top:290px;width:330px;height:640px"><div class="pa"><video id="vh" src="trabajo3.mp4" muted playsinline data-has-audio="false" data-start="7.85" data-duration="3.33" data-track-index="4"></video></div><div class="is"></div></div>
     <div class="cel" id="c1" style="left:215px;top:120px;width:650px;height:1240px"><div class="pa"><video id="ve" src="trabajo1.mp4" muted playsinline data-has-audio="false" data-start="7.85" data-duration="3.33" data-track-index="5"></video></div><div class="is"></div></div>
@@ -67,8 +58,6 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000}
     <div class="pill" id="act" style="left:318px;top:206px;display:flex;align-items:center;gap:22px;font-size:40px">Campaña activa<svg width="92" height="52" viewBox="0 0 92 52"><rect id="tb" width="92" height="52" rx="26" fill="#c6ced6"/><circle id="tc" cx="26" cy="26" r="20" fill="#fff"/></svg></div>
     <img class="fo" id="f1" src="casa1.jpg" style="left:130px;top:300px"><img class="fo" id="f3" src="casa7.jpg" style="left:650px;top:300px"><img class="fo" id="f2" src="casa5.jpg" style="left:390px;top:250px">
     <div class="card" id="lista"><div><svg class="tk" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f9d55"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Contenido</div><div><svg class="tk" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f9d55"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Videos</div><div><svg class="tk" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1f9d55"/><path d="M19 33l9 9 17-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Campañas</div></div>
-    <div class="bu" id="b1" style="left:130px;top:350px;background:#fff;border-bottom-left-radius:10px">En qué zona trabajás?</div>
-    <div class="bu" id="b2" style="right:130px;top:490px;background:#15202b;color:#fff;border-bottom-right-radius:10px"></div>
   </div>
   <div class="capa"><video class="full" id="v2" src="persona.webm" muted playsinline data-has-audio="false" data-start="0" data-duration="23.1" data-track-index="2"></video></div>
 </div>
@@ -92,7 +81,7 @@ const pop=(el,t,s=.8,y=40)=>FT(el,{opacity:0,scale:s,y},{opacity:1,scale:1,y:0,d
 const sale=(el,t,y=-50)=>tl.to(el,{opacity:0,y,duration:.16,ease:"power2.in"},q(t-.16));
 const cam=(t,a,b,d)=>FT("#cam",{scale:a},{scale:b,duration:d,ease:"none"},t);
 // camara: un plano por idea, con empuje lento
-cam(0,1.03,1.07,2.9);cam(2.933,1.15,1.18,.86);cam(3.8,1.05,1.1,4.04);cam(7.85,1,1.02,1.95);cam(9.8,1.06,1.09,1.37);cam(11.183,1.03,1.08,3.9);cam(15.1,1.0,1.04,1.93);cam(17.05,1.12,1.15,1.65);cam(18.717,1.03,1.06,2.68);cam(21.417,1.12,1.16,1.68);
+cam(0,1.03,1.07,2.9);cam(2.933,1.15,1.18,.86);cam(3.8,1.04,1.07,1.3);cam(5.1,1.18,1.24,2.73);cam(7.85,1,1.02,1.95);cam(9.8,1.06,1.09,1.37);cam(11.183,1.03,1.08,3.9);cam(15.1,1.0,1.04,1.93);cam(17.05,1.12,1.15,1.65);cam(18.717,1.08,1.13,2.68);cam(21.417,1.22,1.27,1.68);
 // 1 gancho: completo desde el cuadro 1
 gsap.set("#p0",{xPercent:-50});
 tl.fromTo("#p0",{opacity:1,rotation:-2},{opacity:1,rotation:-2,duration:.1},0);
@@ -101,20 +90,17 @@ tl.fromTo("#g1",{opacity:1,scale:1.12},{opacity:1,scale:1,duration:.5,ease:"expo
 pop("#perf",1.55);
 FT("#perf .c",{scale:1},{scale:.95,duration:.14,yoyo:true,repeat:1,stagger:.07},2.35);
 [2.95,3.1,3.25].forEach((t,k)=>FT($$("#perf img")[k],{opacity:0,scale:1.35},{opacity:1,scale:1,duration:.32,ease:"power3.out"},t));
-const sm=$("#sm1"),txt={v:0};tl.fromTo(txt,{v:0},{v:1,duration:23,ease:"none",onUpdate(){const t=txt.v*23;sm.textContent=t<3.1?"Sin publicaciones nuevas":"3 publicaciones nuevas";sm.style.color=t<3.1?"#6b7683":"#1f9d55";
- const s="Palermo y Belgrano";$("#b2").textContent=s.slice(0,Math.max(1,Math.floor((t-20.95)*24)))}},0);
+const sm=$("#sm1"),txt={v:0};tl.fromTo(txt,{v:0},{v:1,duration:23,ease:"none",onUpdate(){const t=txt.v*23;sm.textContent=t<3.1?"Sin publicaciones nuevas":"3 publicaciones nuevas";sm.style.color=t<3.1?"#6b7683":"#1f9d55";}},0);
 tl.set("#perf",{opacity:0},q(3.8));
 // 2 presentacion
-mb("#g3",4.13,"y",200,.55);sale("#g3",5.15);
-[5.2,5.65,6.32].forEach((t,k)=>FT("#n"+(k+1),{opacity:0,y:-90,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.3)"},t));
-tl.set("#n1,#n2,#n3",{opacity:0},q(7.85));
+mb("#g3",4.13,"y",200,.55);sale("#g3",5.1);
 // 3 celulares + pantallazo
 gsap.set(".cel",{transformPerspective:1600});
 FT("#c1",{opacity:0,y:700,scale:.56,rotationY:0,rotationZ:0},{opacity:1,y:-60,scale:.56,duration:.55,ease:"expo.out"},7.96);
 FT("#c2",{opacity:0,y:600,x:30,rotationZ:-3,scale:.92,rotationY:22},{opacity:1,y:0,rotationZ:-7,duration:.6,ease:"expo.out"},8.08);
 FT("#c3",{opacity:0,y:600,x:-30,rotationZ:3,scale:.92,rotationY:-22},{opacity:1,y:0,rotationZ:7,duration:.6,ease:"expo.out"},8.19);
 tl.to("#c1",{y:-85,duration:1.1,ease:"sine.inOut"},q(8.6));tl.to("#c2,#c3",{y:-22,duration:1.1,ease:"sine.inOut"},q(8.7));
-tl.to("#c2",{x:-90,scale:.86,rotationZ:-12,opacity:.9,duration:.35,ease:"power3.out"},q(9.8));tl.to("#c3",{x:90,scale:.86,rotationZ:12,opacity:.9,duration:.35,ease:"power3.out"},q(9.8));
+tl.to("#c2",{x:-90,scale:.86,rotationZ:-12,opacity:.7,duration:.35,ease:"power3.out"},q(9.8));tl.to("#c3",{x:90,scale:.86,rotationZ:12,opacity:.7,duration:.35,ease:"power3.out"},q(9.8));
 FT("#c1",{scale:.56,y:-85,rotationY:0,rotationZ:0},{scale:1.02,y:0,rotationZ:-3,duration:.42,ease:"back.out(1.5)"},9.8);
 FT("#c1",{rotationY:-28},{rotationY:0,duration:.6,ease:"power3.out"},9.8);
 FT("#dim",{opacity:0},{opacity:.42,duration:.25},9.8);tl.set("#dim",{opacity:0},q(11.183));tl.set(".cel",{opacity:0},q(11.183));
@@ -132,7 +118,6 @@ tl.set(".fo",{opacity:0},q(17.05));pop("#lista",17.08,.88,40);
 $$(".tk").forEach((e,k)=>FT(e,{opacity:0,scale:.3,transformOrigin:"50% 50%"},{opacity:1,scale:1,duration:.28,ease:"back.out(2.2)"},[17.5,17.8,18.1][k]));
 tl.set("#lista",{opacity:0},q(18.717));
 // 6 llamado
-pop("#b1",20.3,.8,30);pop("#b2",20.95,.8,30);sale("#b1",22.4);sale("#b2",22.4);
 pop("#fle",19.03,.4,-40);for(let k=0;k<8;k++)FT("#fle",{y:0},{y:24,duration:.22,ease:"sine.inOut",yoyo:true,repeat:1},19.5+k*.45);
 // subtitulos
 const S=[

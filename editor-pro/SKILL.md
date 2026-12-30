@@ -14,6 +14,14 @@ Biblioteca de sonidos en `~/Documents/Editor-Pro/sonidos/` (ver «Biblioteca»).
 ## Anuncio con celular (persona + maqueta de teléfono)
 Cuando pidan un anuncio serio de un servicio, con mockup de Instagram/WhatsApp o "como el de referencia": seguir `anuncio-celular/METODO.md`.
 
+## Regla: ninguna animación que solo actúe la frase
+Pedido explícito del usuario: delatan que "lo editó una IA, y medio mal". Antes de poner un gráfico, preguntarse: **si lo saco, se pierde algo?** Si no, va la persona sola con un cambio de plano y el subtítulo.
+- **Nunca** inventar contenido para ilustrar lo que ya se escucha: dice "contame en qué zona trabajás" y aparece un chat preguntando eso con una respuesta inventada; dice "que te conozcan" y caen avisos falsos ("Un dueño vio tu video").
+- **Sí** suma lo que muestra algo real o que la voz no alcanza a mostrar: un trabajo hecho, el producto, el lugar, un dato o precio verdadero, la pantalla real, la flecha al botón.
+- En el llamado final va la persona sola, más cerca: ahí nada compite con ella.
+- Dejar tramos sin gráficos es edición, no falta de edición. (No aplica a los videos donde el chat o la pantalla ES el tema.)
+
+
 ## Flujo
 
 ### 1 · Preparar
